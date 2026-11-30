@@ -18,6 +18,12 @@ Route `/tools/clan-wars-vii`. Files: `pages/ClanWarsVII.jsx` (page, plan view, e
 - Connects to a live aoe2cm draft as spectator (socket.io, `set_role` SPECTATOR with the name `Emputors`) or loads a finished one (single `replay` event). Connection status is visible.
 - aoe2cm-like board: picks fill from the centre outwards, bans per team with a separator, per-side bans and snipes, hidden picks handled. Both sides cannot hold the same civ.
 - Bench redesign: available, taken and banned civs per role at a glance.
+- Match plan (`pages/cw7/matchPlan.js`, tests `node --test src/pages/cw7/matchPlan.test.js`): under the map selection, choose a Civ Planner match (`cw7_civ_scenarios`, last one in localStorage `cw7-exec-match`) and a scenario (Auto by default). Choosing a match sets PA3/BO5 and the forecast rival; choosing a scenario sets the maps.
+  - Auto: the scenario with exactly the draft's maps; otherwise each map takes the scenario that shares most maps with the draft (ties: first scenario). Each map card shows SCENARIO X or NOT PLANNED, and a note under the selector explains the mix.
+  - The scenario's plan becomes the map's selected plan (still changeable). Match list edits (`role_edits`) replace the Plan Creator lists.
+  - Plan A civ (assigned in the Civ Planner for that map, plan and role) leads the role list with a gold "A" tag; player names show under the role. A civ is Plan A on one map only: maps of the main scenario keep it.
+  - Roles with no Plan A civ (unplanned maps, or a Plan A civ kept elsewhere) move the Plan A civs of the other maps to the end of their lists, so an unplanned map is filled with its existing plan around what the planned maps need.
+  - When the Plan A civ is banned, taken by the rival or sniped, the role shows "PLAN A LOST" and falls to its next civ. The Next Pick Queue and Ban Candidates use the same lists.
 
 ## Civ Planner (`pages/cw7/CivPlanner.jsx`)
 

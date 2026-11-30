@@ -7,6 +7,7 @@ import CivPlanner from './cw7/CivPlanner';
 import MapDraftPlanner from './cw7/MapDraftPlanner';
 import { buildRivalModel, rivalPicksInWindow, pickRisk, riskLabel, preferenceRatio } from './cw7/forecast';
 import { isMapDraft } from './cw7/mapDrafts';
+import { resolveScenarios, scenarioPlans, planACivs, effectiveRoles, scenarioLetter } from './cw7/matchPlan';
 
 const MAP_POOL = ["Colosseum", "Crescent", "Fortress", "Grand Bara", "Nomad", "Socotra", "Tres Leches"].sort();
 const CIVS = ["Armenians", "Aztecs", "Bengalis", "Berbers", "Bohemians", "Britons", "Bulgarians", "Burgundians", "Burmese", "Byzantines", "Celts", "Chinese", "Cumans", "Danes", "Dravidians", "Ethiopians", "Franks", "Georgians", "Goths", "Gurjaras", "Hindustanis", "Huns", "Incas", "Italians", "Japanese", "Jurchens", "Khitans", "Khmer", "Koreans", "Lithuanians", "Magyars", "Malay", "Malians", "Mapuche", "Mayans", "Mongols", "Muisca", "Persians", "Poles", "Portuguese", "Romans", "Saracens", "Saxons", "Shu", "Sicilians", "Slavs", "Spanish", "Tatars", "Teutons", "Tupi", "Turks", "Varangians", "Vietnamese", "Vikings", "Wei", "Wu"].sort();
@@ -78,6 +79,10 @@ function ClanWarsVII() {
   const [selectedRival, setSelectedRival] = useState("");
   const [draftTurns, setDraftTurns] = useState([]);
   const [eventCount, setEventCount] = useState(0);
+  // Civ Planner match brought into the Execution Draft (cw7_civ_scenarios)
+  const [planMatches, setPlanMatches] = useState([]);
+  const [execMatchId, setExecMatchId] = useState(() => { try { return localStorage.getItem('cw7-exec-match') || ''; } catch { return ''; } });
+  const [execScenario, setExecScenario] = useState('auto'); // 'auto' or scenario index
   const isHostRef = useRef(isHost);
   const draftBoardRef = useRef(null);
 
@@ -128,6 +133,8 @@ function ClanWarsVII() {
       if (rivalData) setRivalDrafts(rivalData);
       const { data: profileData } = await supabase.from('cw7_rival_profiles').select('*');
       if (profileData) setRivalProfiles(profileData);
+      const { data: matchData } = await supabase.from('cw7_civ_scenarios').select('*').order('match_date', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false });
+      if (matchData) setPlanMatches(matchData);
 
       setLoading(false);
     };
@@ -327,6 +334,48 @@ function ClanWarsVII() {
           }
       });
       setDraft(temp);
+  };
+
+  // --- MATCH PLAN (Civ Planner scenarios) ---
+  const execMatch = planMatches.find(m => m.id === execMatchId) || null;
+  useEffect(() => { try { localStorage.setItem('cw7-exec-match', execMatchId); } catch { /* storage unavailable */ } }, [execMatchId]);
+  const forcedScenario = execScenario === 'auto' ? null : Number(execScenario);
+  const matchSource = useMemo(() => execMatch ? resolveScenarios(execMatch, selectedExecMaps, forcedScenario) : { source: {}, exact: null }, [execMatch, selectedExecMaps, forcedScenario]);
+  const sourceKey = JSON.stringify(matchSource.source);
+  // The scenario's plan becomes the selected plan of each map (it can still be changed by hand)
+  useEffect(() => {
+    if (!execMatch) return;
+    const plans = scenarioPlans(execMatch, matchSource.source, draftPlans);
+    if (Object.keys(plans).length) setSelectedPlans(prev => ({ ...prev, ...plans }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [execMatchId, sourceKey, draftPlans]);
+  const planOfMap = (map) => {
+    const names = draftPlans[map] ? Object.keys(draftPlans[map]) : [];
+    return names.includes(selectedPlans[map]) ? selectedPlans[map] : names[0];
+  };
+  const matchPlanA = execMatch ? planACivs(execMatch, matchSource.source, selectedExecMaps, planOfMap) : { planA: {}, players: {}, usedOn: {}, dropped: [] };
+  // Roles of a map as the draft uses them (match edits, Plan A first)
+  const rolesForMap = (map) => {
+    const plan = planOfMap(map);
+    if (!plan) return [];
+    const roles = draftPlans[map][plan] || [];
+    if (!execMatch) return roles;
+    return effectiveRoles(roles, { map, plan, roleEdits: execMatch.role_edits || {}, planA: matchPlanA.planA, usedOn: matchPlanA.usedOn });
+  };
+  const chooseMatch = (id) => {
+    setExecMatchId(id);
+    setExecScenario('auto');
+    const m = planMatches.find(x => x.id === id);
+    if (!m) return;
+    if (m.mode && m.mode !== draftMode) handleModeChange(m.mode);
+    if (m.rival_name && !selectedRival && rivalNames.includes(m.rival_name)) setSelectedRival(m.rival_name);
+  };
+  const chooseScenario = (v) => {
+    setExecScenario(v);
+    if (v === 'auto' || !execMatch) return;
+    const sc = execMatch.scenarios?.[Number(v)];
+    const count = (execMatch.mode || draftMode) === 'PA3' ? 3 : 5;
+    if (sc?.maps?.length) setSelectedExecMaps(sc.maps.slice(0, count));
   };
 
   const realPicks = draft.picks.filter(c => !isHidden(c));
@@ -539,6 +588,47 @@ function ClanWarsVII() {
                             );
                         })}
                     </div>
+
+                    {/* MATCH PLAN: scenarios saved in the Civ Planner */}
+                    {planMatches.length > 0 && (() => {
+                        const sel = { backgroundColor: '#1e212b', border: '1px solid #444', padding: '3px 6px', borderRadius: '4px', fontSize: '11px', outline: 'none', cursor: 'pointer', minWidth: 0 };
+                        const scs = execMatch?.scenarios || [];
+                        let note = null;
+                        if (execMatch) {
+                            const src = matchSource.source;
+                            const unplanned = selectedExecMaps.filter(m => src[m] === null || src[m] === undefined);
+                            const byScenario = {};
+                            selectedExecMaps.forEach(m => { if (src[m] !== null && src[m] !== undefined) (byScenario[src[m]] = byScenario[src[m]] || []).push(m); });
+                            const parts = [];
+                            if (!scs.length) parts.push('This match has no scenarios yet.');
+                            else if (!isMapSelectionComplete && execScenario === 'auto') parts.push('Select the maps (or a scenario): the scenario with the same maps is used.');
+                            if (isMapSelectionComplete && matchSource.exact !== null) parts.push(`Scenario ${scenarioLetter(matchSource.exact)}: same maps.`);
+                            else if (isMapSelectionComplete && scs.length) {
+                                Object.entries(byScenario).forEach(([i, ms]) => parts.push(`${ms.join(', ')} from scenario ${scenarioLetter(Number(i))}.`));
+                                if (unplanned.length) parts.push(`${unplanned.join(', ')} not planned: existing plan, with the Plan A civs of the other maps moved to the end of its lists.`);
+                            }
+                            matchPlanA.dropped.forEach(d => parts.push(`${d.civ} is Plan A on ${d.keptOn}, so not on ${d.map}.`));
+                            note = parts.join(' ');
+                        }
+                        return (
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid #2a2d36', paddingTop: '8px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                    <span style={{ color: C.cyan, fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase' }}>Match plan</span>
+                                    <select value={execMatchId} onChange={(e) => chooseMatch(e.target.value)} title="Match planned in the Civ Planner" style={{ ...sel, color: execMatch ? C.gold : '#888', flex: '1 1 160px' }}>
+                                        <option value="">No match (plans only)</option>
+                                        {planMatches.map(m => <option key={m.id} value={m.id}>{m.match_name}{m.rival_name ? ` vs ${m.rival_name}` : ''} ({m.mode}{m.match_date ? `, ${m.match_date}` : ''})</option>)}
+                                    </select>
+                                    {execMatch && scs.length > 0 && (
+                                        <select value={execScenario} onChange={(e) => chooseScenario(e.target.value)} title="Auto: the scenario with the same maps, or the closest one for each map" style={{ ...sel, color: '#e0e0e0', flex: '1 1 140px' }}>
+                                            <option value="auto">Scenario: Auto</option>
+                                            {scs.map((sc, i) => <option key={i} value={i}>Scenario {scenarioLetter(i)}: {sc.maps?.length ? sc.maps.join(', ') : 'no maps'}</option>)}
+                                        </select>
+                                    )}
+                                </div>
+                                {note && <span style={{ fontSize: '10px', color: '#aaa', lineHeight: 1.4 }}>{note}</span>}
+                            </div>
+                        );
+                    })()}
                 </div>
 
                 {/* 2. CAPTAINS MODE CONNECTION */}
@@ -691,11 +781,7 @@ function ClanWarsVII() {
                     const queue = {};
                     const headsUp = {};
                     selectedExecMaps.forEach(mapName => {
-                        const plans = draftPlans[mapName];
-                        if (!plans) return;
-                        const planName = selectedPlans[mapName] || Object.keys(plans)[0];
-                        const roles = plans[planName] || [];
-                        roles.forEach(roleData => {
+                        rolesForMap(mapName).forEach(roleData => {
                             const ev = evaluateRole(mapName, roleData);
                             if (ev.status === 'LOCKED') return;
                             const essentials = getEssentials(mapName, roleData);
@@ -757,10 +843,7 @@ function ClanWarsVII() {
                 {forecastOn && (() => {
                     const ourCore = new Set();
                     selectedExecMaps.forEach(mapName => {
-                        const plans = draftPlans[mapName];
-                        if (!plans) return;
-                        const planName = selectedPlans[mapName] || Object.keys(plans)[0];
-                        (plans[planName] || []).forEach(roleData => {
+                        rolesForMap(mapName).forEach(roleData => {
                             roleData.priority.slice(0, 5).forEach(c => ourCore.add(c));
                             getEssentials(mapName, roleData).forEach(c => ourCore.add(c));
                         });
@@ -811,8 +894,8 @@ function ClanWarsVII() {
                             );
                         }
 
-                        const activePlanName = selectedPlans[mapName] || plansAvailable[0];
-                        const roles = activePlanName ? draftPlans[mapName][activePlanName] : null;
+                        const activePlanName = planOfMap(mapName);
+                        const roles = activePlanName ? rolesForMap(mapName) : null;
                         
                         if (!roles) return null;
                         
@@ -823,6 +906,11 @@ function ClanWarsVII() {
                                     <div style={{ display: 'flex', alignItems: 'center', padding: '4px 8px', gap: '8px' }}>
                                         <img src={`/maps/${getMapImageName(mapName)}.png`} alt={mapName} style={{ width: '24px', height: '24px', borderRadius: '3px', border: '1px solid #444', objectFit: 'cover' }} />
                                         <h4 style={{ color: '#fff', margin: 0, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>{mapName}</h4>
+                                        {execMatch && (matchSource.source[mapName] !== null && matchSource.source[mapName] !== undefined ? (
+                                            <span title="Plan A from this Civ Planner scenario" style={{ marginLeft: 'auto', fontSize: '9px', fontWeight: 'bold', color: C.gold, border: `1px solid ${C.gold}66`, borderRadius: '3px', padding: '1px 4px' }}>SCENARIO {scenarioLetter(matchSource.source[mapName])}</span>
+                                        ) : (
+                                            <span title="This map is in no scenario of the match: existing plan, Plan A civs of the other maps moved to the end" style={{ marginLeft: 'auto', fontSize: '9px', fontWeight: 'bold', color: '#ff9800', border: '1px solid #ff980066', borderRadius: '3px', padding: '1px 4px' }}>NOT PLANNED</span>
+                                        ))}
                                     </div>
                                     
                                     <div style={{ padding: '0 8px 4px 8px', minHeight: '20px' }}>
@@ -884,8 +972,13 @@ function ClanWarsVII() {
                                                 
                                                 {/* Strict grid, safe against variable widths */}
                                                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 95px) 36px minmax(0, 1fr) 40px', gap: '6px', alignItems: 'center', padding: '4px 6px', minHeight: '34px' }}>
-                                                    <div style={{ fontSize: '10.5px', color: '#e0e0e0', fontWeight: 'bold', lineHeight: '1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={roleData.role}>
-                                                        {roleData.role}
+                                                    <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                                                        <div style={{ fontSize: '10.5px', color: '#e0e0e0', fontWeight: 'bold', lineHeight: '1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={roleData.role}>
+                                                            {roleData.role}
+                                                        </div>
+                                                        {matchPlanA.players[mapName]?.[roleData.role] && (
+                                                            <div style={{ fontSize: '9px', color: '#888', lineHeight: '1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={`Player: ${matchPlanA.players[mapName][roleData.role]}`}>{matchPlanA.players[mapName][roleData.role]}</div>
+                                                        )}
                                                     </div>
                                                     
                                                     {/* The urgency slot always has content to keep the layout symmetric */}
@@ -904,6 +997,7 @@ function ClanWarsVII() {
                                                             <>
                                                                 <img src={`/civs/${getCivImage(civ)}`} alt={civ} style={{ width: '22px', height: '22px', borderRadius: '3px', border: essentials.includes(civ) ? '2px solid #ff4444' : `1px solid ${bd}`, objectFit: 'cover', flexShrink: 0, opacity: status === 'SNIPED' ? 0.3 : 1 }} onError={(e) => e.target.style.display='none'} />
                                                                 <span style={{ fontSize: '12px', color: status === 'SNIPED' ? C.red : '#fff', fontWeight: 'bold', textDecoration: status === 'SNIPED' ? 'line-through' : 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{civ}</span>
+                                                                {roleData.planA === civ && <span title="Plan A in the Civ Planner" style={{ fontSize: '8px', fontWeight: 'bold', color: '#161920', backgroundColor: C.gold, borderRadius: '2px', padding: '1px 3px', flexShrink: 0, lineHeight: 1 }}>A</span>}
                                                                 {status === 'TARGET' && <RiskTag civ={civ} />}
                                                             </>
                                                         ) : (
@@ -916,6 +1010,13 @@ function ClanWarsVII() {
 
                                                 {(candidates?.length > 1 || backups?.length > 0 || status !== 'LOCKED') && (
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '3px 6px', backgroundColor: 'rgba(0,0,0,0.2)', borderTop: `1px solid ${bd}55`, flexWrap: 'wrap' }}>
+                                                        {roleData.planA && roleData.planA !== civ && (status !== 'LOCKED') && lostCivs.includes(roleData.planA) && (
+                                                            <span title={`Plan A ${roleData.planA} is gone (banned, taken by the rival or sniped)`} style={{ display: 'flex', alignItems: 'center', gap: '3px', marginRight: '4px' }}>
+                                                                <span style={{ fontSize: '8px', color: C.red, fontWeight: 'bold' }}>PLAN A LOST:</span>
+                                                                <img src={`/civs/${getCivImage(roleData.planA)}`} alt={roleData.planA} style={{ width: '13px', height: '13px', borderRadius: '2px', opacity: 0.5 }} onError={(e) => e.target.style.display='none'} />
+                                                                <span style={{ fontSize: '9px', color: C.red, textDecoration: 'line-through' }}>{roleData.planA.substring(0,3).toUpperCase()}</span>
+                                                            </span>
+                                                        )}
                                                         {candidates?.length > 1 && <span style={{ fontSize: '8px', color: '#666', fontWeight: 'bold' }}>NEXT:</span>}
                                                         {candidates?.slice(1, 4).map((cand, ci) => (
                                                             <div 
