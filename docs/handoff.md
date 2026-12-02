@@ -1,12 +1,16 @@
 # Handoff: status and pending work
 
-Last update: 15 Nov 2026 (eco module, phase 2).
+Last update: 2 Dec 2026 (Academy: Team Games Guide).
 
 ## How Javier works
 
 - Talks in Spanish; the website is in English.
 - Sets the pace: one request at a time. Likes to see a screenshot or mockup before big visual changes, and asks "a producción" when he wants a change live.
 - Judges visual work hard: clean, quiet, consistent. Loud or cluttered elements get rejected ("cantoso", "sucio"). Information density is welcome if it is tidy.
+
+## Done in December 2026
+
+- Academy menu (2 Dec 2026): "Build Orders" became an "Academy" dropdown (Build Orders + guides from `src/content/academy/guides.js`). First guide: Team Games Guide (`/academy/guides/team-games`), with the Quick Panel (3v3 timings, from Javier's `Panfleto_Visual_Tiempos_TG_3v3.html`) and the Master Manual (`Manual_Maestro_TG_AoE2_2026.md`, stored unaltered). Public, no login. New dependencies: `react-markdown`, `remark-gfm` (loaded only on the manual tab). Handicap calculator uses typed ELOs only: Supabase has no member ELOs. Next idea: a 1v1 manual as a second guide.
 
 ## Done in November 2026
 

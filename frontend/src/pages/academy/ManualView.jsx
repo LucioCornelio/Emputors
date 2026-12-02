@@ -1,0 +1,262 @@
+import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import useMinWidth from './useMinWidth';
+import { C, IMPORTANCE } from './theme';
+import { fold, splitSections, remarkAcademy, rehypeHighlight } from './mdTools';
+import { Formula, Flowchart } from './MdVisuals';
+
+// Reader of a Markdown guide: sticky index with scroll spy, instant search, importance filter,
+// GitHub alerts as callouts, wide tables, light flowcharts and formulas. The Markdown is shown as written.
+
+const SPY_OFFSET = 140;
+
+const CALLOUT = {
+  note: { label: 'Note', color: '#66b2ff', icon: 'ℹ' },
+  tip: { label: 'Tip', color: '#4ade80', icon: '✦' },
+  important: { label: 'Important', color: '#a78bfa', icon: '!' },
+  warning: { label: 'Warning', color: '#fbbf24', icon: '▲' },
+  caution: { label: 'Caution', color: '#ff5c5c', icon: '✕' },
+};
+
+const mdComponents = (narrow) => ({
+  p: ({ children }) => <p style={{ margin: '8px 0' }}>{children}</p>,
+  strong: ({ children }) => <strong style={{ color: C.textH, fontWeight: 700 }}>{children}</strong>,
+  em: ({ children }) => <em style={{ color: '#d4d8de' }}>{children}</em>,
+  a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer" style={{ color: C.gold }}>{children}</a>,
+  hr: () => <hr style={{ border: 'none', borderTop: `1px solid ${C.border}`, margin: '22px 0' }} />,
+  ul: ({ children }) => <ul style={{ margin: '6px 0', paddingLeft: '22px' }}>{children}</ul>,
+  ol: ({ children }) => <ol style={{ margin: '6px 0', paddingLeft: '24px' }}>{children}</ol>,
+  li: ({ children }) => <li style={{ margin: '5px 0' }}>{children}</li>,
+  mark: ({ children }) => <mark style={{ background: 'rgba(255,215,0,0.35)', color: '#fff', borderRadius: '2px', padding: '0 1px' }}>{children}</mark>,
+  span: (props) => {
+    if (props['data-math']) return <Formula latex={props['data-math']} />;
+    const rest = { ...props };
+    delete rest.node;
+    return <span {...rest} />;
+  },
+  pre: ({ children }) => <>{children}</>,
+  code: ({ className, children }) => {
+    const lang = /language-(\w+)/.exec(className || '')?.[1];
+    const text = String(children ?? '');
+    if (lang === 'mermaid') return <Flowchart code={text} narrow={narrow} />;
+    if (lang === 'math') return <Formula latex={text} />;
+    if (lang || text.includes('\n')) {
+      return <pre style={{ background: '#12141a', border: `1px solid ${C.border}`, borderRadius: '8px', padding: '12px', overflowX: 'auto', fontSize: '13px', color: C.text }}><code>{children}</code></pre>;
+    }
+    return <code style={{ display: 'inline', fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '0.88em', padding: '1px 5px', borderRadius: '4px', background: '#262a35', color: '#fde68a', overflowWrap: 'anywhere' }}>{children}</code>;
+  },
+  blockquote: ({ children, ...props }) => {
+    const c = CALLOUT[props['data-callout']];
+    if (!c) {
+      return <blockquote style={{ margin: '12px 0', padding: '10px 16px', borderLeft: `3px solid ${C.gold}`, background: 'rgba(255,215,0,0.05)', borderRadius: '0 6px 6px 0', color: C.text }}>{children}</blockquote>;
+    }
+    return (
+      <div role="note" style={{ margin: '14px 0', padding: '10px 16px 8px', border: `1px solid ${c.color}55`, borderLeft: `4px solid ${c.color}`, background: `${c.color}12`, borderRadius: '8px', color: C.text }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: c.color }}>
+          <span style={{ width: '18px', height: '18px', borderRadius: '50%', border: `1.5px solid ${c.color}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px' }}>{c.icon}</span>
+          {c.label}
+        </div>
+        <div>{children}</div>
+      </div>
+    );
+  },
+  table: ({ children }) => (
+    <div style={{ overflowX: 'auto', margin: '14px 0', border: `1px solid ${C.border}`, borderRadius: '8px' }}>
+      <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '14px', lineHeight: 1.5 }}>{children}</table>
+    </div>
+  ),
+  thead: ({ children }) => <thead style={{ background: '#22252f' }}>{children}</thead>,
+  tr: ({ children }) => <tr style={{ borderTop: `1px solid ${C.border}` }}>{children}</tr>,
+  th: ({ children, style }) => <th style={{ ...style, textAlign: 'left', padding: '10px 14px', color: C.gold, fontSize: '12.5px', fontWeight: 800, letterSpacing: '0.3px', minWidth: narrow ? '120px' : '140px', verticalAlign: 'bottom', borderBottom: `2px solid ${C.border}` }}>{children}</th>,
+  td: ({ children, style }) => <td style={{ ...style, textAlign: 'left', padding: '10px 14px', verticalAlign: 'top', minWidth: narrow ? '130px' : '150px', color: '#c9ced6' }}>{children}</td>,
+});
+
+const Badge = ({ section }) => {
+  if (!section.tagText) return null;
+  const imp = IMPORTANCE[section.importance] || { color: C.textMute };
+  return (
+    <span style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: '10px', padding: '2px 9px', borderRadius: '999px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.3px', color: imp.color, background: `${imp.color}1f`, border: `1px solid ${imp.color}66`, whiteSpace: 'nowrap' }}>
+      {section.tagText}
+    </span>
+  );
+};
+
+const HEAD_STYLE = {
+  1: { fontSize: '26px', color: C.textH, margin: '0 0 8px', lineHeight: 1.25, fontWeight: 800, letterSpacing: '-0.3px' },
+  2: { fontSize: '22px', color: C.gold, margin: '34px 0 8px', lineHeight: 1.3, fontWeight: 800, paddingBottom: '8px', borderBottom: `1px solid ${C.border}` },
+  3: { fontSize: '18px', color: C.textH, margin: '26px 0 6px', lineHeight: 1.35, fontWeight: 700 },
+  4: { fontSize: '15.5px', color: '#d7dbe2', margin: '18px 0 4px', lineHeight: 1.4, fontWeight: 700 },
+};
+
+const inlineComponents = (narrow) => ({ ...mdComponents(narrow), p: ({ children }) => <>{children}</> });
+
+const SectionBlock = memo(({ section, showBody, query, narrow }) => {
+  const Tag = `h${section.level}`;
+  const rehype = useMemo(() => [rehypeHighlight(query)], [query]);
+  const comps = useMemo(() => mdComponents(narrow), [narrow]);
+  const inline = useMemo(() => inlineComponents(narrow), [narrow]);
+  return (
+    <section id={section.id} data-level={section.level} style={{ scrollMarginTop: `${SPY_OFFSET - 20}px` }}>
+      <Tag style={HEAD_STYLE[section.level]}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehype} components={inline}>{section.title.replace(/^(\d+)\.(\s)/, '$1\\.$2')}</ReactMarkdown>
+        <Badge section={section} />
+      </Tag>
+      {showBody && section.body && (
+        <ReactMarkdown remarkPlugins={[remarkGfm, remarkAcademy]} rehypePlugins={rehype} components={comps}>{section.body}</ReactMarkdown>
+      )}
+    </section>
+  );
+});
+
+const ManualView = ({ source }) => {
+  const wide = useMinWidth(1024);
+  const narrow = !useMinWidth(641);
+  const sections = useMemo(() => splitSections(source), [source]);
+  const [query, setQuery] = useState('');
+  const [levels, setLevels] = useState([]); // importance keys; empty = all
+  const [activeId, setActiveId] = useState(null);
+  const q = useDeferredValue(query);
+  const contentRef = useRef(null);
+
+  const doc = sections[0]?.level === 1 ? sections[0] : null;
+  const body = doc ? sections.slice(1) : sections;
+
+  // Which sections match the search and the importance filter; their ancestors stay as headings for context
+  const { shown, context, count } = useMemo(() => {
+    const fq = fold(q.trim());
+    const filtering = fq.length > 0 || levels.length > 0;
+    const shownSet = new Set(), ctx = new Set();
+    body.forEach(s => {
+      const okQ = !fq || s.search.includes(fq);
+      const okL = !levels.length || levels.includes(s.importance);
+      if (okQ && okL) { shownSet.add(s.id); s.ancestors.forEach(a => ctx.add(a)); }
+    });
+    return { shown: filtering ? shownSet : null, context: ctx, count: shownSet.size };
+  }, [body, q, levels]);
+
+  const toc = useMemo(() => body.filter(s => s.level === 2 || s.level === 3), [body]);
+  const tocIdOf = useMemo(() => {
+    const ids = new Set(toc.map(t => t.id));
+    const map = {};
+    body.forEach(s => { map[s.id] = ids.has(s.id) ? s.id : [...s.ancestors].reverse().find(a => ids.has(a)) || null; });
+    return map;
+  }, [body, toc]);
+
+  const counts = useMemo(() => {
+    const c = {};
+    body.forEach(s => { if (s.tagText) c[s.importance] = (c[s.importance] || 0) + 1; });
+    return c;
+  }, [body]);
+
+  // Scroll spy
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const els = contentRef.current ? contentRef.current.querySelectorAll('section[id]') : [];
+        let cur = null;
+        for (const el of els) {
+          if (el.getBoundingClientRect().top <= Math.min(window.innerHeight * 0.35, 320)) cur = el.id; else break;
+        }
+        setActiveId(cur);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); };
+  }, [shown]);
+
+  const activeToc = activeId ? tocIdOf[activeId] : null;
+  const goTo = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const toggleLevel = (k) => setLevels(l => l.includes(k) ? l.filter(x => x !== k) : [...l, k]);
+  const isShown = (s) => !shown || shown.has(s.id);
+  const isVisible = (s) => isShown(s) || context.has(s.id);
+
+  const chip = (on, color) => ({
+    padding: '5px 11px', borderRadius: '999px', cursor: 'pointer', fontSize: '12px', fontWeight: 700,
+    border: `1px solid ${on ? color : C.border}`, background: on ? `${color}26` : 'transparent', color: on ? color : C.textDim,
+  });
+
+  const toolbar = (
+    <div style={{ position: wide ? 'sticky' : 'static', top: 0, zIndex: 5, background: C.bg, padding: '12px 0 10px', borderBottom: wide ? `1px solid ${C.border}` : 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ position: 'relative', flex: 1 }}>
+          <input
+            type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the manual"
+            aria-label="Search the manual"
+            style={{ width: '100%', boxSizing: 'border-box', padding: '9px 34px 9px 12px', borderRadius: '8px', border: `1px solid ${C.border}`, background: C.card, color: C.textH, fontSize: '14px', outline: 'none' }}
+          />
+          {query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')} style={{ position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', color: C.textDim, fontSize: '16px', cursor: 'pointer' }}>✕</button>}
+        </div>
+        {(shown) && <span style={{ fontSize: '12px', color: C.textDim, whiteSpace: 'nowrap' }}>{count} {count === 1 ? 'section' : 'sections'}</span>}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+        <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.6px', textTransform: 'uppercase', color: C.textMute, marginRight: '2px' }}>Importance</span>
+        <button type="button" onClick={() => setLevels([])} style={chip(levels.length === 0, C.gold)}>All</button>
+        {Object.entries(IMPORTANCE).map(([k, v]) => (
+          <button key={k} type="button" onClick={() => toggleLevel(k)} style={chip(levels.includes(k), v.color)}>
+            {v.label}{counts[k] ? ` (${counts[k]})` : ' (0)'}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  const jump = !wide && (
+    <div style={{ position: 'sticky', top: 0, zIndex: 5, background: C.bg, padding: '8px 0', borderBottom: `1px solid ${C.border}` }}>
+        <select value={activeToc || ''} onChange={e => goTo(e.target.value)} aria-label="Jump to section"
+          style={{ width: '100%', padding: '9px 10px', borderRadius: '8px', border: `1px solid ${C.border}`, background: C.card, color: C.text, fontSize: '14px' }}>
+          <option value="" disabled>Jump to section</option>
+          {toc.filter(isVisible).map(t => <option key={t.id} value={t.id}>{t.level === 3 ? '   ' : ''}{t.plain}</option>)}
+        </select>
+    </div>
+  );
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: wide ? '270px minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: '28px', textAlign: 'left', alignItems: 'start' }}>
+      {wide && (
+        <aside style={{ position: 'sticky', top: '12px', maxHeight: 'calc(100vh - 24px)', overflowY: 'auto', paddingRight: '6px', fontSize: '13px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: C.textMute, padding: '14px 10px 8px' }}>Contents</div>
+          <nav aria-label="Manual contents">
+            {toc.map(t => {
+              const on = t.id === activeToc;
+              const vis = isVisible(t);
+              const imp = IMPORTANCE[t.importance];
+              return (
+                <a key={t.id} href={`#${t.id}`} onClick={e => { e.preventDefault(); goTo(t.id); }}
+                  style={{
+                    display: 'flex', gap: '7px', alignItems: 'baseline', textDecoration: 'none',
+                    padding: t.level === 2 ? '7px 10px' : '4px 10px 4px 20px', marginTop: t.level === 2 ? '6px' : 0,
+                    borderLeft: `2px solid ${on ? C.gold : 'transparent'}`, background: on ? 'rgba(255,215,0,0.07)' : 'transparent',
+                    color: on ? C.gold : t.level === 2 ? C.textH : C.textDim, fontWeight: t.level === 2 ? 700 : 500,
+                    opacity: vis ? 1 : 0.35, lineHeight: 1.35,
+                  }}>
+                  {t.level === 3 && <span style={{ width: '6px', height: '6px', borderRadius: '50%', flexShrink: 0, background: imp && t.tagText ? imp.color : 'transparent', transform: 'translateY(-1px)' }} />}
+                  <span>{t.plain}</span>
+                </a>
+              );
+            })}
+          </nav>
+        </aside>
+      )}
+
+      <div ref={contentRef} style={{ minWidth: 0, color: '#c9ced6', fontSize: '15px', lineHeight: 1.65 }}>
+        {doc && (
+          <div style={{ marginBottom: '6px' }}>
+            <SectionBlock section={doc} showBody={!shown} query={q} narrow={narrow} />
+          </div>
+        )}
+        {toolbar}
+        {jump}
+        {shown && count === 0 && <div style={{ padding: '30px 0', color: C.textDim }}>No sections match.</div>}
+        {body.map(s => isVisible(s) && (
+          <SectionBlock key={s.id} section={s} showBody={isShown(s)} query={q} narrow={narrow} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ManualView;

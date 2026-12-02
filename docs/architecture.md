@@ -20,8 +20,9 @@ Website of the Emputors clan (Age of Empires II). Owner and only maintainer: Jav
 | Tournaments > Current Event | `/tournaments/current` | `pages/CurrentEvent.jsx` | LEAT 11: group standings, matches, third place match, grand final, rules, result logging per map (civs, YouTube link) | `match_results`; teams (`TEAM_MEMBERS`), schedule and map pool are hard-coded in the file; `public/techtree.json` |
 | Tournaments > Past Events | `/tournaments/past-events` | inline in `App.jsx` | Placeholder | |
 | Tournaments > Hall of Fame | `/tournaments/hall-of-fame` | inline in `App.jsx` | Placeholder | |
-| Academy > Build Orders | `/academy/build-orders` | `pages/BuildOrders.jsx` | List with filters (civ, map, strategy group from `strategy_groups`, game mode from `game_mode`, difficulty, search, With VOD) | `build_orders` |
+| Academy > Build Orders (the Academy menu label also links here) | `/academy/build-orders` | `pages/BuildOrders.jsx` | List with filters (civ, map, strategy group from `strategy_groups`, game mode from `game_mode`, difficulty, search, With VOD) | `build_orders` |
 | | `/academy/build-orders/:buildId` | `pages/BuildOrderDetail.jsx` | Build order detail: age sections, step rows, in-game villager counter, resource badges, notes behind (i), Game Mode (starts at Dark Age, page down bars), wide layout with zoom and A- / A+ size control | `build_orders`, `clan_roles` |
+| Academy > Team Games Guide | `/academy/guides/team-games` (`?tab=manual`) | `pages/academy/GuidePage.jsx` + `TimingsPanel.jsx`, `ManualView.jsx` (lazy), `MdVisuals.jsx`, `mdTools.js` | Academy guides, public. Tab "Quick Panel (3v3 Timings)": second monitor panel (age bar, anchor minutes, Meta / Escuela, chickens +25s, role filter, 19:30 traffic light, real seconds, minimap, handicap calculator, L micro, print). Tab "Master Manual": Markdown reader with sticky index and scroll spy, search, importance filter and badges, callouts, light flowchart and formula renderers (no Mermaid or KaTeX) | `src/content/academy/`: `guides.js` (registry, also feeds the navbar), `manual-tg-2026.md` (kept exactly as delivered, Spanish), `timings-tg-3v3.ts` (panel texts, Spanish) |
 | Tools > Clan Wars VII (3v3) | `/tools/clan-wars-vii` | `pages/ClanWarsVII.jsx` + `pages/cw7/*` | Tournament draft tool (see `cw7-draft-tool.md`) | `cw7_draft_plans`, `cw7_civ_scenarios`, `cw7_rival_drafts`, `cw7_rival_profiles`, `public/db_3v3.json` |
 | Tools > Advanced Search | `/tools/advanced-search` | `pages/AdvancedSearch.jsx` | Civ finder by tech tree: combinable filters (include, exclude, modes), civ tags (full cavalry, foot archer, cavalry archer), mark civs as used | `public/techtree.json`, `public/civtags.json` |
 | Tools > LEAT11 Draft | `/tools/leat11` | `pages/Leat11Draft.jsx` + `engine.js` | LEAT 11 draft assistant: loads aoe2cm drafts (socket + `/api/draft`), suggests bans and picks (God tier, counters, roster killer, anti-flex, safe ban) | `public/db.json` (counters matrix, per-map stats from ladder and pro VODs) |
@@ -98,7 +99,8 @@ After a game patch: `cd data_builder && python build_eco.py`, review the diff of
 
 ## Conventions
 
-- All UI text in English. No em dashes, no truncating ellipsis.
+- All UI text in English. No em dashes, no truncating ellipsis. Exception: Academy guide content (`src/content/academy/`) is the clan's Spanish text, kept untouched at Javier's request; the page chrome around it is English.
+- New Academy guide: add the Markdown to `src/content/academy/` and one entry in `guides.js` (tabs of kind `markdown` or `timings`).
 - Inline styles, colour constants `C` per page.
 - Build: `cd frontend && npx vite build`. Existing lint errors (not blockers): `BuildOrderDetail.jsx` unused `_` and reassignment in `AgeSections`; `ClanWarsVII.jsx` setState in effect.
 - Git: feature branch, preview, then `main` only when Javier says so. Check deployments with `gh api repos/LucioCornelio/Emputors/deployments?sha=<SHA>&environment=Production`.

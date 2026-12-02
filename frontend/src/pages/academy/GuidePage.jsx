@@ -1,0 +1,90 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import useNarrow from '../../useNarrow';
+import { C } from './theme';
+import { guideById } from '../../content/academy/guides';
+import TimingsPanel from './TimingsPanel';
+
+// The manual reader carries react-markdown: load it only when a Markdown tab is opened
+const ManualView = lazy(() => import('./ManualView'));
+
+const MAX_W = 1320, GUTTER = 24, WIDE_FROM = 1180;
+
+// Loads the Markdown of a tab (kept in content/academy, imported with ?raw)
+const MarkdownTab = ({ tab }) => {
+  const [src, setSrc] = useState({ id: null, text: null });
+  useEffect(() => {
+    let alive = true;
+    tab.load().then(text => { if (alive) setSrc({ id: tab.id, text }); });
+    return () => { alive = false; };
+  }, [tab]);
+  if (src.id !== tab.id) return <Loading />;
+  return <Suspense fallback={<Loading />}><ManualView source={src.text} /></Suspense>;
+};
+
+const Loading = () => <div style={{ padding: '40px 0', color: C.textDim, textAlign: 'center' }}>Loading...</div>;
+
+const GuidePage = () => {
+  const { guideId } = useParams();
+  const [params, setParams] = useSearchParams();
+  const narrow = useNarrow();
+  const guide = guideById(guideId);
+  const [vw, setVw] = useState(() => window.innerWidth);
+
+  useEffect(() => {
+    const onResize = () => setVw(window.innerWidth);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // Wider page on big screens; the site frame (navbar) follows it, as in the build order detail
+  const width = vw >= WIDE_FROM ? Math.min(MAX_W, vw - 2 * GUTTER) : null;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (width) { root.style.setProperty('--page-w', `${width}px`); root.setAttribute('data-page-w', ''); }
+    else root.removeAttribute('data-page-w');
+    return () => root.removeAttribute('data-page-w');
+  }, [width]);
+
+  useEffect(() => { if (guide) document.title = `${guide.title} | Emputors`; }, [guide]);
+
+  if (!guide) {
+    return (
+      <div style={{ padding: '3rem', color: C.text, textAlign: 'center' }}>
+        <h2 style={{ color: C.textH }}>Guide not found</h2>
+        <Link to="/academy/build-orders" style={{ color: C.gold }}>Back to the Academy</Link>
+      </div>
+    );
+  }
+
+  const tab = guide.tabs.find(t => t.id === params.get('tab')) || guide.tabs[0];
+  const setTab = (id) => setParams(id === guide.tabs[0].id ? {} : { tab: id }, { replace: true });
+
+  return (
+    <div style={{ padding: narrow ? '14px 12px 40px' : '22px 24px 60px', textAlign: 'left' }}>
+      <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px', marginBottom: '16px' }}>
+        <div>
+          <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}>Academy</div>
+          <div style={{ fontSize: narrow ? '22px' : '26px', fontWeight: 800, color: C.textH, lineHeight: 1.2 }}>{guide.title}</div>
+          {guide.subtitle && <div style={{ fontSize: '13px', color: C.textDim, marginTop: '2px' }}>{guide.subtitle}</div>}
+        </div>
+        <div role="tablist" style={{ display: 'flex', gap: '4px', padding: '4px', background: C.card, border: `1px solid ${C.border}`, borderRadius: '10px', width: narrow ? '100%' : 'auto', boxSizing: 'border-box' }}>
+          {guide.tabs.map(t => {
+            const on = t.id === tab.id;
+            return (
+              <button key={t.id} role="tab" aria-selected={on} type="button" onClick={() => setTab(t.id)}
+                style={{ flex: narrow ? 1 : 'none', padding: '8px 16px', borderRadius: '7px', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: on ? 800 : 600, background: on ? C.gold : 'transparent', color: on ? '#161920' : C.textDim }}>
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {tab.kind === 'timings' && <TimingsPanel />}
+      {tab.kind === 'markdown' && <MarkdownTab tab={tab} />}
+    </div>
+  );
+};
+
+export default GuidePage;

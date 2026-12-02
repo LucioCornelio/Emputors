@@ -1,12 +1,14 @@
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient'; // Supabase connection
 import useNarrow from '../useNarrow';
+import { GUIDES } from '../content/academy/guides';
 
 const Navbar = () => {
   const [dropdown, setDropdown] = useState(null);
   const [user, setUser] = useState(null); // State that holds the user
   const narrow = useNarrow();
+  const { pathname } = useLocation();
 
   // Effect that listens for the user logging in or out
   useEffect(() => {
@@ -166,8 +168,18 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Build Orders (Direct Link) */}
-        <div style={itemStyle}><NavLink to="/academy/build-orders" style={getLinkStyle}>Build Orders</NavLink></div>
+        {/* Academy Dropdown: build orders and the guides of content/academy/guides.js */}
+        <div style={itemStyle} onMouseEnter={() => handleMouseEnter('academy')} onMouseLeave={handleMouseLeave}>
+          <Link to="/academy/build-orders" style={getLinkStyle({ isActive: pathname.startsWith('/academy') })}>Academy ▾</Link>
+          {dropdown === 'academy' && (
+            <div style={dropdownStyle}>
+              <Link to="/academy/build-orders" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Build Orders</Link>
+              {GUIDES.map(g => (
+                <Link key={g.id} to={`/academy/guides/${g.id}`} style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>{g.menu}</Link>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Tools Dropdown */}
         <div style={itemStyle} onMouseEnter={() => handleMouseEnter('tools')} onMouseLeave={handleMouseLeave}>
@@ -246,7 +258,8 @@ const Navbar = () => {
 
 // ---- Phone layout: logo, login and a menu button; the links open in a panel below ----
 const MOBILE_SECTIONS = [
-  { title: null, links: [['/', 'Home'], ['/academy/build-orders', 'Build Orders']] },
+  { title: null, links: [['/', 'Home']] },
+  { title: 'Academy', links: [['/academy/build-orders', 'Build Orders'], ...GUIDES.map(g => [`/academy/guides/${g.id}`, g.menu])] },
   { title: 'Tournaments', links: [['/tournaments/current', 'Current Event'], ['/tournaments/past-events', 'Past Events'], ['/tournaments/hall-of-fame', 'Hall of Fame']] },
   { title: 'Tools', links: [['/tools/clan-wars-vii', 'Clan Wars VII (3v3)'], ['/tools/advanced-search', 'Advanced Search']] },
   { title: 'Legacy', links: [['/tools/leat11', 'LEAT11 Draft']] },

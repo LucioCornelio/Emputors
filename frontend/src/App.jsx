@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import BuildOrderCreator from './pages/admin/BuildOrderCreator';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import CurrentEvent from './pages/CurrentEvent'; 
+import GuidePage from './pages/academy/GuidePage';
 
 // 1. Clan Wars VII import
 import ClanWarsVII from './pages/ClanWarsVII'; 
@@ -33,6 +34,7 @@ function App() {
           {/* Academy routes */}
           <Route path="/academy/build-orders" element={<BuildOrders />} />
           <Route path="/academy/build-orders/:buildId" element={<BuildOrderDetail />} />
+          <Route path="/academy/guides/:guideId" element={<GuidePage />} />
           
           {/* Tournament routes */}
           <Route path="/tournaments/current" element={<CurrentEvent />} />
