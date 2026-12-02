@@ -61,28 +61,30 @@ const GuidePage = () => {
   const setTab = (id) => setParams(id === guide.tabs[0].id ? {} : { tab: id }, { replace: true });
 
   return (
-    <div style={{ padding: narrow ? '14px 12px 40px' : '22px 24px 60px', textAlign: 'left' }}>
-      <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px', marginBottom: '16px' }}>
-        <div>
-          <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}>Academy</div>
-          <div style={{ fontSize: narrow ? '22px' : '26px', fontWeight: 800, color: C.textH, lineHeight: 1.2 }}>{guide.title}</div>
-          {guide.subtitle && <div style={{ fontSize: '13px', color: C.textDim, marginTop: '2px' }}>{guide.subtitle}</div>}
-        </div>
-        <div role="tablist" style={{ display: 'flex', gap: '4px', padding: '4px', background: C.card, border: `1px solid ${C.border}`, borderRadius: '10px', width: narrow ? '100%' : 'auto', boxSizing: 'border-box' }}>
-          {guide.tabs.map(t => {
-            const on = t.id === tab.id;
-            return (
-              <button key={t.id} role="tab" aria-selected={on} type="button" onClick={() => setTab(t.id)}
-                style={{ flex: narrow ? 1 : 'none', padding: '8px 16px', borderRadius: '7px', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: on ? 800 : 600, background: on ? C.gold : 'transparent', color: on ? '#161920' : C.textDim }}>
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+    <div style={{ textAlign: 'left' }}>
+      {/* Sub tabs, same bar as Clan Wars VII */}
+      <div className="no-print" role="tablist" style={{ display: 'flex', overflowX: 'auto', borderBottom: `2px solid ${C.border}`, backgroundColor: C.cardAlt, padding: narrow ? '0 0.5rem' : '0 1rem' }}>
+        {guide.tabs.map(t => {
+          const on = t.id === tab.id;
+          return (
+            <div key={t.id} role="tab" aria-selected={on} tabIndex={0} onClick={() => setTab(t.id)} onKeyDown={e => { if (e.key === 'Enter') setTab(t.id); }}
+              style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', whiteSpace: 'nowrap', color: on ? C.gold : '#888', borderBottom: on ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>
+              {t.label}
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ padding: narrow ? '14px 12px 40px' : '20px 24px 60px' }}>
+      <div className="no-print" style={{ marginBottom: '16px' }}>
+        <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}>Academy</div>
+        <div style={{ fontSize: narrow ? '22px' : '26px', fontWeight: 800, color: C.textH, lineHeight: 1.2 }}>{guide.title}</div>
+        {guide.subtitle && <div style={{ fontSize: '13px', color: C.textDim, marginTop: '2px' }}>{guide.subtitle}</div>}
       </div>
 
       {tab.kind === 'timings' && <TimingsPanel />}
       {tab.kind === 'markdown' && <MarkdownTab tab={tab} />}
+      </div>
     </div>
   );
 };
