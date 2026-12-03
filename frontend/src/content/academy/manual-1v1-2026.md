@@ -1,11 +1,5 @@
 # Manual Maestro de Age of Empires II: Definitive Edition (De 0 a 1800 ELO)
 
-> [!IMPORTANT]
-> **Enfoque del Manual (Academia Oficial del Clan — De 0 a 1800 ELO):**
-> * **Spanglish competitivo real de España:** Todo el manual está redactado con la terminología real que se emplea en clanes, retransmisiones y canales de Discord en España: objetos físicos, recursos, edificios, civilizaciones y mejoras clásicas en español natural o atajos hablados (*aldeanos*, *herrería*, *arquerías*, *ballesteros*, *guerris*, *el +2 de flecha*, *Dactilera*, *pasar a Castillos*), combinados con verbos en `-ear` (*boomear*, *wallear*, *raidear*, *flotear*, *kitear*) y conceptos tácticos universales (*Straight Archers*, *Attack Move*, *Stand Ground*, *Uptime*, *Timing*, *Counter*, *Idle TC*). La primera vez que aparece un anglicismo técnico incluye una aclaración breve entre paréntesis para quienes empiezan de cero.
-> * **Reloj del juego (`F11`) vs Segundos reales:** En *AoE2 DE* las partidas igualadas (*Ranked*) corren a velocidad **`1.7x`** (`1 segundo real = 1,7 segundos de juego`). En todo el documento se distingue explícitamente entre **tiempo de reloj `F11`** (para *Build Orders*, tiempos de creación y minutos de subida) y **segundos reales** (para reacción humana, bucle de cámara y ritmo de dedos en la micro).
-> * **Prioridad Explícita y Alcance:** Cada apartado incluye su etiqueta de **`[Importancia: Crítica | Alta | Media | Baja-Situacional]`** para saber dónde invertir el esfuerzo en cada etapa. Este volumen cubre el dominio individual y `1v1` desde iniciación hasta 1800 ELO; el juego en equipo (*TG*) cuenta con su manual independiente.
-
 ---
 
 ## Parte 1: Los 14 Dominios del Rendimiento en AoE2 DE
