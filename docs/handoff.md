@@ -1,6 +1,6 @@
 # Handoff: status and pending work
 
-Last update: 2 Dec 2026 (Academy: Team Games Guide).
+Last update: 3 Dec 2026 (Clan Wars VII audit).
 
 ## How Javier works
 
@@ -38,6 +38,8 @@ Last update: 2 Dec 2026 (Academy: Team Games Guide).
 - Repo cleanup: Supabase client is now a dependency of `frontend/`, committed root `node_modules` removed, unused files removed, icon scripts in `scripts/`.
 
 ## Pending, in suggested order
+
+0. **Clan Wars VII finished (3 Dec 2026):** global audit of the tool in `docs/cw7-audit.md` (organisation, bugs and risks, improvements, how to archive it). Pending Javier's decision: move CW7 to the Legacy menu, archive backup of the `cw7_*` tables, and generalise the tool when the next tournament is announced. Read it before starting any new tournament tool.
 
 1. **Security:** RLS by role applied in Supabase on 12 Nov 2026 (see architecture.md). Web changes (teams from `leat11_team_members`, CW7 login notice, Sabaronte schedule fix) on branch `claude/project-thread-facz6b`, pending Javier's review and "a producción". Next step suggested: store the numeric Discord ID in `clan_roles` so roles survive nickname changes.
 2. **Build order audit:** done (see above).

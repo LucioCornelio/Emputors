@@ -1,5 +1,7 @@
 # Clan Wars VII draft tool (3v3)
 
+Post tournament audit (3 Dec 2026): `cw7-audit.md`.
+
 Route `/tools/clan-wars-vii`. Files: `pages/ClanWarsVII.jsx` (page, plan view, execution draft), `pages/cw7/RivalScouting.jsx` (rival tab), `pages/cw7/forecast.js` (rival model and forecast), `pages/cw7/matchPage.js` (parsing of pasted results pages), `pages/admin/DraftPlanCreator.jsx` (plan editor).
 
 ## Tournament format
