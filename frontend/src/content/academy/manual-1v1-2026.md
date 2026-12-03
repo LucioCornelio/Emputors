@@ -627,11 +627,6 @@ Cuando coinciden en sala privada miembros de franjas muy distantes (por ejemplo,
 ---
 
 ### E. Psicología Competitiva: El "Peaje de las 10 Primeras *Ranked*" y el Foco en el Proceso
-> [!WARNING]
-> **Aviso imprescindible antes de estrenarse en `1v1` Igualada (*Ranked*):**
-> El emparejamiento inicial asigna a toda cuenta nueva **`1000 ELO`**, una franja donde ya compiten jugadores con cientos de horas, dominio de aperturas y solvencia frente a la IA Difícil/Muy Difícil. Si alguien con nivel inicial de `650 ELO` entra sin conocer este funcionamiento, **encajará 7 u 8 derrotas severas consecutivas** con alto riesgo de abandono prematuro.
-> * **Recomendación del Clan:** Recordar siempre que las 10 primeras partidas son únicamente **la fase de calibración matemática** para ubicar a cada cuenta en su división real, o bien completar primero el Nivel 2 frente a la IA Difícil antes de debutar en `1v1 Ranked` (entrando ya con nivel real cercano a `850–950 ELO`).
-
 * **Evaluar por métricas de proceso, no por el resultado aislado:** En el canal de análisis del clan conviene destacar siempre los indicadores objetivos de `CaptureAge` por encima de la victoria o derrota puntual: reducir el *Idle TC* de Alta Edad Media a `<15 s` o alcanzar `120 aldeanos` garantiza la subida de ELO a medio plazo aunque esa partida concreta se haya escapado.
 
 ---
