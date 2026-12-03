@@ -39,7 +39,7 @@ Last update: 3 Dec 2026 (Clan Wars VII audit).
 
 ## Pending, in suggested order
 
-0. **Clan Wars VII finished (3 Dec 2026):** global audit of the tool in `docs/cw7-audit.md` (organisation, bugs and risks, improvements, how to archive it). Pending Javier's decision: move CW7 to the Legacy menu, archive backup of the `cw7_*` tables, and generalise the tool when the next tournament is announced. Read it before starting any new tournament tool.
+0. **Clan Wars VII finished (3 Dec 2026):** global audit of the tool in `docs/cw7-audit.md` (organisation, bugs and risks, improvements, how to archive it). Archived the same day at Javier's request: menu entry moved from Tools to Legacy (route and data unchanged), archive copies `backup.cw7_*_20261203_archive`, the only match renamed "CW7 vs DKalentando el Bingo". Still pending: Map Draft clan base out of localStorage, and generalise the tool when the next tournament is announced. Read it before starting any new tournament tool.
 
 1. **Security:** RLS by role applied in Supabase on 12 Nov 2026 (see architecture.md). Web changes (teams from `leat11_team_members`, CW7 login notice, Sabaronte schedule fix) on branch `claude/project-thread-facz6b`, pending Javier's review and "a producción". Next step suggested: store the numeric Discord ID in `clan_roles` so roles survive nickname changes.
 2. **Build order audit:** done (see above).

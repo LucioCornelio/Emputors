@@ -186,7 +186,6 @@ const Navbar = () => {
           <span style={{ cursor: 'default', padding: '0 15px', color: '#a0aab5', fontSize: '14px', fontWeight: '500' }}>Tools ▾</span>
           {dropdown === 'tools' && (
             <div style={dropdownStyle}>
-              <Link to="/tools/clan-wars-vii" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Clan Wars VII (3v3)</Link>
               <Link to="/tools/advanced-search" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Advanced Search</Link>
             </div>
           )}
@@ -197,6 +196,7 @@ const Navbar = () => {
           <span style={{ cursor: 'default', padding: '0 15px', color: '#a0aab5', fontSize: '14px', fontWeight: '500' }}>Legacy ▾</span>
           {dropdown === 'legacy' && (
             <div style={dropdownStyle}>
+              <Link to="/tools/clan-wars-vii" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Clan Wars VII (3v3)</Link>
               <Link to="/tools/leat11" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>LEAT11 Draft</Link>
             </div>
           )}
@@ -261,8 +261,8 @@ const MOBILE_SECTIONS = [
   { title: null, links: [['/', 'Home']] },
   { title: 'Academy', links: [['/academy/build-orders', 'Build Orders'], ...GUIDES.map(g => [`/academy/guides/${g.id}`, g.menu])] },
   { title: 'Tournaments', links: [['/tournaments/current', 'Current Event'], ['/tournaments/past-events', 'Past Events'], ['/tournaments/hall-of-fame', 'Hall of Fame']] },
-  { title: 'Tools', links: [['/tools/clan-wars-vii', 'Clan Wars VII (3v3)'], ['/tools/advanced-search', 'Advanced Search']] },
-  { title: 'Legacy', links: [['/tools/leat11', 'LEAT11 Draft']] },
+  { title: 'Tools', links: [['/tools/advanced-search', 'Advanced Search']] },
+  { title: 'Legacy', links: [['/tools/clan-wars-vii', 'Clan Wars VII (3v3)'], ['/tools/leat11', 'LEAT11 Draft']] },
   { title: 'Clan', links: [['/clan/roster', 'Roster'], ['/clan/about', 'About']] },
 ];
 

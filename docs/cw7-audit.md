@@ -127,9 +127,11 @@ Propuesta en dos fases:
 
 No conviene borrar ni vaciar las tablas `cw7_*`: el scouting de rivales (DKalentando, DKmino, Potassium...) puede servir si se repiten rivales.
 
-## 7. Pendiente de decisión de Javier
+## 7. Decisiones
 
-1. Mover CW7 a Legacy en el menú (sí / no).
-2. Copia de archivo de las tablas `cw7_*` y renombrar el partido "New match".
-3. Guardar la base de % del Map Draft fuera del navegador.
-4. Cuándo generalizar la herramienta (recomendado: al anunciarse el próximo torneo).
+3 dic 2026: Javier eligió "Legacy + copia de archivo". Hecho: CW7 movida al menú Legacy, copias `backup.cw7_draft_plans_20261203_archive` (8), `backup.cw7_rival_drafts_20261203_archive` (23), `backup.cw7_rival_profiles_20261203_archive` (3), `backup.cw7_civ_scenarios_20261203_archive` (1), y partido renombrado a "CW7 vs DKalentando el Bingo".
+
+Pendiente:
+
+1. Guardar la base de % del Map Draft fuera del navegador.
+2. Cuándo generalizar la herramienta (recomendado: al anunciarse el próximo torneo).
