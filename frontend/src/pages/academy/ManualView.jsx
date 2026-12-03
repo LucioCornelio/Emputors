@@ -26,7 +26,7 @@ const mdComponents = (narrow) => ({
   a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer" style={{ color: C.gold }}>{children}</a>,
   hr: () => <hr style={{ border: 'none', borderTop: `1px solid ${C.border}`, margin: '22px 0' }} />,
   ul: ({ children }) => <ul style={{ margin: '6px 0', paddingLeft: '22px' }}>{children}</ul>,
-  ol: ({ children }) => <ol style={{ margin: '6px 0', paddingLeft: '24px' }}>{children}</ol>,
+  ol: ({ children, start }) => <ol start={start} style={{ margin: '6px 0', paddingLeft: '24px' }}>{children}</ol>,
   li: ({ children }) => <li style={{ margin: '5px 0' }}>{children}</li>,
   mark: ({ children }) => <mark style={{ background: 'rgba(255,215,0,0.35)', color: '#fff', borderRadius: '2px', padding: '0 1px' }}>{children}</mark>,
   span: (props) => {
