@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '../../supabaseClient';
 import { isMapDraft } from './mapDrafts';
 import { fitRivalModel, analyzeScenarios, PA3_TURNS } from './mapDraftEngine';
+import useUnsavedWarning from './useUnsavedWarning';
 
 // Map Draft: likely final maps and our best line against one rival, before the match.
 // Sandbox: saved in this browser only. Matches: the map draft setup is saved as JSON in the
@@ -31,6 +32,7 @@ export default function MapDraftPlanner({ C, MAP_POOL, CIVS, rivalDrafts, getMap
   const [matches, setMatches] = useState([]);
   const [matchId, setMatchId] = useState(() => { try { return localStorage.getItem(MATCH_KEY) || ''; } catch { return ''; } });
   const [saveStatus, setSaveStatus] = useState('');
+  useUnsavedWarning(saveStatus);
   const timer = useRef(null);
   useEffect(() => {
     try { localStorage.setItem(MATCH_KEY, matchId); } catch { /* storage unavailable */ }

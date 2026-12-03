@@ -131,6 +131,8 @@ No conviene borrar ni vaciar las tablas `cw7_*`: el scouting de rivales (DKalent
 
 3 dic 2026: Javier eligió "Legacy + copia de archivo". Hecho: CW7 movida al menú Legacy, copias `backup.cw7_draft_plans_20261203_archive` (8), `backup.cw7_rival_drafts_20261203_archive` (23), `backup.cw7_rival_profiles_20261203_archive` (3), `backup.cw7_civ_scenarios_20261203_archive` (1), y partido renombrado a "CW7 vs DKalentando el Bingo".
 
+3 dic 2026, fase 1 de mejoras (robustez en vivo): resueltos F1, F2, F7, F8, F9, F10 y F11.
+
 Pendiente:
 
 1. Guardar la base de % del Map Draft fuera del navegador.
