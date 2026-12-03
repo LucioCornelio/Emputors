@@ -10,7 +10,7 @@ Last update: 3 Dec 2026 (Clan Wars VII audit).
 
 ## Done in December 2026
 
-- Academy menu (2 Dec 2026): "Build Orders" became an "Academy" dropdown (Build Orders + guides from `src/content/academy/guides.js`). First guide: Team Games Guide (`/academy/guides/team-games`), with the Quick Panel (3v3 timings, from Javier's `Panfleto_Visual_Tiempos_TG_3v3.html`) and the Master Manual (`Manual_Maestro_TG_AoE2_2026.md`, stored unaltered). Public, no login. New dependencies: `react-markdown`, `remark-gfm` (loaded only on the manual tab). Handicap calculator uses typed ELOs only: Supabase has no member ELOs. Next idea: a 1v1 manual as a second guide.
+- Academy menu (2 Dec 2026): "Build Orders" became an "Academy" dropdown (Build Orders + guides from `src/content/academy/guides.js`). First guide: Team Games Guide (`/academy/guides/team-games`), with the Quick Panel (3v3 timings, from Javier's `Panfleto_Visual_Tiempos_TG_3v3.html`) and the Master Manual (`Manual_Maestro_TG_AoE2_2026.md`, stored unaltered). Public, no login. New dependencies: `react-markdown`, `remark-gfm` (loaded only on the manual tab). Handicap calculator uses typed ELOs only: Supabase has no member ELOs. Second guide (3 Dec 2026): 1v1 Guide (`/academy/guides/1v1`), Master Manual only, from Javier's `guia_estrategica_aoe2_de.md` stored as `manual-1v1-2026.md` (only changes: the "Enfoque del Manual" note and the "Aviso imprescindible" warning in Parte 6 E removed at his request).
 
 ## Done in November 2026
 

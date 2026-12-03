@@ -14,6 +14,15 @@ export const GUIDES = [
       { id: 'panel', label: 'Quick Panel (3v3 Timings)', kind: 'timings' },
     ],
   },
+  {
+    id: '1v1',
+    menu: '1v1 Guide',
+    title: '1v1 Guide',
+    subtitle: 'Individual play from 0 to 1800 ELO: curriculum, training and mentoring.',
+    tabs: [
+      { id: 'manual', label: 'Master Manual', kind: 'markdown', load: () => import('./manual-1v1-2026.md?raw').then(m => m.default) },
+    ],
+  },
 ];
 
 export const guideById = (id) => GUIDES.find(g => g.id === id);
