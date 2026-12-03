@@ -17,10 +17,30 @@ const C = {
   gold: '#ffd700', cyan: '#00c8c8', red: '#ff6666', green: '#4caf50', blue: '#66b2ff'
 };
 
+// Live draft state kept in this browser, so a reload in the middle of a draft does not lose it (12 hours)
+const EXEC_KEY = 'cw7-exec-draft-v1';
+const EXEC_TTL = 12 * 60 * 60 * 1000;
+const loadExecState = () => {
+  try {
+    const s = JSON.parse(localStorage.getItem(EXEC_KEY)) || {};
+    return s.at && Date.now() - s.at < EXEC_TTL ? s : {};
+  } catch { return {}; }
+};
+
 const getMapImageName = (mapName) => {
   if (mapName === "Tres Leches") return "Tres_leches";
   if (mapName === "Grand Bara") return "Grand_Bara";
   return mapName;
+};
+
+// cw7_draft_plans rows to { map: { plan: roles } }
+const formatPlans = (rows) => {
+  const formatted = {};
+  rows.forEach(row => {
+    if (!formatted[row.map_name]) formatted[row.map_name] = {};
+    formatted[row.map_name][row.plan_name] = row.roles;
+  });
+  return formatted;
 };
 
 const getCivImage = (civName) => {
@@ -30,6 +50,9 @@ const getCivImage = (civName) => {
 
 function ClanWarsVII() {
   const [activeTab, setActiveTab] = useState('executionDraft');
+  const [savedExec] = useState(loadExecState);
+  const [restored, setRestored] = useState(() => !!(savedExec.cmId || savedExec.maps?.length || Object.keys(savedExec.assigned || {}).length));
+  const [loadErrors, setLoadErrors] = useState([]);
   const [incomingMaps, setIncomingMaps] = useState(null); // maps sent from Map Draft to Civ Planner
 
   // Access: plans and scouting are readable by clan members only (RLS). 'anon' | 'member' | 'other'
@@ -54,21 +77,21 @@ function ClanWarsVII() {
   const containerRef = useRef(null);
 
   // --- STATE: EXECUTION DRAFT ---
-  const [draftMode, setDraftMode] = useState("PA3"); 
-  const [selectedExecMaps, setSelectedExecMaps] = useState([]); 
+  const [draftMode, setDraftMode] = useState(savedExec.draftMode || "PA3");
+  const [selectedExecMaps, setSelectedExecMaps] = useState(savedExec.maps || []);
   const [draftPlans, setDraftPlans] = useState({}); 
-  const [selectedPlans, setSelectedPlans] = useState({}); 
+  const [selectedPlans, setSelectedPlans] = useState(savedExec.plans || {});
 
-  const [cmId, setCmId] = useState("");
-  const [isHost, setIsHost] = useState(true);
-  const [roleAssigned, setRoleAssigned] = useState(false);
+  const [cmId, setCmId] = useState(savedExec.cmId || "");
+  const [isHost, setIsHost] = useState(savedExec.isHost ?? true);
+  const [roleAssigned, setRoleAssigned] = useState(!!savedExec.roleAssigned);
   const [syncing, setSyncing] = useState(false);
   const [isConnected, setIsConnected] = useState(false);
   const [liveSocket, setLiveSocket] = useState(null);
   
   const [draft, setDraft] = useState({ picks: [], oppPicks: [], oppShared: [], bans: [], ourBans: [], snipedMine: [], snipedTheirs: [], bansByMe: [], bansByOpp: [], bansByAdmin: [] });
-  const [assigned, setAssigned] = useState({});
-  const [essentialOverrides, setEssentialOverrides] = useState({});
+  const [assigned, setAssigned] = useState(savedExec.assigned || {});
+  const [essentialOverrides, setEssentialOverrides] = useState(savedExec.essentials || {});
   const [syncMessage, setSyncMessage] = useState("");
   const [isReplay, setIsReplay] = useState(false);
   const pollRef = useRef(null);
@@ -76,17 +99,22 @@ function ClanWarsVII() {
   // --- STATE: RIVAL FORECAST ---
   const [rivalDrafts, setRivalDrafts] = useState([]);
   const [rivalProfiles, setRivalProfiles] = useState([]);
-  const [selectedRival, setSelectedRival] = useState("");
+  const [selectedRival, setSelectedRival] = useState(savedExec.rival || "");
   const [draftTurns, setDraftTurns] = useState([]);
   const [eventCount, setEventCount] = useState(0);
   // Civ Planner match brought into the Execution Draft (cw7_civ_scenarios)
   const [planMatches, setPlanMatches] = useState([]);
   const [execMatchId, setExecMatchId] = useState(() => { try { return localStorage.getItem('cw7-exec-match') || ''; } catch { return ''; } });
-  const [execScenario, setExecScenario] = useState('auto'); // 'auto' or scenario index
+  const [execScenario, setExecScenario] = useState(savedExec.scenario ?? 'auto'); // 'auto' or scenario index
   const isHostRef = useRef(isHost);
   const draftBoardRef = useRef(null);
 
   useEffect(() => { isHostRef.current = isHost; }, [isHost]);
+  useEffect(() => {
+    const state = { at: Date.now(), draftMode, maps: selectedExecMaps, plans: selectedPlans, cmId, isHost, roleAssigned, assigned, essentials: essentialOverrides, rival: selectedRival, scenario: execScenario };
+    try { localStorage.setItem(EXEC_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
+  }, [draftMode, selectedExecMaps, selectedPlans, cmId, isHost, roleAssigned, assigned, essentialOverrides, selectedRival, execScenario]);
+  useEffect(() => { if (isConnected) setRestored(false); }, [isConnected]);
   useEffect(() => {
     return () => { if (liveSocket) liveSocket.disconnect(); };
   }, [liveSocket]);
@@ -106,36 +134,31 @@ function ClanWarsVII() {
     document.title = 'Clan Wars VII Assistant | Emputors';
     
     const fetchData = async () => {
-      try {
-        const res = await fetch('/db_3v3.json');
-        const data = await res.json();
-        setDb(data);
-        if (data && data.maps) {
+      const errors = [];
+      const [meta, plans, rivals, profiles, matches] = await Promise.all([
+        fetch('/db_3v3.json').then(r => r.json()).catch(() => null),
+        supabase.from('cw7_draft_plans').select('*'),
+        supabase.from('cw7_rival_drafts').select('*').order('created_at', { ascending: false }),
+        supabase.from('cw7_rival_profiles').select('*'),
+        supabase.from('cw7_civ_scenarios').select('*').order('match_date', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }),
+      ]);
+
+      if (meta) {
+        setDb(meta);
+        if (meta.maps) {
             const preferred = ["Fortress", "Tres Leches", "Grand Bara", "Crescent"];
-            const defaultMap = preferred.find(m => data.maps[m]) || Object.keys(data.maps)[0];
+            const defaultMap = preferred.find(m => meta.maps[m]) || Object.keys(meta.maps)[0];
             if (defaultMap) setSelectedMetaMap(defaultMap);
         }
-      } catch (err) { console.error("Error loading db_3v3:", err); }
+      } else errors.push('meta statistics');
 
-      const { data: planData, error: planError } = await supabase.from('cw7_draft_plans').select('*');
-      if (planData) {
-        const formatted = {};
-        planData.forEach(row => {
-          if (!formatted[row.map_name]) formatted[row.map_name] = {};
-          formatted[row.map_name][row.plan_name] = row.roles;
-        });
-        setDraftPlans(formatted);
-      } else if (planError) {
-        console.error("Error loading plans:", planError);
-      }
+      if (plans.data) setDraftPlans(formatPlans(plans.data)); else errors.push('draft plans');
+      if (rivals.data) setRivalDrafts(rivals.data); else errors.push('rival drafts');
+      if (profiles.data) setRivalProfiles(profiles.data); else errors.push('rival profiles');
+      if (matches.data) setPlanMatches(matches.data); else errors.push('Civ Planner matches');
+      [plans, rivals, profiles, matches].forEach(r => { if (r.error) console.error('CW7 load error:', r.error); });
 
-      const { data: rivalData } = await supabase.from('cw7_rival_drafts').select('*').order('created_at', { ascending: false });
-      if (rivalData) setRivalDrafts(rivalData);
-      const { data: profileData } = await supabase.from('cw7_rival_profiles').select('*');
-      if (profileData) setRivalProfiles(profileData);
-      const { data: matchData } = await supabase.from('cw7_civ_scenarios').select('*').order('match_date', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false });
-      if (matchData) setPlanMatches(matchData);
-
+      setLoadErrors(errors);
       setLoading(false);
     };
 
@@ -384,14 +407,18 @@ function ClanWarsVII() {
   // Reload plans after they are saved in Plan Creator (no F5 needed)
   const refreshPlans = async () => {
       const { data } = await supabase.from('cw7_draft_plans').select('*');
-      if (!data) return;
-      const formatted = {};
-      data.forEach(row => {
-          if (!formatted[row.map_name]) formatted[row.map_name] = {};
-          formatted[row.map_name][row.plan_name] = row.roles;
-      });
-      setDraftPlans(formatted);
+      if (data) setDraftPlans(formatPlans(data));
   };
+
+  // Civ Planner matches, reloaded every time the Execution Draft tab is opened (changes made in the Civ Planner show without F5)
+  const refreshMatches = async () => {
+      const { data } = await supabase.from('cw7_civ_scenarios').select('*').order('match_date', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false });
+      if (data) setPlanMatches(data);
+  };
+  useEffect(() => {
+      if (activeTab === 'executionDraft' && !loading) refreshMatches();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
 
   const refreshRivalDrafts = async () => {
       const { data } = await supabase.from('cw7_rival_drafts').select('*').order('created_at', { ascending: false });
@@ -462,6 +489,7 @@ function ClanWarsVII() {
   const confirmAssignment = (mapName, roleName, civ) => setAssigned(prev => ({ ...prev, [`${mapName}_${roleName}`]: civ }));
   const clearAssignment = (mapName, roleName) => setAssigned(prev => { const next = { ...prev }; delete next[`${mapName}_${roleName}`]; return next; });
   const resetDraft = () => { 
+    setRestored(false);
     setDraft({ picks: [], oppPicks: [], oppShared: [], bans: [], ourBans: [], snipedMine: [], snipedTheirs: [], bansByMe: [], bansByOpp: [], bansByAdmin: [] }); 
     setAssigned({}); 
     setEssentialOverrides({});
@@ -548,11 +576,19 @@ function ClanWarsVII() {
         <div onClick={() => setActiveTab('civPlanner')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'civPlanner' ? C.gold : '#888', borderBottom: activeTab === 'civPlanner' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Civ Planner</div>
         <div onClick={() => setActiveTab('mapDraft')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'mapDraft' ? C.gold : '#888', borderBottom: activeTab === 'mapDraft' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Map Draft</div>
         <div onClick={() => setActiveTab('metaExplorer')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'metaExplorer' ? C.gold : '#888', borderBottom: activeTab === 'metaExplorer' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Meta Explorer</div>
-        <div onClick={() => setActiveTab('planCreator')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'planCreator' ? C.gold : '#888', borderBottom: activeTab === 'planCreator' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Plan Creator</div>
+        {isAdmin && (
+          <div onClick={() => setActiveTab('planCreator')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'planCreator' ? C.gold : '#888', borderBottom: activeTab === 'planCreator' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Plan Creator</div>
+        )}
         <div onClick={() => setActiveTab('rivalScouting')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'rivalScouting' ? C.gold : '#888', borderBottom: activeTab === 'rivalScouting' ? `3px solid ${C.gold}` : '3px solid transparent', transition: 'all 0.2s' }}>Rival Scouting</div>
       </div>
 
       <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: activeTab === 'executionDraft' ? '50vh' : '20px' }}>
+
+        {loadErrors.length > 0 && (
+            <div style={{ backgroundColor: C.card, border: `1px solid ${C.border}`, borderLeft: `3px solid ${C.red}`, borderRadius: '6px', padding: '12px 15px', color: C.textMain, fontSize: '13px' }}>
+                <strong style={{ color: C.red }}>Some data could not be loaded:</strong> {loadErrors.join(', ')}. Check the connection and press F5.
+            </div>
+        )}
 
         {(access === 'anon' || access === 'other') && activeTab !== 'metaExplorer' && (
             <div style={{ backgroundColor: C.card, border: `1px solid ${C.border}`, borderLeft: `3px solid ${C.gold}`, borderRadius: '6px', padding: '12px 15px', color: C.textMain, fontSize: '13px' }}>
@@ -632,7 +668,7 @@ function ClanWarsVII() {
                 </div>
 
                 {/* 2. CAPTAINS MODE CONNECTION */}
-                <div style={{ backgroundColor: '#1a1c23', padding: '15px', borderRadius: '6px', border: `1px solid ${C.borderMed}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px', flex: '1 1 50%', width: '50%', minWidth: 0, animation: (isMapSelectionComplete && !roleAssigned) ? 'pulseCyan 2s infinite' : 'none' }}>
+                <div style={{ backgroundColor: '#1a1c23', padding: '15px', borderRadius: '6px', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px', flex: '1 1 50%', width: '50%', minWidth: 0, animation: (isMapSelectionComplete && !roleAssigned) ? 'pulseCyan 2s infinite' : 'none' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span style={{ color: C.gold, fontSize: '11px', fontWeight: 'bold' }}>2. CAPTAINS MODE SYNC:</span>
                         <select value={selectedRival} onChange={(e) => setSelectedRival(e.target.value)} title="Rival for the pick forecast (stored drafts in Rival Scouting)" style={{ marginLeft: 'auto', backgroundColor: '#1e212b', color: selectedRival ? C.gold : '#888', border: '1px solid #444', padding: '3px 6px', borderRadius: '4px', fontSize: '11px', outline: 'none', cursor: 'pointer' }}>
@@ -646,10 +682,10 @@ function ClanWarsVII() {
                         {!roleAssigned ? (
                         <div style={{ display: 'flex', gap: '5px' }}>
                             <button onClick={() => { setIsHost(true); setRoleAssigned(true); }} style={{ backgroundColor: C.blue, color: '#161920', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}>HOST</button>
-                            <button onClick={() => { setIsHost(false); setRoleAssigned(true); }} style={{ backgroundColor: C.red, color: '#161920', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}>GUEST</button>
+                            <button onClick={() => { setIsHost(false); setRoleAssigned(true); }} style={{ backgroundColor: C.gold, color: '#161920', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}>GUEST</button>
                         </div>
                         ) : (
-                        <button onClick={() => setRoleAssigned(false)} style={{ backgroundColor: isHost ? C.blue : C.red, color: '#161920', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}>ROLE: {isHost ? 'HOST' : 'GUEST'} ✎</button>
+                        <button onClick={() => setRoleAssigned(false)} style={{ backgroundColor: isHost ? C.blue : C.gold, color: '#161920', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}>ROLE: {isHost ? 'HOST' : 'GUEST'} ✎</button>
                         )}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -672,6 +708,9 @@ function ClanWarsVII() {
                             ↻ RESET DRAFT
                         </button>
                     </div>
+                    {restored && !isConnected && (
+                        <span style={{ fontSize: '10px', color: '#aaa', lineHeight: 1.4 }}>Restored from this browser: maps, role, draft link and confirmed civs. Press Connect to resume the draft, or Reset Draft to start a new one.</span>
+                    )}
                 </div>
             </div>
 
@@ -1326,7 +1365,7 @@ function ClanWarsVII() {
 
         {/* --- VIEW: PLAN CREATOR --- */}
         <div style={{ display: activeTab === 'planCreator' ? 'block' : 'none', margin: '-20px' }}>
-            <DraftPlanCreator onPlansChanged={refreshPlans} />
+            {isAdmin && <DraftPlanCreator onPlansChanged={refreshPlans} />}
         </div>
 
         {/* --- VIEW: RIVAL SCOUTING --- */}

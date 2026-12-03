@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../supabaseClient';
+import useUnsavedWarning from './useUnsavedWarning';
 
 // Civ Planner: share out the suggested civs of each map's plan across the 3 (PA3) or 5 (BO5)
 // maps, with no civ used twice.
@@ -62,6 +63,7 @@ export default function CivPlanner({ C, MAP_POOL, CIVS, draftPlans, getCivImage,
   const [scIdx, setScIdx] = useState(0);
   const [view, setView] = useState('plan');
   const [saveStatus, setSaveStatus] = useState('');
+  useUnsavedWarning(saveStatus);
   const [editing, setEditing] = useState(null); // editKey of the role whose list is being edited
   const [copied, setCopied] = useState('');
   const [loaded, setLoaded] = useState(false);

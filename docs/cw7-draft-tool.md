@@ -17,6 +17,8 @@ Route `/tools/clan-wars-vii`. Files: `pages/ClanWarsVII.jsx` (page, plan view, e
 
 ## Execution draft
 
+- Live draft state (mode, maps, plans, draft link, Host / Guest, confirmed civs, essentials, rival, scenario) is kept in localStorage `cw7-exec-draft-v1` for 12 hours: a reload restores it and a note asks to press Connect. Reset Draft clears it. Civ Planner matches reload every time the tab is opened.
+- The Plan Creator tab shows for the admin only. Host is blue and Guest gold everywhere. Civ Planner and Map Draft warn before closing the page with a save pending. If a data source fails to load, a red notice names it.
 - Connects to a live aoe2cm draft as spectator (socket.io, `set_role` SPECTATOR with the name `Emputors`) or loads a finished one (single `replay` event). Connection status is visible.
 - aoe2cm-like board: picks fill from the centre outwards, bans per team with a separator, per-side bans and snipes, hidden picks handled. Both sides cannot hold the same civ.
 - Bench redesign: available, taken and banned civs per role at a glance.
