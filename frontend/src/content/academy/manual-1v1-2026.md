@@ -1,7 +1,5 @@
 # Manual Maestro de Age of Empires II: Definitive Edition (De 0 a 1800 ELO)
 
----
-
 ## Parte 1: Los 14 Dominios del Rendimiento en AoE2 DE
 
 Para progresar desde cero hasta **1800 ELO**, el rendimiento competitivo se divide en **14 dominios**. Dominar los bloques de importancia **Crítica** y **Alta** aporta el 85% del ascenso; los de importancia **Media** o **Baja-Situacional** deciden partidas igualadas en franjas avanzadas.
@@ -54,16 +52,19 @@ flowchart LR
 6. **Prohibir la Campana Urbana:** Desvincular su tecla en opciones. En su lugar se emplea siempre **`Seek Shelter`** *(buscar refugio)* seleccionando únicamente los 4–5 aldeanos en peligro sin paralizar el resto de la economía.
 7. **Reloj de partida (`F11`):** Activar siempre `F11` en pantalla. Conviene tener presente que `1 minuto de reloj F11` equivale a solo **`35 segundos reales`** a velocidad competitiva (`1.7x`).
 
-#### B. MODs Competitivos Esenciales (100% Legales en Ranked) `[Importancia: Alta]`
-| Función | Mod Recomendado (Buscador del juego) | Qué soluciona en partida |
+#### B. Pack de MODs Competitivos del Clan (100% Legales en Ranked) `[Importancia: Alta]`
+Ordenados por función para instalar directamente desde el buscador integrado del juego sin duplicidades ni conflictos:
+
+| Categoría | MODs Recomendados (Nombre exacto en el buscador) | Qué aporta en partida |
 | :--- | :--- | :--- |
-| **Árboles y Huecos** | `Anne_HK - Selected Small Trees (with Grid Shadow)` | Dibuja la casilla exacta del tronco; evita el 95% de los huecos falsos al *wallear*. |
-| **Terreno Limpio** | `Zetnus - Improved Grid` + `Useless Plants Remover` + `No Tree Stumps` | Borra matojos decorativos y tocones para ver al segundo si se abrió un *Overchop*. |
-| **Lectura de Cimientos** | `Anne_HK - Building Foundation Label (with Player Color)` | Pone un rótulo claro sobre cualquier cimiento enemigo al 1% (arquería, establo, taller, mercado). |
-| **Panel e Inactivos** | `Anne_HK - Better Resource Panel` + `Idle Villager Pointer` | Limpia el marcador superior de recursos y clava una flecha gigante sobre cada aldeano parado. |
-| **Claridad en Micro** | `Improved Mangonel Shot Visibility` + `Anne_HK - Monk Pointer` + `Smaller Mule Carts` | Resalta los proyectiles de mangonel en el aire, marca a los monjes y encoge los carros de mulas. |
-| **Estadísticas Reales** | `Improved Extended Tooltips` | Enseña los daños extra numéricos exactos, recarga y retardo de animación de cada unidad y mejora. |
-| **Muros, Pesca y Reliquias** | `Anne_HK - New Palisade Wall (Player Color)` / `Short Walls` + `Bigger Relics` + `Bold Fish Border` | Deja ver unidades detrás de las vallas y hace imposibles de pasar por alto las reliquias y bancos de pesca. |
+| **Árboles y Terreno Limpio** | `Anne_HK - Identical Pine Trees with Grid Shadow` + `No more plants` + `No Stumps` + `Green Smooth Terrain` | Pinos uniformes con sombra exacta en la casilla, terreno limpio sin matojos ni tocones para cazar al segundo cualquier hueco u *Overchop*. |
+| **Muros, Cimientos y Recursos** | `4142_Short Walls` + `Anne_HK - Building Foundation Label (with Player Color)` + `CubeBerries standard resolution` + `Anne_HK - Bigger and Eye-catching Relic` | Empalizadas bajas que no tapan unidades, rótulos claros en cimientos rivales al 1%, bayas en cubo limpio y reliquias imposibles de pasar por alto. |
+| **Agua y Mapas Híbridos** | `Anne_HK - New Fish Border` + `Anne_HK - New Dock for Fish Boom` | Borde de alta visibilidad en bancos de pesca y diseño optimizado de muelle para colocar pesqueros y trampas sin choques. |
+| **Panel, Inactivos y Alertas** | `Anne_HK - Better Resource Panel and Idle Villager Icon` + `2589_Advanced Idle Pointer` + `Alert for Empty Queue (1 Unit)` + `Huge Number` | Panel superior más legible, flecha gigante sobre cada aldeano inactivo, aviso visual cuando la cola baja a 1 unidad y números grandes en grupos/colas. |
+| **Micro, Monjes y Punteros** | `Anne_HK - Monk Pointer (Always Visible)` + `Anne_HK - Boar Pointer` + `[KoBHV] Villager Highlighter` + `Improved Mangonel Shot Visibility` + `Smaller Mule Carts` | Señalización clara de monjes, jabalíes y aldeanos, piedras de mangonel visibles en el aire para hacer *Split* (**flanco**) y carros de mulas compactos. |
+| **Cursores y Grupos de Control** | `[KoBHV] Knock Out Area Attack Cursor` + `[KoBHV] Mouse Cursor Set` + `Control Groups - Fixed Positions (TheViper edition)` | Cursor de alto contraste con radio exacto para `Attack Ground` y posición fija de los números de grupos de control. |
+| **Estadísticas y Arranque** | `14335_Improved Extended Tooltips` + `No Intro` + `Interactive Build Order Guide` | Muestra daños extra reales, recarga y *Frame Delay* en las descripciones, salta la intro al abrir el juego y añade las prácticas de *Build Orders* de Cicero. |
+| **Opcionales de UI y Guías Visuales** | `0xDB Map Color Clarity UI 2.0b` · `Transparent Default UI` · `3080_Centered Minimap` · `[KoBHV] Dark Age Town Center` · `TC Orbit Green` · `Sheep Ring` | Personalización del minimapa/HUD y anillos de referencia en TC y ovejas. *(Nota: si tras un parche oficial se descuadra el HUD, probar desactivando `Transparent Default UI` o `3080_Centered Minimap`, ya que modifican los mismos archivos de interfaz).* |
 
 #### C. Mini-Diccionario Rápido (Cómo Hablamos en Discord ↔ Texto Oficial del Juego) `[Importancia: Crítica para Día 1]`
 Tabla de referencia para conectar al instante las *calls* *(avisos por voz)* habituales del clan con los botones de la interfaz:
@@ -626,7 +627,7 @@ Cuando coinciden en sala privada miembros de franjas muy distantes (por ejemplo,
 
 ---
 
-### E. Psicología Competitiva: El "Peaje de las 10 Primeras *Ranked*" y el Foco en el Proceso
+### E. Psicología Competitiva: Foco en el Proceso
 * **Evaluar por métricas de proceso, no por el resultado aislado:** En el canal de análisis del clan conviene destacar siempre los indicadores objetivos de `CaptureAge` por encima de la victoria o derrota puntual: reducir el *Idle TC* de Alta Edad Media a `<15 s` o alcanzar `120 aldeanos` garantiza la subida de ELO a medio plazo aunque esa partida concreta se haya escapado.
 
 ---
@@ -650,4 +651,3 @@ Cuando coinciden en sala privada miembros de franjas muy distantes (por ejemplo,
   8. **Sesión 08 — Castillos: TCs, Guerris, Meta de CA y Anti-Cheese:** Tabla de ratios, `1/2/3 TCs`, uso profesional del guerri, juego con y contra *CA* y freno a *All-ins* *(Práctica: Superboom 70 Paladines `<31:00 F11`)*.
   9. **Sesión 09 — De 1500 a 1800 ELO:** Ventanas de *Uptime*, cero *Overqueue*, mercado agresivo, jugar por delante vs por detrás y guerras de *Trash* *(Práctica: Guardado en min 16:30 jugado de 4 formas)*.
   10. **Sesión 10 — Auditoría de Partidas en 5 Saltos:** Cómo localizar la primera ficha de dominó en `CaptureAge` y superar cualquier meseta *(Práctica: Registro de las 10 derrotas)*.
-
