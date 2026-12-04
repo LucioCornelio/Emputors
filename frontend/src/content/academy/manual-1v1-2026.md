@@ -206,7 +206,7 @@ flowchart TD
 
 1. **¿Cuándo abrir a `1 arquería` vs `2 arquerías` (*Straight Archers*)?**
    * **`1 arquería` (El estándar moderno en 1400–2000 ELO):** Solo pide `175 de madera` y `4 aldeanos en oro`. Sobra madera para meter herrería y `el +1 de flecha` al instante, *granjear* a `14–16 granjas` sin ahogarse, intercalar `3–4 guerris` si hace falta y clavar un ***Uptime* a Castillos demoledor (`~19:00–20:00`)** con `12–15 arqueros` vivos listos para pasar a ballesteros con `el +2 de flecha`. Es la opción por defecto en mapas cerrables o subidas de `19 pop`.
-   * **`2 arquerías`:** Exige `350 de madera` de golpe + `7–8 en oro` + `4 en madera` solo para sostener cola, retrasando las granjas y el pase a **Castillos** casi `2 minutos`. **Solo compensa cuando:** (a) el rival tiene un mapa muy abierto (*oro y bayas forward*) donde se le van a matar aldeanos antes de que cierre; (b) se lleva una civilización con bono directo para sostenerlo (*Etíopes, Britanos, Mayas, Vikingos, Sarracenos*); o (c) urge masa inmediata contra infantería o muchos *Scouts* en abierto. *(Trampa clásica: jugar 2 arquerías contra alguien ya cerrado que defiende con 1 arquería de guerris → el rival llega 2 minutos antes a Castillos y arrasa).*
+   * **`2 arquerías`:** Exige `350 de madera` de golpe + `7–8 en oro` + `4 en madera` solo para sostener cola, retrasando las granjas y el pase a **Castillos** casi `2 minutos`. **Solo compensa cuando:** (a) el rival tiene un mapa muy abierto (*oro y bayas forward*) donde se le van a matar aldeanos antes de que cierre; (b) se lleva una civilización con bono directo para sostenerlo (*Etíopes, Britanos, Mayas, Vikingos, Sarracenos*); o (c) urge masa inmediata contra infantería o muchos *Scouts* en abierto. *(Trampa típica: jugar 2 arquerías contra alguien ya cerrado que defiende con 1 arquería de guerris → el rival llega 2 minutos antes a Castillos y arrasa).*
 
 2. **¿Cuándo abrir `MAA` (hombres de armas) vs `Straight Archers`?**
    * **Abrir `MAA` cuando:** (a) se busca **reventar constructores e impedir que el rival se *wallee* gratis** en el min `9:15` (contra *Scouts*, *FC* codicioso o incluso *Straight Archers* si el rival tiene colinas pegadas a bayas, bosque u oro, donde defender *MAA* nunca es sencillo y suele forzar tiempo parado o bajas); (b) toca mal mapa y conviene llevar el fuego a la base contraria desde el segundo 1; o (c) la civ tiene bono de infantería/economía temprana (*Japoneses, Celtas, Malíes, Birmanos, Búlgaros, Romanos, Dravídicos*).
@@ -460,7 +460,7 @@ Nunca deben abrirse TCs en piloto automático. En el minuto `19:00` hay que resp
 | **2 TCs de Ritmo (*Tempo*)** *(Estándar en 1450–1800)* | Partida igualada con ejércitos vivos en mitad del mapa (jinetes contra ballesteros o espejo). | Abrir **1 solo TC extra** pegado a madera y oro secundario seguro. Solo exige `6 granjeros` nuevos, permitiendo pagar **Balística / `el +2 de defensa` + taller/monasterio + producción constante**, y añadir el `3.er TC` en el min `23–24` con el mapa ganado. | Clavar el `2.º TC` en una colina adelantada expuesta donde 1 mangonel y 15 ballesteros lo cancelan o acampan. |
 | **3 TCs *Boom* Directo** | (1) Se barrió el ejército enemigo al subir; (2) Base cerrada a cal y canto con mapa excelente; o (3) Apertura de ballesteros con mejor *Uptime* tras pasos estrechos fáciles de guardar con `1 mangonel`. | Subir rápido a `125+ aldeanos`, meter **Carro de mano** rondando las `34 granjas` y pasar por encima por peso económico en un *Timing* temprano de Imperial. | Meter `3 TCs` teniendo apenas `12 granjas` (se paran los 3 TCs y la tropa a la vez) o tras perder la bola de Feudal con `18 ballesteros` rivales en la puerta. |
 
-* **Dinámica clásica `Jinetes vs Ballesteros` en Castillos `[Importancia: Alta]`:**
+* **Dinámica `Jinetes vs Ballesteros` en Castillos `[Importancia: Alta]`:**
   * *Desde el bando de ballesteros:* El *Power Spike* *(pico de poder)* dura del **min `19 al 22`** (`el +2 de flecha` + Balística). Conviene castigar antes de que reúna `15+ jinetes con el +2 de defensa`, evitar llano abierto lejos de muros o colinas donde puedan rodear, meter `1 monasterio` pronto (2 conversiones cortan el *dive*) y buscar **clicar antes a Imperial** (arbalesta + `el +3 de flecha` + Química).
   * *Desde el bando de jinetes:* Prohibido regalar caballos de 4 en 4 contra 20 ballesteros metidos entre casas. Acumular masa con **`el +2 de defensa` + Pureza**, obligarle a replegar sus ballesteros a su base amagando con entrar en su economía y, si se atrinchera con piqueros + monjes + ballesteros, añadir **1 taller (mangoneles o escorpiones) o guerris de élite** en lugar de estampar oro puro contra picas.
 
@@ -476,7 +476,7 @@ En torno a 1400–1550 ELO, quien pasa a guerrillero de élite en **Castillos** 
 4. **Cuándo NUNCA pagar Guerrillero de Élite en Castillos:** Si apenas quedaron `3–4 guerris` vivos de Feudal (`230 de madera y 130 de oro` no se amortizan para 4 unidades) o si el *Scout* en el pase ya detectó que el rival paró sus arquerías y plantó `2 establos`.
 
 #### A.4. El Meta Actual de `Arqueros a Caballo (CA)` en Castillos: Cómo Jugarlos y Cómo Frenarlos con Cada Civilización `[Importancia: Crítica en el Meta Actual]`
-En Arabia de nivel medio-alto, el clásico jinetes contra ballesteros comparte hoy protagonismo con el meta dominante: **`Scouts + guerris en Feudal → 2 o 3 arquerías de CA en Castillos`**.
+En Arabia de nivel medio-alto, el duelo jinetes contra ballesteros comparte hoy protagonismo con el meta dominante: **`Scouts + guerris en Feudal → 2 o 3 arquerías de CA en Castillos`**.
 
 ##### 1. Por qué los *CA* dominan el meta y cómo exprimirlos
 * **La ventaja macro oculta:** Tras una Feudal larga de *Scouts*, guerris y lanceros, el mapa está sembrado de lanzas y guerris sueltos. Abrir jinetes exige llegar a `20+ granjas` y estrellarse contra piqueros y monjes. En cambio, los ***CA* piden `madera + oro`**: ahorran la conversión lenta de madera en granjas (permitiendo arrancar **Castillos** con solo `12–14 granjas`), borran piqueros gratis, escapan galopando de los guerris, *snipean* mangoneles al no tener alcance mínimo y dictan dónde se pelea.
@@ -504,7 +504,7 @@ Perder contra *Cheese* o *All-ins* genera frustración, pero todos se desmontan 
 2. ***Douche* Persa (Tirar el TC encima en Alta Edad Media):**
    * *Señal:* Un **Persa** (o Teutón/Cumano) *deletea* su TC inicial y planta el cimiento pegado al TC defensor.
    * *Respuesta:* **PROHIBIDO reparar el TC propio** (el suyo tiene el doble de vida y consumirá toda la madera en vano). Dejar caer el TC sin gastar ni 1 de madera, tener listos `275 de madera` repartiendo aldeanos en bosques lejanos, reconstruir el TC en zona segura, subir a Feudal con arqueros o *Scouts* para cazar sus aldeanos expuestos y pasar a **Castillos** mientras sigue atascado en Alta.
-3. ***Smush* (Push *All-in* de Taller + Monasterios *Forward*, clásico de Arena y mapas cerrados):**
+3. ***Smush* (Push *All-in* de Taller + Monasterios *Forward*, habitual en Arena y mapas cerrados):**
    * *Señal:* Subida rapidísima a **Castillos** (`23+2` / `24+2` con mercado) sin abrir establo ni TCs, seguida de **taller + 2 monasterios *forward*** con **Santidad + Redención** (+ piqueros o guerris escoltando mangoneles y monjes).
    * *Cómo defenderlo paso a paso:*
      1. **Cero pánico y cero 3 TCs:** Mantenerse en `1 TC` (máximo 2 TCs muy retrasados) y levantar **muros de casas profundos** detrás de la muralla de piedra para comprar tiempo.
@@ -662,31 +662,31 @@ Alternando la **Niebla de Guerra propia** (para evaluar si la *Call* tenía sent
 
 ---
 
-## Parte 5: Sistema Completo de Entrenamiento y Ejercicios Clásicos
+## Parte 5: Sistema Completo de Entrenamiento y Ejercicios
 
 *(Nota: Los ajustes y MODs del Nivel 0 se configuran el primer día; el resto de destrezas se entrenan aislando cada mecánica).*
 
-### 1. Los 7 "Ejercicios Clásicos" del Entrenamiento Competitivo `[Importancia: Alta]`
+### 1. Los 7 Ejercicios del Entrenamiento Competitivo `[Importancia: Alta]`
 Estos 7 ejercicios llevan más de una década forjando mecánicas desde 900 hasta 2000+ ELO porque miden de forma objetiva el techo de macro y control:
 
-1. **El Clásico "Superboom hasta 200 de Población / 70 Paladines *Full*" (Prueba individual en Arena):**
+1. **"Superboom hasta 200 de Población / 70 Paladines *Full*" (Prueba individual en Arena):**
    * *Sala:* Escaramuza en Arena o Michi contra 1 IA Fácil pasiva, eligiendo **Francos, Persas o Teutones**.
    * *Meta:* Salir desde Alta Edad Media estándar → *FC* → abrir **4 o 5 TCs** → alcanzar **130–135 aldeanos** (Carretilla + Carro de mano + todas las mejoras de madera/granjas/oro) → levantar **10–12 establos** + Leva → llegar a **`200/200` de población con 65–70 paladines mejorados al máximo (`el +4 de defensa`, `el +4 de ataque`, Pureza y Ganadería)** formados en pantalla.
    * *Marcas de referencia en tiempo de juego:* `<35:00` (~1000 ELO) | `<31:30` (~1300 ELO) | **`<29:00`** (~1600 ELO) | **`<27:30–28:00`** (1800+ ELO).
    * *Qué corrige:* El bloqueo de quedarse *housed* entre 80 y 200 de población, el freno al sembrar 65 granjas y la falta de edificios militares en Imperial.
-2. **El Clásico "100 Aldeanos en `<24:00`" (Sprint puro de *boomear*):**
+2. **"100 Aldeanos en `<24:00`" (Sprint puro de *boomear*):**
    * Calentamiento corto de `14 minutos reales`: *FC → 3 o 4 TCs* deteniendo el cronómetro al nacer el aldeano `100` (`<25:00` objetivo base; `<23:00` referencia para 1600+ ELO).
-3. **El Clásico de Cadencia de *CA* en Pareja ("El Perro y el Gato"):**
+3. **Cadencia de *CA* en Pareja ("El Perro y el Gato"):**
    * *Sala:* Mapa llano abierto usando el truco `AEGIS` previo para montar ambos bandos en 1 minuto. El jugador A controla **12 *CA*** (`el +2 de flecha` + Pureza + Ganadería + **Dactilera** en *Stand Ground*); el jugador B controla **10 jinetes con `el +2 de defensa` y Ganadería** (o 20 piqueros).
    * *Dinámica:* B presiona buscando cortar el paso y rodear; A cruza el mapa entero manteniendo el compás sin abortar disparos: **`clic derecho de movimiento normal (~1,05 s reales recargando en carrera) → Attack Move / Patrol al suelo (o Parar) → aguantar el medio segundo real (~0,53 s reales) de animación hasta oír las cuerdas → clic derecho de movimiento normal al instante`**.
    * *Variante recomendada:* Realizar 2 rondas **sin Dactilera**, 2 **con Dactilera** y 2 con **Mangudai de élite** para interiorizar cómo varía el retardo de disparo en cada unidad.
-4. **El Clásico "Feudal Infinita" (Prohibido pasar a Castillos):**
+4. **"Feudal Infinita" (Prohibido pasar a Castillos):**
    * `1v1` interno del clan en Arabia donde clicar a **Castillos** equivale a derrota automática. Solo termina por rendición o al alcanzar `75 aldeanos + 60 de ejército` combinando *Scouts*, arqueros, guerris, lanceros y torres. Elimina el miedo a las Feudales largas y entrena la renovación de madereros y granjas bajo fuego constante.
-5. **El Clásico "Arabia Sin Empalizadas" (5 Partidas sin *wallear* con vallas):**
-   * Ejercicio clásico popularizado por jugadores profesionales para disparar la lectura de mapa entre 1400 y 1800 ELO: prohibido construir empalizadas o muros de piedra. Solo se permite cerrar pasos con **casas/edificios + *Outposts* + posicionamiento activo del ejército**, obligando a consultar el minimapa cada `4 segundos reales` y a conservar la iniciativa.
-6. **El Clásico "`1 contra 2` IAs (Difícil / Extrema)" (Prueba de estrés de multitarea):**
+5. **"Arabia Sin Empalizadas" (5 Partidas sin *wallear* con vallas):**
+   * Ejercicio popularizado por jugadores profesionales para disparar la lectura de mapa entre 1400 y 1800 ELO: prohibido construir empalizadas o muros de piedra. Solo se permite cerrar pasos con **casas/edificios + *Outposts* + posicionamiento activo del ejército**, obligando a consultar el minimapa cada `4 segundos reales` y a conservar la iniciativa.
+6. **"`1 contra 2` IAs (Difícil / Extrema)" (Prueba de estrés de multitarea):**
    * Un jugador en solitario en Arabia o Acrópolis frente a **2 IAs en equipo** (en franjas en progresión: `1v2 Moderada/Difícil`; en `1500+ ELO`: `1v2 Muy Difícil` o `1 Extrema + 1 Difícil`). Al recibir ataques coordinados por ambos **flancos** desde el min 11, entrena el control del pánico, sostener un lado con castillos/asedio y cerrar rápido al otro oponente.
-7. **El Clásico de Carrera de *Timing* a Imperial (*Fast Imp* o Arbalestas):**
+7. **Carrera de *Timing* a Imperial (*Fast Imp* o Arbalestas):**
    * En Arena: ejecutar *Fast Imp* con **Turcos, Bohemios o Italianos** teniendo **cañones (*BBC*) + artilleros manuales (*HC*)** golpeando la puerta enemiga en **`<21:00`**. En Arabia: abrir `1 arquería` de arqueros y plantarse en Imperial con `25 arbalestas + el +3 de flecha + Química` en **`<27:30–28:30`**.
 
 ### 2. Velocidad de Teclado, Grupos de Control y Cero Ratón en Menús
@@ -700,7 +700,7 @@ La diferencia entre usar únicamente el grupo `1` como un bloque rígido y manej
 1. **Escalón 1 — Bronce (`600–1000 ELO`): Doble Toque de Cámara y Sumar Refuerzos (`Shift + 1`)**
    * *Sala:* Arabia contra IA Moderada abriendo `Scouts` o `Straight Archers`.
    * *Asignación:* `1 = tropa de ataque` (`Scouts` o arqueros), `2 = 1–2 lanceros protegiendo constructores en base`.
-   * *Regla estricta:* Una vez asignado el primer *Scout* al `1`, **queda prohibido volver a arrastrar caja verde con el ratón para seleccionar al ejército**. Cada refuerzo nuevo que sale del establo o arquería se selecciona con un clic y se incorpora con **`Shift + 1`**, alternando la cámara cada `5 segundos reales` entre `1-1` (doble toque para centrar ejército) e `Ir al TC` sin acumular *Idle TC*.
+   * *Regla estricta:* Una vez asignado el primer *Scout* al `1`, **queda prohibido volver a arrastrar caja verde con el ratón para seleccionar al ejército**. El punto de reunión del establo o arquería se coloca junto al ejército (o en un punto seguro de su camino) y cada refuerzo se incorpora con **`Shift + 1`** solo cuando ya ha llegado al grupo (clic sobre el refuerzo recién llegado → **`Shift + 1`**). Motivo: si las unidades de un mismo grupo están separadas en el mapa, el doble toque `1-1` lleva la cámara al **punto medio entre ellas** (a menudo campo vacío), no al ejército. Con el grupo `1` siempre junto, alternar la cámara cada `5 segundos reales` entre `1-1` (doble toque para centrar el ejército) e `Ir al TC` sin acumular *Idle TC*.
 2. **Escalón 2 — Plata (`1000–1400 ELO`): El Triángulo de Combate + Desagrupar al Herido (`1 + 2 + 3`)**
    * *Sala:* Partida en **Castillos** contra IA Difícil (o preparada en 1 minuto mediante `AEGIS`).
    * *Asignación:* `1 = 20 ballesteros`, `2 = 2 mangoneles`, `3 = 3 ligeras` entrando por un **flanco**.
@@ -715,7 +715,7 @@ La diferencia entre usar únicamente el grupo `1` como un bloque rígido y manej
      * `2`: Asedio clave (`mangoneles / BBC / Trebs`),
      * `3`: Patrulla de *raid* en el **flanco** izquierdo (`4 CA` o `4 húsares`),
      * `4`: Patrulla de *raid* en el **flanco** derecho (`4 CA` o `4 húsares`).
-   * *Criterio de superación:* Sostener la secuencia continua **`1-1` (micro central) → `2` (asedio) → `3-3` (golpear madera izq. y salir) → `4-4` (golpear oro der. y salir) → `Seleccionar TCs + Q` → `Seleccionar arquerías/establos + Q`**, incorporando refuerzos con `Shift + 1 / Shift + 3 / Shift + 4`, **sin que ningún recurso supere `500` en el banco** y conservando vivas ambas patrullas laterales.
+   * *Criterio de superación:* Sostener la secuencia continua **`1-1` (micro central) → `2` (asedio) → `3-3` (golpear madera izq. y salir) → `4-4` (golpear oro der. y salir) → `Seleccionar TCs + Q` → `Seleccionar arquerías/establos + Q`**, incorporando refuerzos con `Shift + 1 / Shift + 3 / Shift + 4` solo cuando ya han llegado junto a su grupo (puntos de reunión junto a cada grupo, para que el doble toque no lleve la cámara al punto medio entre unidades separadas), **sin que ningún recurso supere `500` en el banco** y conservando vivas ambas patrullas laterales.
 
 ### 3. Aperturas, Ciervos/Pollos y Guardado Quirúrgico (*Save & Load*)
 * **El Arte de la Guerra + Mod `Interactive Build Order Guide` (de Cicero):** Obtener medalla de **Oro** en *El Arte de la Guerra* y calificación **A** en *Cicero* (*Scouts*, *Straight Archers*, *MAA*, *FC*).
