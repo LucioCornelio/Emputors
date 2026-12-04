@@ -133,6 +133,29 @@ En un 3v3 o 4v4 hay 6–8 ejércitos moviéndose a la vez: si todos narran emoci
   - *Función real en Feudal:* Dar visión de los 3 rivales, negar el centro al flanco enemigo y habilitar el *2v1* con uno de tus flancos.
   - *Bifurcación min 12–13:* ¿Hay pelea abierta rentable? → Metes **el `+1` de defensa + Pureza** y subes a 6–8 *Scouts*. ¿Están cerrados en cortito? → Paras en 3–4 *Scouts* vivos, plantas `15–17 granjas` con collera y clicas Castillos en `16:15–17:00` para salir de **2 establos de jinetes**.
 
+### 1.4.B Flanco en Arabia: `19p` Doble Arquería Directa vs `19p` 1 Arquería → `+1` → 2.ª Arquería `[Importancia: Alta]`
+En `1v1` la doble arquería directa casi ha desaparecido porque el rival la frena gratis con 1 arquería de guerris. En TG no pasa: el flanco rival no puede quedarse solo en guerris sin morir contra los *Scouts* de tu *Pocket*, así que la doble arquería directa sigue siendo igual o más fuerte en masa bruta. En nivel alto conviven las dos aperturas, porque cada una gana en un minuto distinto y sacrifica algo diferente:
+
+| Qué comparas | A. `19p` Doble Arquería Directa (estilo Hera / Dragonstar) | B. `19p` 1 Arquería → `+1` → 2.ª Arquería (tempo y economía limpia) |
+| :--- | :--- | :--- |
+| **El peaje oculto en Feudal** | Hay que ahorrar `350 de madera` en el pase, saltarse el hacha los primeros `90 s` de Feudal, meter `7 al oro` de golpe y retrasar muchísimo las granjas (y el cierre corto). | Pagas el hacha en el segundo 0, sobra madera para cerrarte en cortito con calma y plantas granjas minuto y medio antes. |
+| **Min `10:45–11:30` (primer choque)** | **Más débil:** `5–6 arqueros` sin `+1` (aún juntando madera para la herrería). Si te fuerzan pelea ahí, toca recular. | **Gana aquí:** `4 arqueros` ya con `+1` (rango 5) + los *Scouts* de tu *Pocket*. Echas al rival de su madera o de su muro antes de que tenga herrería. |
+| **Min `12:30–15:30` (bola de nieve en Feudal)** | **Gana de calle:** `4–5 arqueros` MÁS en campo (`16 vs 11`) ya con `+1`. En un choque abierto 2v2 a mitad de Feudal, esos 5 arqueros extra arrollan. | Vas 4 arqueros por debajo en masa; no conviene chocar de frente si el otro ya igualó el `+1`. |
+| **Pase a Castillos (`16:30–19:30`)** | Llegas con `20–24 arqueros`, pero tan corto de granjas que casi siempre obliga a levantar mercado y vender los `200 de piedra` para clicar a tiempo (atado a jugar **1 TC** en Castillos). | Subes antes de forma natural con `15–18 arqueros` y conservas los `200 de piedra` intactos (vital para meter el 2.º TC inmediato o una torre de guardia si te cae el *2v1*). |
+
+**Regla práctica para Arabia 3v3:**
+
+- **Abrir Doble Arquería Directa cuando:**
+  - Llevas una civilización con bono temprano de madera, oro o comida que paga ese segundo edificio sin ahogarte: **Dravídicos** (`+200 de madera` al pisar Feudal, la mejor para esta apertura), **Etíopes** (`+100 C / +100 O`), Mayas, Britanos, Tupíes, Portugueses o Japoneses.
+  - Hay ciervos empujables, eres *Strong Side* confirmado y el plan ya es ir a degüello a **1 TC** vendiendo la piedra para llegar a Castillos con `22 ballesteros`.
+- **Abrir 1 Arquería → `+1` rápido → 2.ª Arquería cuando:**
+  - Llevas una civilización sin bono inmediato en el min 9 (Vietnamitas, Coreanos, Italianos, Bizantinos, Chinos) o el mapa es de pollos (sacar `350 de madera` en `19p` sin ciervos deja el TC o las arquerías parados).
+  - Sospechas que vas a ser *Weak Side* (*1v2*): necesitas madera desde el min `9:30` para cerrarte en cortito, tener el `+1` pronto para disparar detrás de la empalizada y no malvender la piedra, que vas a necesitar para torre o castillo defensivo.
+  - Para los compañeros del clan por debajo de `1350 ELO`, **1 → 2 arquerías es mucho mejor escuela**: cuando un jugador de 1100 intenta la doble arquería directa en `19p`, acaba con las 2 arquerías paradas la mitad del tiempo, sin hacha hasta el min 15 y con 0 granjas.
+
+> [!TIP]
+> **Builds en la Academia:** [A. 18 Vils | Any | Arabia | 2-Range Archer Flank](/academy/build-orders/any-any-18-2-range-archer-flank-tg) · [B. 18 Vils | Any | Arabia | Archers Flank (1 to 2 Ranges)](/academy/build-orders/any-arabia-18-archers-flank-1-to-2-ranges)
+
 ### 1.5 *Scouting* Compartido y Hábitos *En los Pases* + *Outposts* `[Importancia: Crítica]`
 1. **Reparto de exploración (min `04:45 – 07:00`):** Cada flanco explora a su espejo; el *Pocket* localiza al *Pocket* central enemigo y revisa qué flanco rival tiene el **oro *forward* más castigable** para cantar dónde irá el *Strong Side*.
 2. **Rebalanceo y Pre-posicionamiento *en el pase* (cuando es seguro):**
