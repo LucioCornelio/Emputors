@@ -132,7 +132,7 @@ const BuildOrders = () => {
     });
 
     return results.sort((a, b) => {
-      const mapWeight = (m) => m === 'Arabia' ? 1 : m === 'Arena' ? 2 : 3;
+      const mapWeight = (m) => m === 'Arabia' ? 1 : m === 'Chicken Arabia' ? 1.5 : m === 'Arena' ? 2 : 3;
       if (mapWeight(a.map) !== mapWeight(b.map)) return mapWeight(a.map) - mapWeight(b.map);
       if (a.map !== b.map) return a.map.localeCompare(b.map);
 

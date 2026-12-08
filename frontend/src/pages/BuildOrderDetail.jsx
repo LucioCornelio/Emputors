@@ -107,7 +107,7 @@ const mergeUnderTC = (res) => {
 const KEYWORDS = [
   "(?:food )?under TC",
   "\\d+",
-  "sheep", "boar", "wood", "gold", "stone", "berries", "hunt", "fish", "shore fish", "straggler(?:s)?", "farm(?:s)?", "food", "deer",
+  "sheep", "boar", "chicken(?:s)?", "wood", "gold", "stone", "berries", "hunt", "fish", "shore fish", "straggler(?:s)?", "farm(?:s)?", "food", "deer",
   "TC", "Town Center", "House(?:s)?", "Mill", "Lumber Camp", "Mining Camp", "Barracks", "Archery Range", "Range", "Market", "Blacksmith", "Stable", "Siege Workshop", "Monastery", "Dock(?:s)?", "Tower", "Castle",
   "Loom", "Double-Bit Axe", "Horse Collar", "Forging", "Scale Mail Armor", "Chain Mail Armor", "Squires", "Fletching", "Bodkin Arrow", "Crossbowman Upgrade", "Men-at-Arms Upgrade", "Long Swordsman Upgrade", "Wheelbarrow",
   "Militia(?:s)?", "Men-at-Arms", "MAA", "Long Swordsm[ea]n", "LS", "Spear(?:s)?", "Spearm[ea]n", "Skirm(?:s)?", "Skirmisher(?:s)?", "Archer(?:s)?", "Crossbowm[ea]n", "Scout(?:s)?", "Scout Cavalry", "Hulk(?:s)?", "Fishing Ship(?:s)?", "Mule Cart(?:s)?"
