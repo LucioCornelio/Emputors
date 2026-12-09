@@ -1,6 +1,6 @@
 # Handoff: status and pending work
 
-Last update: 3 Dec 2026 (Clan Wars VII audit).
+Last update: 9 Dec 2026 (Team Games manual audit, Step 4).
 
 ## How Javier works
 
@@ -11,6 +11,7 @@ Last update: 3 Dec 2026 (Clan Wars VII audit).
 ## Done in December 2026
 
 - Academy menu (2 Dec 2026): "Build Orders" became an "Academy" dropdown (Build Orders + guides from `src/content/academy/guides.js`). First guide: Team Games Guide (`/academy/guides/team-games`), with the Quick Panel (3v3 timings, from Javier's `Panfleto_Visual_Tiempos_TG_3v3.html`) and the Master Manual (`Manual_Maestro_TG_AoE2_2026.md`, stored unaltered). Public, no login. New dependencies: `react-markdown`, `remark-gfm` (loaded only on the manual tab). Handicap calculator uses typed ELOs only: Supabase has no member ELOs. Second guide (3 Dec 2026): 1v1 Guide (`/academy/guides/1v1`), Master Manual only, from Javier's `guia_estrategica_aoe2_de.md` stored unaltered as `manual-1v1-2026.md` (updated version of 3 Dec 2026).
+- Team Games manual, multi-AI audit (9 Dec 2026): section 1.4.B (two 19-20 pop flank openings) rewritten with Javier's text. Then Step 4 of the audit applied the approved change list (Carbon, Step 3) to `manual-tg-2026.md`: corrections with wiki sources, new sections 1.2.D-F, 1.5.B, 1.6.B, 1.7.D-E, 1.8.C, 1.9.B, 2.3.D-E, 2.4.D-F, 2.6.D, 3.2-3.3, 4.3-4.5, Drills 7-15 with a route by level, 6.5-6.6 and Part 7 (2v2 and 4v4). The manual is no longer "stored unaltered": it carries the approved edits. Audit reports in project files `audits/`.
 
 ## Done in November 2026
 
