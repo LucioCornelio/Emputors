@@ -762,6 +762,8 @@ flowchart LR
 
 #### D.2.1. Guía Profunda del Mapa Arena (`1200 a 1800 ELO`) `[Importancia: Crítica en Mapas Cerrados]`
 
+> **Builds en la Academia:** [26+2 Vils | Any | Arena | FC Scouts + Monks](/academy/build-orders/any-arena-26pop-fc-scouts-monks) · [25+2 Vils | Any | Arena | Castle Drop](/academy/build-orders/any-arena-25pop-castle-drop) · [26 Vils | Burgundians | Arena | FC Scouts Boom](/academy/build-orders/burgundians-arena-27pop-fc-scouts) · [24+2 Vils | Any | Any | FC Boom](/academy/build-orders/any-any-24pop-fc-boom)
+
 1. **Fisonomía del Mapa y Alta Edad Media (*No-Loom*, Ciervos y Recursos junto al Muro):**
    * **Terreno llano y escasez tardía de oro:** Arena arranca con muralla de piedra cerrada, **carece de colinas** (no existe bonus de `+25%` por altura) y concentra bosques muy densos en los bordes ([Liquipedia: Arena](https://liquipedia.net/ageofempires/Arena)); la madera sobra toda la partida y el cuello de botella real a `30+ min` es el oro.
    * **Subida sin Telar (*No-Loom*) y empuje temprano de ciervos:** Investigar Telar en Alta Edad Media en Arena retrasa `1 aldeano` completo (`25 s` [[Liquipedia: Villager](https://liquipedia.net/ageofempires/Villager)]) y descuadra el oro del *Fast Castle*; empujar todos los ciervos interiores antes del `min 5:30` ahorra granjas tempranas, y Telar se pospone hasta sacar constructores fuera del muro o sufrir rotura en Feudal.
