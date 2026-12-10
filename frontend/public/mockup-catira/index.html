@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Finca La Catira</title>
 <meta name="claude:search" content="Maqueta de una web de una sola página para un aceite de oliva virgen extra Picual de cosecha propia en Lanzarote, marca Lapillus. Muestra la finca, el suelo de lapilli volcánico, notas de cata, el proceso de cosecha y una reserva de ejemplo. Estilo editorial sobre blanco, ilustración a tinta sepia de una campesina con sombrero ante un volcán, detalles en azul y amarillo canarios.">
@@ -16,9 +17,9 @@
    COLOUR pure white, near-black ink, sepia drawing, Canarian blue (deepened) and yellow only as capsule, hairlines and buttons
    TYPE Crimson Pro (label serif) + Jost light
    LAYOUT laptop: wordmark across the top, panorama with bottle beneath; phone: wordmark, panorama, then sections stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#171615,#eeebe5);--mute:light-dark(#6a655d,#a19c93);--line:light-dark(#e6e2da,#262b31);--soft:light-dark(#f4f7fa,#141a20);--blue:light-dark(#0b4a86,#7fb3e6);--deep:#0a3462;--yellow:#e8b530;--sepia:light-dark(#3a2016,#d9c3b2)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#171615,#eeebe5);--mute:light-dark(#6a655d,#a19c93);--line:light-dark(#e6e2da,#262b31);--soft:light-dark(#f4f7fa,#141a20);--blue:light-dark(#0b4a86,#7fb3e6);--deep:#0a3462;--yellow:#e8b530;--sepia:light-dark(#3a2016,#d9c3b2)}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -34,8 +35,6 @@ img{max-width:100%;display:block}
 .caps{font-family:"Crimson Pro",serif;font-weight:500;letter-spacing:.32em;text-transform:uppercase;font-size:14px}
 .note{font-size:14px;color:var(--mute);font-style:italic}
 .ink{mix-blend-mode:multiply}
-:root[data-theme=dark] .ink{filter:invert(1) sepia(.45) saturate(.8);mix-blend-mode:screen}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ink{filter:invert(1) sepia(.45) saturate(.8);mix-blend-mode:screen}}
 .flag{height:3px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--yellow) 50% 100%)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{padding:14px max(5vw,16px)}
