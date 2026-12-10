@@ -139,6 +139,31 @@ Base recomendada: **Cuadrícula por defecto de DE (*DE Grid*)** (`Q W E R T` / `
 | **4. Fast Castle / FC (Boom o Jinetes)** | `26+2` → `24+2 / 25+2` | `10 en madera`, `12–13 en comida` (con 2–3 granjas), últimos `3 al oro`. *(Solo mapas cerrados).* | Encolar 2 aldeanos en Feudal mientras 3 aldeanos levantan **mercado + herrería** (*boomear*) o **establo + herrería** (jinetes) → Clic directo a **Castillos** (`~13:45–14:45`). |
 | **5. Meta de Arena: FC Ligera + Monjes** | *N3+* → `25+2 pop` | `9–10 en madera`, `3–4 en oro`, resto comida. Cuartel en el pase a Feudal. | **Establo + herrería**, sacar 2–3 *Scouts* en el pase a **Castillos** para dominar el centro, *snipear* monjes rivales y asegurar las **5 reliquias** con **ligera + monasterio** antes de abrir TCs extra. |
 
+* **Protocolo de desvío del *Build Order* bajo presión temprana (`1200 a 1350 ELO`) `[Importancia: Alta]`:**
+  * **Expulsado de bayas o madera en el `min 9-11`:** Prohibido dejar aldeanos parados esperando limpiar; repartirlos al instante en árboles sueltos del TC y convertir cada `60 de madera` ([Liquipedia: Farm](https://liquipedia.net/ageofempires/Farm)) en granja interior segura con `Shift + Ctrl`.
+  * **Baja temprana de `1-2 aldeanos`:** Absorber el déficit retrasando granjas futuras, nunca vaciando los `4` leñadores base de producción militar ni los mineros asignados a pagar `el +1 de flecha`.
+  * **Entregas forzadas con `Drop-off` para salvar *Timings*:** Usar el atajo `Drop-off` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) en pastores y leñadores permite clavar cuartel, establo o herrería `10-15 s` antes cuando un *Drush* interrumpió la ruta normal.
+  * **Estabilizar antes de contraatacar:** Tras sufrir una rotura de empalizada, asegurar primero `6 en comida` para no parar el TC + `1 edificio defensivo` antes de cruzar el mapa con las unidades supervivientes.
+
+#### A.2. Elegir Apertura en 20 Segundos (Mapa + Civ Propia + Civ Rival) `[Importancia: Crítica en 1200-1600]`
+En la pantalla de carga y los primeros segundos de partida se responden **3 preguntas en orden**. La primera que dé una respuesta clara decide la apertura:
+
+| Pregunta | Respuesta | Apertura por defecto |
+| :--- | :--- | :--- |
+| **1. ¿Qué mapa es?** | Cerrado (*Arena*, *Fortaleza*) | **FC** (ver Nivel 6.D.2.1 para Arena). |
+| | Híbrido con agua | Apertura con pesqueros (Nivel 6.D.3). |
+| | Abierto (*Arabia*, *Atacama*) | Pasar a la pregunta 2. |
+| **2. ¿Qué hace bien mi civ en Feudal?** | Bono de caballería o *Scouts* | **Scouts** (con plan de **1 arquería de guerris** si el rival abre arqueros, ver Nivel 3.A.2 punto 4). |
+| | Bono de arqueros | **1 arquería** (`2` solo si se cumplen las condiciones de Nivel 3.A.2 punto 1). |
+| | Bono de infantería | **MAA into Archers**. |
+| | Ninguno claro | **1 arquería** (la apertura más flexible para transicionar a Castillos). |
+| **3. ¿Qué castiga la civ rival?** | Rival con *Scouts* muy fuertes | Evitar arqueros desnudos: **MAA** o **arqueros + 2 lanceros**. |
+| | Rival con arqueros muy fuertes | Evitar el duelo puro de arqueros: **Scouts + guerris** o **MAA** para presionar su madera. |
+| | Rival de *FC* (civs de *boom*) | **Presión temprana** si el mapa lo permite, o *FC* propio sin regalar el centro. |
+
+* **Regla de oro:** La apertura se cambia **como máximo una vez** (en el `min 4:30`, al terminar de abrir el mapa propio). Cambiarla después de clicar a Feudal dispara el *Idle TC* y descuadra la madera.
+* **Práctica:** El Ejercicio `8` (Parte 5.1) entrena estas `3` preguntas en frío.
+
 #### B. Sistema Real de Counters: Duros vs Blandos y Masa Crítica `[Importancia: Crítica]`
 No basta con memorizar quién gana en el papel; es clave entender **cuándo se invierte el enfrentamiento por masa crítica o mejoras**:
 * **Lanceros / Piqueros / Alabarderos (*Halbs*) vs Caballería:** *Counter* económico puro (`+15 / +22 / +32` de daño extra). **Pero cuidado:** 6 jinetes con **`el +2 de defensa`** revientan a 6 lanceros de Feudal antes de que entre la mejora de piquero, y **25+ ballesteros (*Xbows*) con el `+2 de flecha` y Balística** matan jinetes mucho mejor que los piqueros si pelean encajonados entre casas o subidos a una colina.
@@ -152,6 +177,12 @@ No basta con memorizar quién gana en el papel; es clave entender **cuándo se i
    * **Unidades cuerpo a cuerpo (*Scouts*, jinetes, camellos, infantería, águilas, *Champis*):** **SIEMPRE la defensa primero** (**`el +1 en Feudal → el +2 en Castillos → el +4 en Imperial`**). Un jinete con `el +2 de defensa` recibe solo `1` de daño de arqueros de Feudal y `2–3` de ballesteros o TCs, pudiendo *divear* *(tirarse debajo)* las granjas rivales. **Pureza (de sangre)** (`+20` de vida) va siempre antes que el `+1/+2 de ataque` salvo en *All-ins* *(jugársela del todo)* muy puntuales.
 2. **Balística vs Dactilera `[Importancia: Alta en N4+]`:**
    * Con ballesteros, **Balística va primero el 90% de las veces** (convierte flechas al aire contra objetivos en movimiento en bajas seguras). **Dactilera** va antes solo si se pelea en estático o se juegan arqueros a caballo (*CA*), que en Castillos tienen un `50%` de puntería base y necesitan Dactilera para subir al `100%` y ganar cadencia (seguida enseguida de Balística para no fallar aldeanos en carrera).
+   * **Cronograma exacto de Carretilla, La sierra y Arado pesado en la transición a Castillos `[Importancia: Crítica en 1200-1650]`:**
+     * **Carretilla en apertura de *Scouts* (`175 de comida y 50 de madera`, `75 s` [[Liquipedia: Wheelbarrow](https://liquipedia.net/ageofempires/Wheelbarrow)]):** Investigarla al alcanzar **`14-16 granjas`** antes de clicar a Castillos (`800 de comida y 200 de oro` [[Liquipedia: Castle Age](https://liquipedia.net/ageofempires/Castle_Age)]); cuadra el excedente de comida mientras los `5` mineros reúnen el oro.
+     * **Carretilla con `1 arquería` de arqueros:** Retrasarla a **`17-19 granjas`** (o meterla justo tras clicar a Castillos si se busca un *Uptime* agresivo `<19:15`) para no frenar la acumulación de comida del pase.
+     * **Carretilla en *Fast Castle*:** Prohibido meterla antes de Castillos; entra en el `min 17:30-19:00` con `16-18 granjas` tras asentar los TCs extra.
+     * **La sierra y Arado pesado al pisar Castillos:** **La sierra** entra obligatoria al segundo `1`. Como las mejoras de molino ya bonifican proporcionalmente las granjas sembradas ([Update 169123](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/)), **Arado pesado** es rentable al instante en *boom* de `3 TCs` (`20+ granjas`), pero se pospone a `1-2 TCs` agresivos para volcar toda la comida en tropa.
+
 3. **Las 5 Trampas Tecnológicas *Noob* (*Noob Traps*) `[Importancia: Media-Alta]`:**
    * **Matacanes (*Murder Holes*) pronto en Castillos (`200 de comida / 100 de piedra`):** Deja al jugador sin los `100 de piedra` necesarios para levantar TCs extra; en nivel medio-alto un castillo se protege con 4 unidades o con un segundo castillo cubriéndose en fuego cruzado.
    * **Minería de piedra en el min 14 sin plan de múltiples castillos:** Aldeanos y recursos desaprovechados cuando no se van a *dropear* castillos en serie.
@@ -179,6 +210,32 @@ No basta con memorizar quién gana en el papel; es clave entender **cuándo se i
      * *Uptime rapidísimo (`~8:40–9:10`) sin nadie en oro:* **Scout Rush**. → Sacar 1–2 lanceros escoltando a los aldeanos que cierran la base.
      * *4 en oro + doble arquería:* **2 arquerías de arqueros**. → Defender con 1 arquería de guerris + `el +1 de flecha` + casas detrás de las vallas.
      * *Mureo completo temprano + mercado/herrería + 5+ en piedra y oro con 0 granjas:* **FC / All-in estilo Red Phosphoru a unidad única**. → No sacar 20 unidades de Feudal que rebotarán contra su castillo; subir rápido a **Castillos** usando el mercado o presionar su piedra/oro antes de que termine de picar.
+
+3. **Defender un *Drush* Paso a Paso `[Importancia: Alta en 1100-1450]`:**
+   * **Min `6:30-7:00` (detectado):** Poner **Telar** en cola de inmediato y cerrar con *Small-walls* de `3` vallas el maderero más expuesto, agrupando las ovejas restantes bajo el TC.
+   * **Impacto de las milicias (`min 7:30-8:30`):** Los madereros atacados no huyen desde lejos; si son `3-4` aldeanos con Telar frente a `≤3` milicias, pelean juntos haciendo *Focus* sobre la milicia más herida. Ante `4+` milicias o sin Telar, usar `Seek Shelter` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) solo con esos aldeanos y devolverlos al trabajo cuando giren.
+   * **No regalar el *Uptime*:** Producir `3` milicias cuesta `180 de comida y 60 de oro` (`60 de comida y 20 de oro` por unidad [[Liquipedia: Militia](https://liquipedia.net/ageofempires/Militia)]); subir a Feudal a tiempo con `≤1-2` bajas y `<30 s` de *Idle TC* ya otorga ventaja neta sin necesidad de matarlas en Alta.
+   * **Al pisar Feudal:** Mantener el plan propio sin levantar edificios de revancha; limpiar las milicias con los primeros `2` arqueros o `2` lanceros junto al TC y verificar en el `min 11:00` si el rival cerró su base para transicionar a *Drush a FC* (ver Nivel 3.A.2 punto 7).
+
+#### A.1. Checklist de *Scouting* por Minuto, Deducción en Niebla y Lectura del *Score* `[Importancia: Crítica en 1200-1800]`
+
+| Hito de Reloj | Qué auditar (*Scout*, sobras u *Outposts*) | Lectura competitiva | Acción inmediata |
+| :--- | :--- | :--- | :--- |
+| **`Min 4:30`** | Mapa propio abierto al `100%`. | Diagnóstico de mapa bueno o malo (Nivel 3.A punto 1). | Confirmar o ajustar apertura (Nivel 2.A.2). |
+| **`Min 6:30-7:30`** | Cuartel temprano, oro picado o aldeanos *forward*. | *Drush*, *MAA*, *Trush* o subida limpia. | *Small-walls* y Telar si hay agresión (Nivel 3.A punto 3). |
+| **`Min 9:00`** | Primer edificio de Feudal y aldeanos en oro. | `1-2` arquerías, establo o cierre para *FC*. | Elegir rama del Ajedrez de Feudal (Nivel 3.A.2). |
+| **`Min 12:00-14:00`** | Volumen de granjas, herrería, mercado y piedra. | `<8 granjas` + mucho oro = Feudal larga; `14+ granjas` sin refuerzos = ahorro a Castillos. | Fijar techo de Feudal e igualar o castigar *Uptime* (Nivel 3.A.2 punto 6). |
+| **Pase a Castillos** | Cimientos tras su muro (Nivel 3.B punto 2) y proporción de granjas. | `18+ granjas` anticipa jinetes o `3 TCs`; `10-12 granjas` con madera/oro altos anticipa ballesteros, *CA* o `1 TC`. | Preparar *counter* antes de que suene la edad. |
+| **`Min 23:00-26:00`** | TCs rivales, universidad, cantera principal y caza central. | Cantera vaciada sin castillo interior = constructores hacia colina central; animales centrales muertos por tropas ya no se pudren ([Update 153015](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-153015/)). | Cubrir colinas y caza central con *Outposts* y decidir si presionar o subir. |
+
+* **Regla contra el turismo de exploración:** Si una señal observada con el *Scout* no modifica tu cola, tus muros o tu asignación de aldeanos, la exploración no se ha ejecutado.
+* **Auditoría obligatoria al primer choque y reloj de oro (`Min 10:00 a 26:00`):**
+  * **Clic izquierdo en la primera unidad enemiga:** Comprobar en su panel inferior si ya trae mejoras de herrería, Pureza (`+20` de vida [[Liquipedia: Bloodlines](https://liquipedia.net/ageofempires/Bloodlines)]) o Gambesones (`+1` anti-proyectil [[Update 81058](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/)]) antes de comprometer la pelea.
+  * **Cuenta atrás de su oro principal:** Al obtener visión con un *raid* u *Outpost*, sumar cuánto oro resta en su mina inicial; cuando baja de `<1500 de oro` en Castillos, en `<2 minutos` estará obligado a exponerse en un oro secundario.
+  * **Silencio militar de `90 s` en Castillos:** Si el rival sube antes, no muestra ejército en el centro y tampoco planta TCs visibles en maderas u oros exteriores, preparar defensa inmediata contra **taller + monasterio oculto** o doble establo al fondo de su base.
+* **Lectura matemática de la Puntuación (*Score*) sin visión directa:**
+  * **Caída brusca al clicar vs salto al completar ([Score Wiki](https://ageofempires.fandom.com/wiki/Score)):** El banco sin gastar aporta un `10%` a la puntuación económica, mientras que una investigación en curso suma `0` hasta completarse (momento en que aporta el `20%` de su coste en puntuación tecnológica). Por tanto, una **caída súbita de `~100 puntos`** (`min 16-19`, sobre los `1000` recursos de Castillos [[Liquipedia: Castle Age](https://liquipedia.net/ageofempires/Castle_Age)]) o de **`~180 puntos`** (`min 25-30`, sobre los `1800` recursos de Imperial [[Liquipedia: Imperial Age](https://liquipedia.net/ageofempires/Imperial_Age)]) delata el **clic exacto de subida**, mientras que el **salto repentino** confirma la **llegada de edad**.
+  * **Crecimiento plano y lectura post-choque:** Una puntuación rival estancada `2-3 min` sin combate indica ahorro fuerte o *Idle TC* (ventana de presión); un repunte militar súbito avisa de tanda de asedio o unidades lista para salir; tras cada pelea, comparar la caída de ambos marcadores mide al instante quién ganó el *trade* (Nivel 4.C).
 
 #### A.2. Árboles de Decisión y Respuestas Estratégicas en Feudal (El Ajedrez de Aperturas) `[Importancia: Crítica en 1100–1800]`
 Conocer el *Build Order* solo cubre hasta el minuto 10; ganar Feudal depende de elegir la bifurcación correcta según el mapa y lo que muestre el rival:
@@ -226,6 +283,26 @@ flowchart TD
    * **Contra `full guerris` tempranos:** No seguir *spameando* de 2 arquerías contra puros guerris. Cortar la cola de arqueros (guardar los 6–8 actuales para matar lanceros o aldeanos), *granjear* sin pausa (cada guerri rival le retrasa `25 de comida` su pase a **Castillos**, mientras los arqueros costaron `0 de comida`), llegar **2 minutos antes a Castillos** y castigarlo con jinetes, ligera o 1 mangonel.
    * **Contra `espejo de arqueros`:** A igualdad de micro, quien mezcla **`4–6 guerris` + `el +1 de defensa de arqueros`** dentro de su grupo de arqueros gana todos los intercambios en Feudal y se adueña de la colina.
    * **Contra `muchos Scouts`:** Prohibido cruzar el mapa con 6 arqueros desnudos; salir siempre con **`2 lanceros` en defensiva** y dejar la base *walleada* antes de marchar para no encajar un contra-*raid*.
+
+6. **El Minuto 14: Cerrar Feudal y Elegir Transición `[Importancia: Crítica en 1250-1650]`:**
+   * **Las 3 preguntas del `min 14:00`:** (a) ¿Llevo ventaja de aldeanos o de ejército? (b) ¿Qué edificio militar predomina en la base rival? (c) ¿Tengo ya `12-16 granjas` y `4-5 en oro`? Si (c) es negativo, la Feudal solo se alarga con intención ofensiva clara, nunca por inercia.
+   * **Producción en el pase:** Limitar la cola en Feudal tardía a las `2-4` unidades imprescindibles para no perder el mapa y volcar el resto del banco en el clic a Castillos.
+
+   | Apertura propia | Respuesta rival en Feudal | Transición por defecto al entrar en Castillos |
+   | :--- | :--- | :--- |
+   | **Scouts** | Arqueros + guerris | **Jinetes** (`el +2 de defensa`) o **CA / ballestero montado** según árbol (ver Nivel 5.A.4). |
+   | **Scouts** | *Scouts* / lanceros | **Ballesteros** o **CA / ballestero montado** (castigan lanceros sin chocar contra piqueros). |
+   | **Arqueros** | Guerris | **Jinetes** o **ligera + mangonel** (invalida su inversión en guerris). |
+   | **Arqueros** | *Scouts* / jinetes | **Ballesteros + piqueros + Balística** y monasterio temprano. |
+   | **MAA into Archers** | Cualquiera | **Ballesteros** aprovechando la masa viva, añadiendo `1` establo si el rival se cierra en guerris. |
+   | **FC** | Feudal larga | **Defensa mínima + 3 TCs** rentabilizando la ventaja tecnológica. |
+
+   * **Trampa habitual:** Seguir produciendo en Castillos la unidad de Feudal sin mejora de edad; el ejército de Feudal se amortiza en el pase y Castillos lo domina la composición nueva con su pico tecnológico.
+
+7. **Defender un *FC* de Jinetes desde Feudal `[Importancia: Alta en 1200-1500]`:**
+   * **Detección (`min 11:00-12:30`):** Base cerrada temprano, cero unidades de Feudal, mercado o herrería rápidos y establo en espera anuncian `3-6 jinetes` golpeando en el `min 16:00-18:00`.
+   * **Vía A (castigar antes de que suba en mapa abierto):** Entrar con `6-8 arqueros con el +1 de flecha` o *Scouts* sobre su oro y empalizadas entre el `min 12:00` y el `15:00` fuerza reparaciones, torres o bajas que compensan su mejor *Uptime*.
+   * **Vía B (absorber en casa si ya está blindado):** Antes del `min 16:00`, asegurar *Small-walls* internos en madera y oro, reunir **`4-6 lanceros` en actitud Defensiva** y clicar a **Castillos** sin sobreinvertir en Feudal para responder con piqueros y monjes; dejar `10` arqueros sueltos en llano abierto entrega la bola entera.
 
 #### B. Qué Hacer "En el Pase" y Red de Outposts `[Importancia: Alta]`
 Los minutos que dura cada subida de edad (`130 s` a Feudal, `160 s` a Castillos, `190 s` a Imperial) son el tramo donde en 1600+ ELO se decanta la partida antes de que suene la campana de edad:
@@ -364,6 +441,12 @@ flowchart LR
     K3 --> K4["Retirar caballo a <20% HP -> Curar con monje"]
 ```
 
+   * *Circuito de raid con Scouts (Dónde golpear y cuándo rotar) `[Importancia: Alta en 1200-1500]`:*
+     1. **Prioridad de objetivos:** (a) Aldeanos fuera de cobertura del TC (madereros lejanos, constructores de muro, oro expuesto); (b) aldeanos en tránsito entre recursos; (c) bayas con molino alejado del TC. Prohibido golpear granjas pegadas al TC.
+     2. **Regla de los `3 segundos reales`:** Si en `3 segundos reales` no fuerzas una baja ni obligas a correr a sus recolectores, rota de inmediato a otro recurso sin regalar vida.
+     3. **Rotación frente a `2` lanceros:** En cuanto asomen `2` lanceros, cambia de frente en lugar de pelear; el *Scout* es más veloz y gana haciendo caminar en vacío a su defensa.
+     4. **Tasación por tiempo inactivo:** Forzar a `6` leñadores a guarecerse `20 s` equivale a `2` bajas económicas aunque no caiga ningún aldeano; retirar siempre los caballos a `<20%` de vida para reciclarlos con el primer monje en Castillos.
+
    * *Lanceros esteparios (*Steppe Lancers*, 1 casilla de alcance):* En **`Stand Ground` + `Patrol` corto** se apilan 10 caballos en media baldosa clavando 10 lanzas simultáneas sobre el mismo jinete, aldeano o empalizada.
 
 ```mermaid
@@ -393,6 +476,11 @@ flowchart LR
     MG2 --> MG3["Mover en diagonal al soltar roca"]
     MG3 --> MG4["Reparar 10-20 HP entre descargas"]
 ```
+
+   * *Salto a Onagro, visión con arietes y uso quirúrgico de `Stand Ground` montado `[Importancia: Alta en 1400-1800]`:*
+     * **Onagro contra masas de distancia en Imperial temprano:** Con `55` de ataque y `8` de armadura anti-proyectil ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)), el onagro resiste el fuego concentrado de arbalestas mucho mejor que el mangonel y obliga al rival a invertir en cañones, Redención o caballería.
+     * **Exploración de frente con arietes:** Aprovechar las `5 casillas` de línea de visión de los arietes ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)) adelantándolos delante de la bola de oro para descubrir mangoneles defensivos antes de entrar en su radio.
+     * **Disciplina de actitudes en su escolta cuerpo a cuerpo:** En choques abiertos de `12+` caballos o infantería rinde mejor envolver en **Línea (`Q`) + `Patrol` en actitud Agresiva o Defensiva**, reservando `Stand Ground` montado solo para *snipear* un mangonel o constructor bajo un TC sin dispersarse.
 
 7. **Escorpiones, Arietes, Cañones (*BBC*) y Lanzapiedras (*Trebs*) `[Importancia: Media-Alta]`:**
    * *Escorpiones:* Masa crítica (`6+`) detrás de alabarderos o casas aprovechando el virote pasante (y la mejora de Balística).
@@ -427,6 +515,18 @@ flowchart LR
     NV1["Galeras: Stand Ground + Hit & Run en agua abierta"] --> NV2["Si viene Demo -> Flanco (R) inmediato"]
     NV3["Brulotes: Encerrar contra orilla y cortar escape"] --> NV4["Demos: Emboscada tras salientes o muelles"]
 ```
+
+#### C. Contar el Intercambio (*Trade*) y Salir de un Choque sin Regalar el Ejército `[Importancia: Crítica en 1200-1800]`
+1. **Tasar el *trade* en recursos, no en cuerpos:** Al cerrar un choque, comparar el valor total perdido por cada bando. Cambiar `4 Scouts` (`320 de comida`, a `80 de comida` c/u [[Liquipedia: Scout Cavalry](https://liquipedia.net/ageofempires/Scout_Cavalry)]) por `6 aldeanos` (`300 de comida`, a `50 de comida` c/u [[Liquipedia: Villager](https://liquipedia.net/ageofempires/Villager)], más su recolección perdida) es rentable; perder `6` arqueros de oro para limpiar `3` lanceros es deficitario aunque conserves el terreno.
+2. **Los `4` intercambios estructuralmente perdedores:**
+   * Pelear **cuesta arriba** en igualdad de masa (Nivel 4.A punto 4).
+   * Pelear **dentro del alcance** de TCs, torres o castillos enemigos sin asedio.
+   * Perseguir unidades rápidas con tropas lentas durante más de `5 segundos reales`.
+   * Iniciar un choque grande faltando `<30 s` para completar una mejora troncal propia (`el +1/+2`, Balística o cambio de edad).
+3. **Retirada ordenada (*Disengage*):**
+   * **Disparador:** Salir en el segundo en que cae tu unidad *counter* o entra un refuerzo enemigo sin que haya llegado el tuyo.
+   * **Ejecución:** Replegar **primero las unidades a distancia** hacia edificios propios o TCs mientras la caballería o el *Trash* rápido cubre la retaguardia; prohibido sacrificar `15` unidades sanas intentando escoltar a `2` heridas.
+4. **Regla del refuerzo agrupado:** Nunca abrir combate con `8` unidades mientras otras `6` caminan en fila por mitad del mapa; esperar `10 s` a reunir el bloque completo evita perder dos peleas seguidas en inferioridad.
 
 > **Criterio de Graduación Nivel 4:** Ejecutar *Hit & Run*, esquives en **flanco** contra mangoneles, rodeos de caballería, `Attack Ground` y conversiones individuales manteniendo TCs y talleres produciendo sin interrupción.
 
@@ -464,6 +564,12 @@ Nunca deben abrirse TCs en piloto automático. En el minuto `19:00` hay que resp
   * *Desde el bando de ballesteros:* El *Power Spike* *(pico de poder)* dura del **min `19 al 22`** (`el +2 de flecha` + Balística). Conviene castigar antes de que reúna `15+ jinetes con el +2 de defensa`, evitar llano abierto lejos de muros o colinas donde puedan rodear, meter `1 monasterio` pronto (2 conversiones cortan el *dive*) y buscar **clicar antes a Imperial** (arbalesta + `el +3 de flecha` + Química).
   * *Desde el bando de jinetes:* Prohibido regalar caballos de 4 en 4 contra 20 ballesteros metidos entre casas. Acumular masa con **`el +2 de defensa` + Pureza**, obligarle a replegar sus ballesteros a su base amagando con entrar en su economía y, si se atrinchera con piqueros + monjes + ballesteros, añadir **1 taller (mangoneles o escorpiones) o guerris de élite** en lugar de estampar oro puro contra picas.
 
+* **Ingeniería de la Transición Castillos a Imperial (`Min 23:00 a 29:00`) `[Importancia: Crítica en 1400-1800]`:**
+  * **Ruta 1 (*Timing* de Distancia: `Arbalesta + Trebs` con `75-85 aldeanos`):** Al llegar a `26-28 granjas`, **congelar la siembra de granjas nuevas en el `min 24:30`** para ahorrar madera de universidad/castillo y clicar antes a Imperial (`1000 de comida y 800 de oro` [[Liquipedia: Imperial Age](https://liquipedia.net/ageofempires/Imperial_Age)]); nada más subir, priorizar Arbalesta (`450 de comida y 350 de oro` [[Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)]) + `el +3 de flecha`.
+  * **Ruta 2 (Caballería Pesada + Apoyo con `105-115 aldeanos`):** Prohibido clicar Imperial con `<38 granjas` jugando jinetes; hacen falta **`42-48 granjas`** activas para costear *Cavalier* (`300 de comida y 300 de oro` [[Upgrade Wiki](https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires_II))], `80 s` [[Update 99311](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/)]), `el +4 de defensa` y producción continua sin vaciar establos.
+  * **Ruta 3 (*Tech Switch* preventivo al `40%` de la barra):** Durante los `190 s` (`3:10`) del pase a Imperial ([Liquipedia: Imperial Age](https://liquipedia.net/ageofempires/Imperial_Age)), levantar `3-4 edificios` del complemento que blinda a tu unidad principal (`cuarteles` para Piquero a `160 de comida y 90 de oro` en `35 s` [[Update 81058](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/)] junto a arbalestas, o `arquerías` a guerris/artilleros junto a *Cavalier*).
+  * **Minería de pozos en el pase:** Investigar pozos de oro y piedra (`175 de comida y 75 de madera` cada uno [[Update 87863](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-87863/)]) durante la subida acelera el segundo castillo y las mejoras dobles sin quitar granjeros.
+
 #### A.3. El Enigma del `Guerrillero de Élite` en Castillos: Por Qué a Nivel Profesional Da el Mapa y Cómo Frenar el Cambio a Doble Oro `[Importancia: Alta en 1450–1800]`
 En torno a 1400–1550 ELO, quien pasa a guerrillero de élite en **Castillos** suele caer arrollado en cuanto el rival mete `2 establos de jinetes` o `jinetes + mangonel`. Los jugadores de élite ganan el mapa con guerris porque **jamás los juegan como ejército definitivo, sino como un puente de ahorro de oro para *boomear*** bajo 4 reglas estrictas:
 
@@ -485,6 +591,12 @@ En Arabia de nivel medio-alto, el duelo jinetes contra ballesteros comparte hoy 
   1. **Llevar *CA* hasta *Post-Imp* (`CA pesado + húsares + BBC/Trebs`):** Con las grandes civilizaciones de *CA* completo (*Tártaros, Turcos, Hunos, Magiares, Mongoles, Japoneses, Sarracenos*). Se acumulan `35–40 CA` mientras se *boomea* a `3 TCs` detrás. *(Cumanos, al carecer de `+3 de flecha` y Ganadería, transiciona en Imperial a Kipchaks o paladín/húsar).*
   2. ***CA* transicional o de cebo (Con civs sin *CA* completo en Imperial como *Lituanos, Bereberes, Jemeres, Chinos, Polacos, Georgianos* o *Persas*):** Se producen únicamente **`12–18 CA`** al inicio de **Castillos** para adueñarse del mapa y **obligar al rival a enterrar `700 recursos` en guerris de élite**; en el instante en que asoman sus guerris, **se cortan en seco los *CA*** (dejándolos vivos como patrulla castigando maderas por los **flancos**) y se gira de golpe a **`jinetes / Cavalier + asedio`**, sorprendiendo al rival con la base llena de guerris inútiles.
 
+* **Variante Europea: Ballestero Montado (*Mounted Crossbowman*) y `Cranequins` `[Importancia: Alta en 1350-1800]`:**
+  * **Sustitución del *CA* en `12` civs europeas clásicas:** *Bohemios, Britanos, Borgoñones, Celtas, Francos, Italianos, Polacos, Portugueses, Sicilianos, Españoles, Teutones y Vikingos* reemplazan al *CA* por el **ballestero montado**, de alto impacto por disparo pero menor cadencia ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)).
+  * **Micro de descarga puntual (*Burst*) en lugar de tiroteo estático:** Al recargar más lento sufre en intercambios prolongados frente a ballesteros a pie, pero destaca entrando por **flancos** para eliminar de una salva aldeanos o piqueros y replegar galopando.
+  * **Escolta anti-alabardero en Imperial con `Cranequins`:** La mejora **`Cranequins`** otorga `+1` de alcance y `+2` de ataque contra infantería ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)), consolidándolo detrás de *Cavalier* para barrer picas sin arriesgar oro cuerpo a cuerpo.
+  * **Pico específico con Francos:** Su tecnología única de Castillos *Ordonnance Companies* (`400 de comida y 250 de oro`, `40 s`) reduce un `-40%` el coste de oro del ballestero montado ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)), habilitando doble composición montada sostenible hasta *Post-Imp*.
+
 ##### 2. Cómo jugar CONTRA `CA` en Castillos según el Arquetipo de Civilización
 *(Matiz táctico universal: los duelos contra CA nunca son absolutos; con **masa de `20–25+ CA`**, buen **kiteo** y colinas o pasos estrechos que impidan rodear, el jugador de CA puede desgastar o incluso batir en micro a camellos, águilas o Champis. El resultado real depende siempre de la masa acumulada, lo abierto que sea el mapa y la presión sobre su economía).*
 
@@ -495,6 +607,12 @@ En Arabia de nivel medio-alto, el duelo jinetes contra ballesteros comparte hoy 
 | **3. Civ de Camellos** *(Indostaníes, Gurjaras, Bizantinos, Bereberes, Sarracenos, Malíes, Persas)* | **`Camellos con el +2 de defensa + Pureza + Ganadería`** superan en velocidad a los *CA* (`1,45` vs `1,40`), aplican `+9` de daño extra y les impiden moverse cómodos en llano abierto. Presionar y *boomear* detrás; **en cuanto el rival junte masa crítica con *kiteo* o mezcle piqueros/monjes**, sumar **guerris de élite o escorpiones**. | Estampar 20 camellos puros contra una bola de *CA* + piqueros encajonada entre edificios o colinas donde pueden *kitear* sin ser rodeados. |
 | **4. Civs Meso (*Águilas*) y Sudamericanas (*Champis*)** *(Mayas, Aztecas · Incas, Mapuches, Muiscas, Tupíes)* | **Meso (*Mayas, Aztecas*):** Las **águilas con `el +2 de defensa`** alcanzan `5` de armadura anti-proyectil en **Castillos** (reciben `2–3` por flecha) y rompen su economía en 3 puntos junto a guerris. **Sudamérica (*Incas, Mapuches, Muiscas, Tupíes*):** combinar **guerris de élite** en el centro con **guerreros Champi rápidos** (`el +2 de defensa`) que levantan *Outposts* y *raidean* madera y oro obligando a sus *CA* a defender en cerrado. | Quedarse pasivo en casa sin *raidear*, o perseguir una bola gigante de *CA* en fila india dejándose *kitear*. |
 | **5. Civ de Infantería / Asedio** *(Celtas, Eslavos, Búlgaros, Godos, Romanos, Bohemios)* | Anular sus *raids* clavando **1 torre de guardia o castillo** cubriendo oro y granjas (una torre de guardia con `el +2 de flecha` frena en seco a los *CA* tempranos) + **escorpiones con Balística o mangoneles**, *boomear* y montar un **push central pesado de `arietes/mangoneles + escorpiones/guerris + piqueros`** directo a sus TCs. | Intentar cazar *CA* persiguiéndolos con piqueros o infantería lenta por las esquinas del mapa. |
+
+#### A.5. Monjes y Reliquias en Mapas Abiertos: Cuándo Compensan `[Importancia: Media-Alta en 1300-1800]`
+1. **Amortización real:** Cada reliquia depositada genera `30 de oro/min` (`0,5 de oro/s` [[Gold Wiki](https://ageofempires.fandom.com/wiki/Gold)]) sin ocupar población ni exponerse a *raids*. Levantar `1` monasterio (`175 de madera` [[Liquipedia: Monastery](https://liquipedia.net/ageofempires/Monastery)]) y `1` monje (`100 de oro`, `51 s` [[Liquipedia: Monk](https://liquipedia.net/ageofempires/Monk)]) para capturar `2` reliquias devuelve su oro en menos de `2 minutos` desde que quedan guardadas.
+2. **Cuándo recogerlas en Arabia:** En partidas estabilizadas a `2-3 TCs` que apuntan a Imperial, con composiciones intensivas en oro (jinetes, *CA*, arbalestas) y teniendo control militar sobre el centro o tu mitad del mapa.
+3. **Cuándo ignorarlas:** Con el ejército rival acampado en el centro mientras defiendes en casa (enviar monjes sueltos regala `100 de oro` por intento) o en choques de `1 TC All-in` que se deciden antes del `min 25:00`.
+4. **Captura y denegación:** Encadenar recogida y entrega con `Shift` escoltando la ruta con ligera o águilas; si el rival acumula `3+` reliquias y agota sus minas en Imperial, **su monasterio pasa a ser objetivo prioritario de *Trebs* o *raids*** para expulsar las reliquias al suelo ([Liquipedia: Monastery](https://liquipedia.net/ageofempires/Monastery)).
 
 #### B. Protocolo *Anti-Cheese* y *All-Ins* (1000–1650 ELO) `[Importancia: Media-Alta]`
 Perder contra *Cheese* o *All-ins* genera frustración, pero todos se desmontan aplicando su respuesta exacta con sangre fría:
@@ -554,6 +672,11 @@ El tiempo de economía parada por pánico provoca más derrotas que las bajas re
 3. **El Mercado como arma de ritmo `[Importancia: Alta]`:**
    * Vender los `200 de piedra` iniciales (`+140–156 de oro`) o `200 de madera` sobrantes para clicar **`45–60 s` antes a Castillos o Imperial** y ganar la colina central con los 2 primeros lanzapiedras (*Trebs*) es maniobra estándar en 1800 ELO. Ganar la colina y derribar el castillo rival multiplica por diez el valor de esa piedra.
 
+   * **Asimetría oficial de la comida (`150` compra / `81` venta):** Con el precio base de intercambio de la comida fijado en `115`, comprar los primeros `100 de comida` cuesta `150 de oro` y venderlos entrega `81 de oro`, frente a los `130 / 70` iniciales de madera y piedra ([Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)).
+   * **Evitar financiar subidas comprando comida:** Comprar lotes de comida en Castillos destruye el banco de oro militar; cuando falte comida para clicar, forzar `Drop-off` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) sobre los granjeros activos y vender únicamente madera o piedra para cuadrar el oro.
+   * **Sobre-granjear para vender comida bajo bloqueo:** Si el rival niega tus oros secundarios, sembrar `4-6 granjas` extra en retaguardia segura y vender comida a `81-75 de oro` sufraga monjes, Balística o el pase a Imperial sin exponer aldeanos fuera.
+   * **Umbral táctico con Sarracenos y Gremios:** Con **Sarracenos** (`5%` de comisión de mercado [[Gold Wiki](https://ageofempires.fandom.com/wiki/Gold)]) el mercado compensa un minero presionado; en Imperial tardío, investigar **Gremios** (reduce la comisión del `30%` al `15%` [[Gold Wiki](https://ageofempires.fandom.com/wiki/Gold)]) antes de liquidar `2000+` de madera o comida sobrantes financia asedio adicional.
+
 #### B. Cómo Jugar "Por Delante" (*Snowball*) vs "Por Detrás" `[Importancia: Crítica en 1600–1800]`
 Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar radicalmente el plan de juego según quién tiene la ventaja:
 
@@ -562,13 +685,41 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
 | **Jugando POR DELANTE** *(6 aldeanos matados, +1 TC o mejor subida)* | Exceso de confianza, avaricia (*abrir 4 TCs a oscuras*) o estampar todo el ejército bajo un castillo defensivo entregando la ventaja (*Throw*, tirar la partida). | **Reducir la varianza a cero (*Snowball* limpio):** sembrar el mapa de **Outposts**, asegurar reliquias y oros extra, cerrar los **flancos** con piedra contra *raids* desesperados y asfixiar con castillos en colina (**Albañilería / Arquitectura**) + subida segura a Imperial (**Leva** + **Ingenieros de asedio**). |
 | **Jugando POR DETRÁS** *(7 aldeanos perdidos en Feudal o 2 min tarde a Castillos)* | Intentar **empatar haciendo *boom* de 3 TCs** encerrado en casa → el rival *boomea* igual o mejor dominando el mapa y gana en el min 30 el **95% de las veces**. | **Aumentar el caos y la asimetría:** renunciar a TCs extra, vender la piedra en el mercado, ejecutar **1 TC *All-in* de asedio y monjes** o abrir brechas laterales para lanzar ***raids* en 2–3 frentes simultáneos** (ligera, *CA*, águilas o *Champis*), forzando fallos de multitarea en el líder. |
 
+* **Protocolo Anti-*Throw*: Cómo Cerrar una Ventaja sin Regalar Contrajuego `[Importancia: Crítica en 1450-1800]`:**
+  * **Regla de "La Sombra del Ejército" en Castillos *Forward*:** Prohibido enviar `8-10 aldeanos` a plantar un castillo en la cara del rival si tu ejército local no gana la pelea **sin que ese castillo se complete**; en duelos de construcción en Imperial, investigar **Grúa** (`200 de madera y 50 de piedra` en `20 s` [[Update 153015](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-153015/)]) asegura la colina.
+  * **Pausar el choque antes de tu pico tecnológico:** Yendo por delante, respetar con rigor la espera de `<30-40 s` antes de que entren Imperial, Balística o `el +4` (Nivel 4.C punto 2); retroceder `8 casillas` y pelear con la mejora activa sentencia la partida sin varianza.
+  * **Secar su madera antes de *divear* TCs:** Usar ballesteros en colina o *Trebs* para desalojar sus dos madereros principales le obliga a quemar madera mudando campamentos y paraliza sus granjas y piqueros con `0` bajas propias.
+  * **Blindar flancos antes del asedio central:** Cerrar con muro de piedra ambos extremos laterales antes de empujar por el centro anula su única vía de remontada con húsares en tu economía.
+
+* **Ingeniería de Remontada (*Comeback* desde `-10 Aldeanos` o Peor *Uptime*) `[Importancia: Alta en 1400-1800]`:**
+  * **Apagar la visión del líder antes de girar:** Limpiar su *Scout* y sus *Outposts* adelantados con `2` ligeras o guerris antes de cambiar de composición; el jugador en ventaja solo comete errores graves cuando avanza a ciegas sin saber si preparas asedio defensivo o subida rápida.
+  * **Cambiar espacio por reloj (Nunca entregar edificio + ejército juntos):** Si el rival pisa Imperial `90 s` antes con `2 Trebs`, ceder el castillo o TC adelantado **conservando intactos aldeanos y tu bola de `30+` unidades** hasta igualar mejoras; defenderlo en inferioridad regala ejército, edificio y partida.
+  * **Cebo con producción oculta en retaguardia:** Mostrar `4-5` piqueros o guerris frente al muro para inducirle a gastar oro en el *counter* equivocado mientras acumulas **`12-15` jinetes o ligeras guarecidos dentro de establos traseros** para limpiar sus *Trebs* de una sola salida.
+  * **Golpear oros neutros descubiertos:** Quien domina el centro suele picar oros secundarios sin mureo; infiltrar `5` ligeras o águilas por el borde mientras contienes en casa recorta `6-8 aldeanos` de golpe.
+
 #### C. Imperial Tardío, *Post-Imp*, Producción *Forward* y Guerra de *Trash* `[Importancia: Alta]`
 1. **Infraestructura de Imperial (De 10 a 16 edificios militares + Leva):**
    * En 1400–1500 ELO es frecuente perder en el min `38` con **`2500 de madera y 1800 de comida` en el banco** por producir desde solo 3 establos retrasados. En Imperial hay que alcanzar `130–140 aldeanos`, investigar **Leva** (*Conscription*, `+33%` velocidad de creación) nada más subir y levantar **6–10 cuarteles, establos o arquerías en mitad del mapa (*producción forward*)** para reponer `60` de población militar en `15 segundos reales` sobre el frente.
 2. **Control de oros extra y conservación de las últimas unidades de oro:**
    * Localizar en el min `25` los **2–3 oros extra y maderas neutras** y asegurarlos clavando un castillo en colina.
    * Cuando se agota el oro del mapa (*guerra de Trash*), **las últimas 10–15 unidades de oro (arbalestas, paladines, *BBC*, monjes) valen más que 60 húsares**: prohibido exponerlas delante; usar alabarderos, húsares y guerris de escudo frontal y mantener `3 monjes` detrás curando las piezas de oro supervivientes.
+   * **La reserva intocable de `1500 de oro`:** Cuando en tus minas seguras resten `<1500 de oro` totales, cortar la cola de jinetes o arbalestas extra y blindar ese banco para pagar **Alabardero** (`300 de comida y 600 de oro`, `50 s` [[Upgrade Wiki](https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires_II))]), **Húsar** (`500 de comida y 600 de oro`, `50 s` [[Upgrade Wiki](https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires_II))]), el último nivel de herrería y `2-3 Trebs/BBC`.
+   * **Doble composición obligatoria en guerra de *Trash*:** En el triángulo `Alabardero > Húsar > Guerrillero > Alabardero`, empujar con una sola familia se estanca siempre; marchar por el centro con **`Alabardero + Guerri`** escoltando asedio mientras patrullas de `5 húsares` golpean maderas laterales.
+   * **Zapadores para romper bloqueos sin oro:** En finales cerrados sin minas, investigar **Zapadores** (`400 de comida y 200 de madera`, `+15` de ataque contra edificios y `+3` contra arietes [[Sappers Wiki](https://ageofempires.fandom.com/wiki/Sappers)], [[Update 81058](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/)]) convierte `20 aldeanos` escoltados en fuerza de demolición contra arietes, muros y talleres rivales.
+   * **Captura anticipada de bosques laterales (`Min 32+`):** Asegurar un bosque exterior con `1` castillo o hileras de casas antes de agotar la madera inicial evita colapsar a la vez en renovación de granjas, guerris y alabarderos.
+
    * **Cuándo *deletear* aldeanos `[Importancia: Baja-Situacional]`:** Únicamente al estar bloqueado en `200/200` de población, con todas las mejoras pagadas y `>3000` de cada recurso acumulado, *deletear* `15–20 aldeanos` para liberar población militar en un *push* definitivo.
+
+3. **Tabla de Respuestas en Imperial (`1v1`) `[Importancia: Alta en 1400-1800]`:**
+   *(Comprobar disponibilidad exacta de cada rama según civilización en [aoe2techtree](https://aoe2techtree.net/)).*
+
+   | Columna vertebral del rival | Respuesta principal de oro | Línea *Trash* obligatoria en paralelo | Asedio de apoyo |
+   | :--- | :--- | :--- | :--- |
+   | **Paladín / *Cavalier* + húsar** | Camellos pesados, monjes o arbalestas tras muro de picas | **Alabarderos** en producción continua | Escorpiones con Balística ([Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)) o onagros |
+   | **Arbalestas / *CA* pesado** | *Cavalier* / Paladín, águilas o *Champis* de élite | **Guerris de élite** con `el +3 de flecha` | Onagros (`8` anti-proyectil [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)]) y *BBC* anti-*Trebs* |
+   | **Infantería pesada (campeones / únicas)** | Arbalestas, artilleros manuales (*HC*) o únicas a distancia | **Húsares** abriendo *raids* en ambos flancos | Onagros o escorpiones pesados |
+   | **Empuje lento de asedio + *Trebs*** | *Cavalier* / Paladín para *snipear* piezas | **Húsares** envolviendo por el **flanco** | *Trebs* o *BBC* propios con *Outpost* delante (Nivel 3.B punto 3) |
+   | **Elefantes de combate** | Monjes con Teocracia e Iluminación ([Liquipedia: Illumination](https://liquipedia.net/ageofempires/Illumination)) | **Alabarderos** en masa | Escorpiones pesados |
 
 #### D. Dominio de los 4 Arquetipos de Mapa `[Importancia: Alta para subir sólido]`
 
@@ -596,6 +747,8 @@ flowchart LR
      * **Cuándo ejecutar *Smush* o *Castle Drop*:** Ideal cuando se tiene una civilización con unidad única explosiva o bonos de asedio/monjes (*Españoles, Portugueses, Bohemios, Turcos, Birmanos, Aztecas*) frente a un rival de *boom* pasivo que no ha sacado *Scouts* ni ha puesto *Outposts* fuera de sus puertas.
      * **Cómo frenar un *Fast Imp* (*Turcos, Bohemios, Italianos*):** Si el rival llega a Castillos con pocos aldeanos, vende piedra y clica Imperial antes del min `17`, **no intentar empatar su Imperial ni levantar un castillo inútil** (sus cañones lo tirarán gratis). Quedarse en Castillos, levantar **3 establos** y saturar con **jinetes o caballería ligera con `el +2 de defensa` y Pureza** para rodear sus cañones y artilleros manuales en cuanto asomen.
 
+   * **Guía completa de Arena:** ver **Nivel 6.D.2.1**, al final de esta sección D.
+
 3. **Mapas Híbridos (*Cuatro Lagos, Kawasan, Cross, Islas de Pantano*):**
    * **El muelle de Alta Edad Media es un 2.º TC gratis:** Construir el muelle con el aldeano 7–8 y mantener **producción continua de pesqueros** (mínimo `4–5` por charco seguro) dispara la economía de comida por encima de cualquier apertura puramente terrestre.
    * **Pelea naval en Feudal (*Brulotes vs Galeras*):** En charcos pequeños o medianos mandan los **brulotes** (*Fire Galleys*) por su resistencia a flechas y daño continuo; las galeras solo ganan cuando alcanzan masa crítica (`6+`) con `el +1 de flecha` y espacio para *kitear*.
@@ -607,6 +760,79 @@ flowchart LR
    * **Muelle desde el segundo `0:00`:** El aldeano más cercano al agua construye **muelle + 1 casa** de inmediato para empezar a producir pesqueros incluso antes de que termine el TC (usando las `275 de madera` sobrantes con cabeza).
    * **Lectura de proximidad y *Castle Drops*:** En *Nomad* es muy frecuente aparecer a una pantalla del rival. Si se detecta al vecino cerca, priorizar **picar piedra temprano o asegurar visión** con el *Scout* / aldeanos para evitar un *Castle Drop* sorpresa en la cara, y preparar muros internos + respuesta en agua/tierra según qué bando tenga el mejor *Timing* de Castillos.
 
+#### D.2.1. Guía Profunda del Mapa Arena (`1200 a 1800 ELO`) `[Importancia: Crítica en Mapas Cerrados]`
+
+1. **Fisonomía del Mapa y Alta Edad Media (*No-Loom*, Ciervos y Recursos junto al Muro):**
+   * **Terreno llano y escasez tardía de oro:** Arena arranca con muralla de piedra cerrada, **carece de colinas** (no existe bonus de `+25%` por altura) y concentra bosques muy densos en los bordes ([Liquipedia: Arena](https://liquipedia.net/ageofempires/Arena)); la madera sobra toda la partida y el cuello de botella real a `30+ min` es el oro.
+   * **Subida sin Telar (*No-Loom*) y empuje temprano de ciervos:** Investigar Telar en Alta Edad Media en Arena retrasa `1 aldeano` completo (`25 s` [[Liquipedia: Villager](https://liquipedia.net/ageofempires/Villager)]) y descuadra el oro del *Fast Castle*; empujar todos los ciervos interiores antes del `min 5:30` ahorra granjas tempranas, y Telar se pospone hasta sacar constructores fuera del muro o sufrir rotura en Feudal.
+   * **Cuadre exacto del oro y auditoría interior (`Min 0:00 a 6:00`):** Para un *FC* de mercado + herrería bastan los **últimos `2 aldeanos` de Alta en oro** forzando `Drop-off` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) antes de clicar (`3-4` en oro si se sale con establo/arquería + monasterio). Si tu oro, piedra o madera nacen pegados a la cara interna del muro frontal, quedan vulnerables a ballesteros con `el +2`, torres o mangoneles: prever segunda fila de casas y ubicar los madereros de Castillos en el bosque trasero, ejecutando *Hole check* de puertas y paños en el pase.
+
+2. **Variantes Modernas de Apertura (Más Allá del `FC Ligera + Monjes` de Nivel 2.A):**
+   *(Para `<1400 ELO`: dominar `20` partidas seguidas con una sola apertura antes de rotar; en Arena llegar `30 s` más tarde con comida cuadrada para los TCs supera a un `23+2` ahogado).*
+
+   | Variante en Arena | Población y *Timing* | Ejecución Clave | Cuándo es la *Call* Ganadora |
+   | :--- | :---: | :--- | :--- |
+   | **1. *Scouts* de Feudal sin Mercado** | `20-21+2` (`Castillos ~14:40`) | Cuartel en el pase a Feudal, establo + herrería al subir y `3-4 Scouts` en el centro desde el `min 10:30` (`0` en piedra, `3` al oro tarde). | Elimina al *Scout* rival, intercepta constructores de *Castle Drop* en tránsito y golpea a su primer monje al pisar Castillos; brilla con **Turcos** (`+1` anti-proyectil en *Scouts* [[Update 42848](https://www.ageofempires.com/news/aoe2de-update-42848/)]), **Teutones** (resistencia extra a conversión [[Update 99311](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/)]) o **Borgoñones** (mejoras económicas una edad antes [[Update 44725](https://www.ageofempires.com/news/aoeiide-update-44725/)]). |
+   | **2. *FC* Arquería (`Ballesteros + Monjes`)** | `23+2` / `24+2` (`Castillos ~14:00`) | Cuartel en el pase, `arquería + herrería`, `4-6 arqueros` en la barra de Castillos + Ballestero (`175 de comida y 100 de oro` [[Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)]) + `el +2 de flecha` + monasterio. | Contra rivales que abren `Ligera + Lanceros` o cuando tu civ carece de buena ligera: limpia lanceros y *snipea* monjes fuera de su rango. |
+   | **3. *FC* Castillo Interior (Unidad Única)** | `22+2` / `23+2` (`Castillos ~13:45`) | `4-5 aldeanos` a piedra al final de Alta + mercado y herrería para levantar castillo (`650 de piedra`, `200 s` base [[Liquipedia: Castle](https://liquipedia.net/ageofempires/Castle)]) **dentro** de tu muro al subir. | Asegura la base y saca unidades únicas de alto impacto (conquistadores a `75 de comida y 60 de oro` y `26 s`, cañones de salvas a `28 s` o carretas husitas a `110 de madera y 80 de oro` [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)]) sin exponer `8` aldeanos en campo abierto. |
+   | **4. Aperturas Económicas Asimétricas** | **Cumanos** `19-20 pop` / **Malayos** `26-27+2` | **Cumanos:** `2.º TC` en Feudal ([Liquipedia: Town Center](https://liquipedia.net/ageofempires/Town_Center)) sobre madera + oro interior. **Malayos:** avance `+66%` más rápido ([Liquipedia: Castle Age](https://liquipedia.net/ageofempires/Castle_Age)) subiendo en tiempos de `23+2` con economía de `27+2`. | Frente a rivales pasivos confirmados; exige `2 Outposts` frente a sus puertas para frenar el *boom* si asoma *Smush* o *Fast Imp*. |
+
+3. **Ruta del *Scout*, Escolta de Reliquias y Prioridad Tecnológica del Monasterio:**
+   * **Ruta cronometrada (`Min 5:30 a 12:30`):** Terminados los ciervos, barrer el centro en zig-zag para localizar las `5 reliquias` ([Update 34055](https://www.ageofempires.com/news/aoe2de-update-34055/)) antes del `min 10:30` y aparcar el *Scout* en `Stand Ground` a `10 casillas` del portón rival en el `min 11:30`.
+   * **Pareja `1 Lancero + 1 Monje` y criterio de *trade*:** Escoltar al monje que recoge reliquias lejanas con `1` lancero en Defensiva pegado encima frena a `2 Scouts` sin gastar comida en ligera temprana. Cada reliquia rinde `30 de oro/min` (`0,5 de oro/s` [[Gold Wiki](https://ageofempires.fandom.com/wiki/Gold)]): perder `2` monjes (`100 de oro` c/u [[Liquipedia: Monk](https://liquipedia.net/ageofempires/Monk)]) por `1` sola reliquia en el `min 17:00` retrasa tu *boom*, pero cambiarlos por `3+` reliquias decide Imperial.
+   * **Orden de mejoras del Monasterio según el duelo central:**
+     * **Santidad** (`175 de oro` [[Update 87863](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-87863/)], `+15` de vida [[Liquipedia: Sanctity](https://liquipedia.net/ageofempires/Sanctity)]): primera mejora obligatoria frente a ligera, ballesteros o mangoneles para sobrevivir al primer impacto.
+     * **Fervor** (`140 de oro`, `+15%` de velocidad [[Liquipedia: Fervor](https://liquipedia.net/ageofempires/Fervor)]): rentable desde el `3.er` monje en trayectos largos.
+     * **Expiación** (`325 de oro` [[Liquipedia: Atonement](https://liquipedia.net/ageofempires/Atonement)]): obligatoria en guerras espejo de monjes; si tu civ carece de ella frente a especialistas como **Aztecas** (`+50 de oro` inicial [[Update 81058](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/)] y `+5` de vida por tecnología de monasterio [[Liquipedia: Sanctity](https://liquipedia.net/ageofempires/Sanctity)]), prohibido pelear monje contra monje: girar a ligera, águilas o **honderos** (`50 de comida y 25 de madera`, resistencia a conversión `2` [[Update 177723](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/)]).
+     * **Redención** (`475 de oro` [[Liquipedia: Redemption](https://liquipedia.net/ageofempires/Redemption)]) y **Devoción** (`100 de comida y 200 de oro` [[Update 99311](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/)], [[Update 111772](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-111772/)]): tener presente que **Portugueses perdió Redención** ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)) y requiere taller propio contra asedio; investigar **Devoción** antes de comprometer jinetes o elefantes amplía el margen frente a la ventana base de conversión de `5-9 s` ([Update 99311](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/)).
+     * **Interacciones especiales de reliquias:** Con **Georgianos o Armenios**, una **iglesia fortificada** adelantada (`50 s` de construcción [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)] y alcance `4` escalable con mejoras de flecha [[Update 169123](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/)]) asegura reliquias frente a ligera; contra **Lituanos**, disputar desde la `2.ª` reliquia impide su techo de `+4` de ataque en caballería ([Update 34055](https://www.ageofempires.com/news/aoe2de-update-34055/)).
+
+4. **Arquitectura `3 TCs vs 4 TCs`, Primer Castillo y Composición Triple en Imperial:**
+   * **`3 TCs` de ritmo-Imperial vs `4 TCs`:** Cada TC cuesta `275 de madera y 100 de piedra` y tarda `150 s` (`2:30`) en Castillos ([Liquipedia: Town Center](https://liquipedia.net/ageofempires/Town_Center)). Con `3 TCs`, meter **La sierra** al subir y **Arado pesado** con `18-20 granjas` bonifica al instante las granjas activas ([Update 169123](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/)), liberando madera en el `min 21-25` para universidad (`200 de madera` [[Liquipedia: University](https://liquipedia.net/ageofempires/University)]) y clic a Imperial en `24:30-26:00` pasando `6-8` aldeanos a piedra en el `min 21:30`. Abrir un `4.º TC` retrasa Imperial `90-120 s`: exige levantar antes **`1` monasterio o `1` taller de seguro** y contar con *BBC* o Redención para neutralizar sus primeros *Trebs*. Si el rival captura `3+` reliquias y tú `0`, prohibido quedarse *boomeando* pasivo.
+   * **Posición del primer castillo según quién gana el *Uptime* a Imperial:**
+     * *Si llegas `45+ s` tarde a Imperial:* Nunca pegar tu castillo defensivo a la cara interna del muro frontal (sus *Trebs* lo tiran desde fuera sin riesgo); plantarlo **`6-8 casillas` hacia dentro** cubriendo granjas y oro obliga a su ejército a cruzar un embudo rodeable.
+     * *Si llegas antes a Imperial:* Investigar **Telar**, salir al `75-80%` de la barra con `10-12` constructores escoltados y clavar castillo frente a su puerta + `5-8` edificios militares *forward* (apoyado con **Grúa** por `200 de madera y 50 de piedra` en `20 s` [[Update 153015](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-153015/)] si hay duelo de castillos).
+   * **Trío obligatorio durante la barra de Imperial:** En Arena fracasa quien empuja con unidad única aislada; preparar en el pase **`Unidad Principal de Oro + Trash Anti-Counter + Asedio/Anti-Asedio`** (ej. `Arbalesta + Alabardero + BBC`, `Cavalier/Únicas + Guerris o Escorpiones con Balística` [[Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)] u `Onagro` de `8` anti-proyectil [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)] `+ Alabardero + Monjes`).
+
+5. **Variantes Adicionales de *Fast Imp* y Defensa contra Agresión Temprana en Arena:**
+   * **Micro y variantes frente a *Fast Imp* (`Min 15:00 a 22:00`, detectable por caída de `~180 puntos` al clicar nada más pisar Castillos [[Score Wiki](https://ageofempires.fandom.com/wiki/Score)]):**
+     * *Contra `BBC + HC` (ampliación de micro y civs sin jinetes):* Jamás esperar encajonado en la brecha de tu muro roto; **salir por una puerta lateral** en `Flanco (R)` para envolver sus cañones en campo abierto e infiltrar `4` unidades en su economía sin muros internos. Con civs Meso o Sudamericanas, responder a `2 TCs` con `3` cuarteles de **águilas** (el Águila exploradora entrena en `46 s` [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)]) o **guerreros Champi** ([Update 177723](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/)) + `2` arquerías de guerris de élite con `el +2`.
+     * *Contra `Monjes + Lanzapiedras` (ej. **Bizantinos** con Imperial `-33%` más barata [[Liquipedia: Imperial Age](https://liquipedia.net/ageofempires/Imperial_Age)]):* Prohibido sacar jinetes; responder con `3` establos de **ligera** (o águilas/honderos) + ballesteros o guerris y atacar su único oro activo.
+     * *Contra `Arbalesta + Castillo/Trebs`:* Contener a `2-3 TCs` tras segunda muralla de casas con `2` talleres (`3-4` mangoneles) + guerris de élite con `el +2` hasta agotar su ventana sin *boom*.
+   * **Defensa contra aperturas de ruptura temprana (`Min 9:30 a 15:30`):**
+     * *Contra Trush de Feudal (incluidos Donjons sicilianos [[Update 44725](https://www.ageofempires.com/news/aoeiide-update-44725/)]):* No reparar el muro de piedra ni responder con `3` torres; cerrar un embudo interior de casas + **`1` sola torre defensiva** (`35 de madera y 125 de piedra` [[Update 111772](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-111772/)]), usar el mercado para subir `2 min` antes a Castillos y barrer con `1` mangonel + ariete.
+     * *Contra salto de muro con Torre de Asedio (`100 de madera y 120 de oro`, velocidad `0,96` [[Update 153015](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-153015/)], [[Update 169123](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/)]):* Ya no puede descargar tropas a través de huecos u obstáculos ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)), así que necesita casillas interiores libres pegadas al muro: adosar casas o granjas por dentro en el frente y vigilar con *Outposts* exteriores neutraliza la sorpresa.
+     * *Intercepción del Castle Drop en tránsito y seguro anti-petardos (`Min 13:30 a 15:00`):* Si tus *Scouts* detectan a sus `5-8` constructores cruzando el centro (a menudo sin Telar), **atacar a los aldeanos antes de que claven el cimiento**; contra civs de unidad única explosiva (*Españoles* [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)], *Birmanos* [[Update 87863](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-87863/)], *Georgianos* [[Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)]), dejar cerrado un segundo anillo interior conectando bosques al TC antes del `min 14:45`.
+
+6. **Errores Críticos de Arena por Franja y Práctica Específica:**
+
+   | Franja de ELO | Fallo estructural recurrente en Arena | Ajuste obligatorio |
+   | :--- | :--- | :--- |
+   | **`1200 a 1400`** | Abrir `3-4 TCs` a ciegas sin taller ni monasterio y colapsar ante *Smush* o *Castle Drop*. | Plantar `2 Outposts` exteriores y `1` edificio defensivo de seguro antes del `4.º TC`. |
+   | **`1400 a 1600`** | Enviar monjes sin escolta al centro (`300 de oro` perdidos al `min 17`) o pegar el castillo defensivo al muro llegando tarde a Imperial. | Escoltar siempre con ligera/lancero y retrasar `6-8 casillas` el castillo interior si pierdes el *Uptime*. |
+   | **`1600 a 1800`** | Empujar en Imperial con una sola familia de unidades o agotar las minas al `min 35` sin línea de *Trash* lista. | Preparar composición triple en la barra de Imperial y activar *Trash* antes de vaciar el último oro (Ejercicios `15`, `16` y `17`, Parte 5.1). |
+
+#### E. Calendario de Fuerza por Civilización (*Power Spikes*) y Matriz de *Matchups* `1v1` `[Importancia: Crítica en 1300-1800]`
+Cada civilización dispone de ventanas de edad donde pega por encima de la media. Comparar ambas curvas en la pantalla de carga define **quién lleva la obligación de atacar y quién gana esperando**:
+
+| Tu pico principal | Pico principal del rival | Plan estratégico del *Matchup* |
+| :--- | :--- | :--- |
+| **Feudal** | Imperial | **Hacer daño económico antes del `min 20:00`**; permitido alargar Feudal o forzar `1 TC` en Castillos si se traduce en aldeanos muertos o negación de oro. |
+| **Castillos** | Feudal | **Sobrevivir a Feudal con gasto mínimo** (mureo corto + `1` edificio defensivo) y castigar al pisar Castillos con tu unidad troncal. |
+| **Imperial** | Feudal o Castillos | **Absorber barato y *boomear*** conservando muros internos y reliquias para llegar a Imperial con la economía intacta. |
+| **Misma ventana** | Misma ventana | Desempata la **ejecución pura**: mejor *Uptime*, cero *Overqueue* y anticipar `3 min` antes el *Tech switch*. |
+
+* **Matriz de enfrentamientos arquetípicos en mapa abierto y ventanas de reloj:**
+
+  | Enfrentamiento (`1v1` Abierto) | Quién Lleva el Reloj en Cada Fase | Ajuste Táctico Obligatorio antes de Perder la Ventana |
+  | :--- | :--- | :--- |
+  | **Arqueros** (*Britanos, Etíopes* [[Civs](https://www.ageofempires.com/learn-to-play/civilizations-game-modes-aoe2/)]) vs **Caballería** (*Francos* `+20%` vida [[Liquipedia: Bloodlines](https://liquipedia.net/ageofempires/Bloodlines)], *Teutones* `+1/+2` armadura cuerpo a cuerpo [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)]) | Arquero manda en `min 10-12`, `19-21` y `27-30`; Caballería manda en `min 14-18`, `22-26` y *Post-Imp*. | El arquero debe cerrar flancos y ganar *Uptimes*; el caballo frena picos con escorpiones con Balística ([Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)) o guerris. |
+  | **Caballería Pesada** vs **Camellos** (*Sarracenos* [[Update 44725](https://www.ageofempires.com/news/aoeiide-update-44725/)]) | El caballo solo manda en *Scout Rush*; el camello domina el choque montado directo desde Castillos. | Prohibido jugar jinetes puros: mezclar **piqueros + monjes** al `min 20:00` o girar a ballesteros / ballestero montado con `Cranequins` ([Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)). |
+  | **Meso / Sudamérica** (*Águila exploradora* `46 s` [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)], *Champis* [[Update 177723](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/)]; *Champi Scout* `+2` vs *Scouts* [[Update 188329](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-188329/)]) vs **Infantería / Pólvora** | Meso y Andinas dominan movilidad y *raids* multi-frente en Castillos e Imperial temprano (`min 19-29`). | Romper economía antes de que el rival reúna campeones con Gambesones (`+1` anti-proyectil [[Update 81058](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-81058/)]) o *HC*. |
+  | **Civ Defensiva / Counter** (*Bizantinos* con Imperial `-33%` [[Liquipedia: Imperial Age](https://liquipedia.net/ageofempires/Imperial_Age)] y Guardia Varega [[Update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)]) vs **Civ Agresiva de Tempo** | El agresor debe dañar antes del `min 22:00`; el defensor impone descuentos y subida temprana a Imperial. | El agresor seca oros secundarios con asedio *forward*; el defensor absorbe con *Trash* mínimo y golpea primero con `Trebs/BBC`. |
+
+* **Preparación de un *Matchup* en `5 minutos` (fuera de partida):** Revisar en [aoe2techtree](https://aoe2techtree.net/) (o en el árbol interno con `Improved Extended Tooltips`, Nivel 0.D): (1) edad pico de ambas civs, (2) qué unidad suya carece de respuesta cómoda en tu árbol, (3) qué unidad tuya no puede frenar él, (4) qué mejora clave de herrería/universidad le falta, y (5) redactar **una frase de guion** para entrenarla en el Ejercicio `18` (Parte 5.1) y en la Liga Interna (Parte 6.D punto 4).
+
 ---
 
 ### Catálogo de Civilizaciones Recomendadas (`1v1` Escuela, Escalada Avanzada y "Civs Trampa")
@@ -617,6 +843,11 @@ flowchart LR
 * **Civilizaciones Todoterreno para Escalada Avanzada (1500 → 1800 ELO):**
   * **Bizantinos** (lectura defensiva, *counters* económicos y subidas tempranas a Imperial letales), **Sarracenos** (la mejor escuela para dominar el mercado agresivo y ejecutar *Tech switches*), **Portugueses / Japoneses / Tártaros / Georgianos / Italianos** (sólidas en mapas abiertos, híbridos y cerrados).
 * **"Civs Trampa" (Desaconsejadas en Nivel 1–2):** **Hunos** (no construyen casas), **Jemeres** (saltan edificios de requisito y entregan comida de granjas sin molino), **Chinos / Mayas** (arranque atípico de aldeanos), **Cumanos / Gurjaras** (mecánicas exclusivas no transferibles al resto del plantel).
+
+* **Cómo Montar un *Pool* de Civilizaciones para *Ranked* `[Importancia: Alta en 1200-1800]`:**
+  * **Estructura de `3` civs por rol:** Elegir **`1` de caballería** (abre *Scouts* en abierto), **`1` de arqueros** (abre `1` arquería) y **`1` de mapas cerrados / Arena** (buena economía, monjes o asedio de Imperial). Cubre toda la rotación competitiva sin dispersar la memoria muscular en `20` aperturas distintas.
+  * **Semanas monográficas de foco:** Jugar una sola civilización del *pool* durante toda una semana de aprendizaje hasta ejecutar su apertura y transición a Castillos en piloto automático.
+  * **Criterio de ampliación y civ aleatoria:** Añadir una `4.ª` civ solo cuando las revisiones (Parte 4) confirmen `5` partidas seguidas sin fallos de apertura en las `3` titulares; reservar **civilización aleatoria** para sesiones específicas de adaptación a partir de `1500 ELO`.
 
 ---
 
@@ -640,6 +871,28 @@ En 1800 ELO la atención visual sigue un ciclo fijo cada **`6–8 segundos reale
 3. **Minimapa abajo a la derecha (`1 s real`):** ¿Asoman manchas del color rival por algún **flanco** o quedan esquinas oscuras pidiendo un *Outpost*?
 * *Ajuste de sonido competitivo:* Bajar la música al `10–15%` y subir los efectos de aviso al `100%`; distinguir al oído el cántico de un monje o la alerta de ataque en la madera antes de verlo en el minimapa salva partidas de forma constante.
 
+### C. Escalera de Hábitos Automáticos y KPIs por Franja (`1200 a 1800 ELO`) `[Importancia: Crítica]`
+
+| Escalón de ELO | Hábito Mecánico No Negociable | Hábito Táctico de Mapa | KPI de Aprobado en `CaptureAge` |
+| :--- | :--- | :--- | :--- |
+| **`1150 a 1300`** | Renovar madereros cada `3-4` filas taladas + meter **Carretilla** en su ventana exacta de granjas (Nivel 2.C). | *Scouting* activo en `min 7:30` y `9:00` + *Hole check* antes de salir + `0` peleas cuesta arriba. | `<20 s` de *Idle TC* al `min 20:00` y apertura rival leída en `8/10` partidas. |
+| **`1300 a 1500`** | Reasignar aldeanos al segundo `1` de cada pase + usar `All Back to Work` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) + techo a Feudal. | Clicar la `1.ª` unidad rival en cada edad + tasar el *trade* (Nivel 4.C) y elegir TCs con matriz (Nivel 5.A.2). | Banco `<400` en Feudal y llegada a Castillos `<19:30-19:45` en mapas abiertos. |
+| **`1500 a 1650`** | Escalar a `4-5` edificios militares al `min 22:00` y colas `≤2` unidades cerca de cada *Timing*. | Auditar caídas/saltos de *score* rival + clavar *Outposts* en ambos **flancos** y usar mercado para *Uptimes*. | `<200-250` recursos retenidos en *Overqueue* en el `min 20:00` y al clicar Imperial. |
+| **`1650 a 1800`** | Levantar edificios del *Tech switch* al `40%` de Imperial + `10-14` edificios *forward*. | Tabicar pasillos anti-húsares al `min 27:00` + jugar el guion del *matchup* (Nivel 6.E) y presionar `2-3` frentes. | `130+ aldeanos`, `<15 s` de *Idle TC* en `30 min` y `10` derrotas sin repetir la misma primera ficha de dominó. |
+
+* **Regla de consolidación:** Entrenar **un único hábito activo por semana** (Parte 6.B); solo se pasa al siguiente escalón cuando el KPI de `CaptureAge` se cumple en **`5` partidas oficiales seguidas**.
+
+### D. Diagnóstico por Patrón de Derrota (Rachas de `5 a 10` Partidas) `[Importancia: Alta]`
+
+| Patrón repetido en la racha | Causa estructural probable | Qué auditar en `CaptureAge` | Intervención directa |
+| :--- | :--- | :--- | :--- |
+| **Caigo antes del `min 20:00` contra *All-ins*** | *Scouting* tardío o respuesta defensiva en pánico. | `Min 7:30` y `9:00`: ¿se detectó el edificio o el oro picado? | *Póker Feudal* (Parte 5.4), Ejercicio `9` y Nivel 3.A punto 3. |
+| **Gano Feudal y pierdo en Castillos** | *Overinvest* en Feudal o transición tardía a la unidad de Castillos. | `Min 14:00`, banco acumulado y minuto real del clic a Castillos. | Ejercicio `10` y Ejercicio `11` (Parte 5.1), Nivel 3.A.2 punto 6. |
+| **Llego sólido a Imperial y pierdo al `min 35+`** | Sin línea de *Trash* paralela, sin producción *forward* o sin reserva de `1500 de oro`. | Número de edificios militares al `min 30:00` y gasto del último oro. | Ejercicio `1` y Ejercicio `14` (Parte 5.1), Nivel 6.C puntos 2 y 3. |
+| **Pierdo siempre contra la misma civ o mapa** | Ausencia de guion de *matchup* o de lectura específica del arquetipo. | Las `3` últimas repeticiones de ese cruce vistas en bloque. | Nivel 6.D.2.1 (Arena), Nivel 6.E y Liga Interna (Parte 6.D punto 4). |
+| **Se escapan partidas que tenía ganadas** | *Throw* por castillo *forward* sin sombra militar o pelea a `<30 s` de una mejora. | El choque exacto donde se invirtió el valor militar/económico. | Protocolo Anti-*Throw* (Nivel 6.B) y Ejercicio `12` (Parte 5.1). |
+| **Sensación de partida igualada pero me arrollan** | Déficit macro silencioso (*Idle Eco*, colas saturadas o granjas tardías). | Curva de aldeanos e *Idle Eco* frente a *Idle TC* en el `min 22:00`. | Protocolo Puente (Parte 4) y Ejercicio `2` (Parte 5.1). |
+
 ---
 
 ## Parte 4: Protocolo de Autoevaluación con CaptureAge
@@ -652,6 +905,12 @@ En **`CaptureAge`** a velocidad `x4`, revisar en orden los siguientes minutos de
 2. **Min `15:00` (Mitad de Feudal):** ¿Algún recurso *floteando* por encima de `500`? ¿Se investigaron el hacha y la mejora prioritaria de la herrería antes de pelear?
 3. **Min `22:00` (Inicio de Castillos):** ¿Se mantuvo la creación continua de aldeanos y se evitó regalar la bola de Feudal bajo un TC enemigo?
 
+### Protocolo Puente: Auditoría de 3 Curvas Ocultas en `CaptureAge` (Franja `1250 a 1500 ELO`) `[Importancia: Alta]`
+Cuando el *Idle TC* de Alta Edad Media ya baja de `<20 s`, auditar al cierre de la partida estas **3 métricas intermedias** y escoger solo la peor como foco exclusivo de las siguientes `3` partidas:
+1. **Ratio *Idle Eco* frente a *Idle TC* (`Min 22:00`):** Si el tiempo inactivo acumulado de aldeanos triplica al *Idle TC*, el freno ya no es pulsar `Q`, sino madereros caminando `5+` casillas sin renovar campamento o aldeanos olvidados en guarnición por no usar `All Back to Work` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)).
+2. **Valor Militar Ocioso (`Min 14:00 a 24:00`):** Mantener `800+` recursos en unidades aparcadas dentro de tus muros durante `2 minutos` sin explorar cimientos, escoltar reliquias ni presionar empalizadas rivales confirma que debiste cortar cola antes y ganar *Uptime*.
+3. **Latencia de Pico Tecnológico:** Medir cuántos segundos transcurren desde pisar Castillos o Imperial hasta clicar `el +2/+3`, Ballestero ([Update Preview 125283](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-preview-125283/)) o *Cavalier* ([Update 99311](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/)); superar `15 s` delata mala reasignación de aldeanos en el pase.
+
 ### Protocolo B: Auditoría Profunda en 5 Saltos (Franja `1500 → 1800 ELO`)
 Alternando la **Niebla de Guerra propia** (para evaluar si la *Call* tenía sentido con la información disponible en ese instante) y la **Visión Total**:
 1. **Salto 1 — Min `8:00` (Lectura y Plan):** *¿Se diagnosticó bien si el mapa era bueno o malo? ¿Se leyó su apertura con el Scout o se jugó a ciegas?*
@@ -659,6 +918,29 @@ Alternando la **Niebla de Guerra propia** (para evaluar si la *Call* tenía sent
 3. **Salto 3 — Min `20:00` (Elección de TCs y Ventana de *Uptime*):** Comparar valor militar frente a aldeanos: *¿Se respetó su Uptime si llegó antes a Castillos? ¿Se abrieron 3 TCs por inercia cuando la partida pedía 1–2 TCs + taller/monjes (o a la inversa)?*
 4. **Salto 4 — Min `28:00` (*Outposts*, Castillos y Subida a Imperial):** *¿Se plantaron Outposts en el pase a Imperial? ¿El primer castillo aseguró una colina u oro extra clave, o fue un parche defensivo tardío? ¿Se utilizó el mercado para ganar la carrera de los primeros lanzapiedras?*
 5. **Salto 5 — Registro de "10 Derrotas":** Anotar en 1 sola línea la primera ficha de dominó de cada derrota (*ej. "Overinvest en Feudal", "No respetar su subida", "Cero Outposts subiendo a Imp", "Boomear yendo por detrás"*). Al cabo de 10 partidas queda al descubierto qué hábito concreto está frenando `+150` puntos de ELO.
+
+### Protocolo C: Rutina Semanal en Frío, Triaje `I / D / E` y Ficha de Discord `[Importancia: Alta en 1200-1800]`
+* **Revisión corta post-partida vs sesión semanal en frío:** Prohibido abrir análisis largos de `25 min` en caliente entre partidas de *Ranked* (enfría las manos y alimenta el *tilt*). Al terminar una derrota, rellenar solo la ficha rápida inferior (`2 min reales`) y reservar **`1` sesión semanal en frío (`30-40 min reales`) para auditar a fondo `2` derrotas ajustadas + `1` victoria sufrida** (las victorias por *Throw* rival entre `1300` y `1650 ELO` suelen esconder `1000` recursos *floteados* o `3 TCs` temerarios que la siguiente franja castigará).
+* **Triaje obligatorio `I / D / E`:** Clasificar siempre la primera ficha de dominó como fallo de **Información (`I`)** (no se exploró su giro o subida), **Decisión (`D`)** (se vio su plan pero se eligió mala respuesta de TCs/composición) o **Ejecución (`E`)** (plan correcto arruinado por macro, *Overqueue* o micro). Si `≥6/10` fichas son `E`, priorizar *drills* mecánicos (`10`, `12`, `13`, `14`); si dominan `I` o `D`, priorizar *Save & Load* con Niebla de Guerra (`11`, `Guardado en 16:30`) y *Póker Feudal*.
+* **Plantilla oficial para el canal de análisis en Discord (una sola causa y una sola acción):**
+
+```text
+Partida: [mapa] · [mi civ] vs [civ rival] · [ELO]
+Resultado: [victoria sufrida / derrota] en el min [XX]
+Feudal: [min:seg] · Castillos: [min:seg] · Imperial: [min:seg]
+Idle TC antes de Feudal: [XX s] · Apertura rival leída al min [XX]: [sí/no]
+Primera ficha de dominó + Triaje [I / D / E]: [1 frase]
+Acción única para la próxima: [1 frase]
+Hábito de la semana cumplido: [sí/no]
+```
+
+* **Revisión entre compañeros:** Un miembro de franja superior responde a la ficha con **una sola pregunta socrática** (Parte 6.C punto 2), nunca con una lista de diez correcciones.
+
+### Protocolo D: Estudiar Partidas Profesionales con un Objetivo `[Importancia: Media en 1300-1800]`
+1. **Filtrar por *matchup*, no por espectáculo:** Elegir una repetición o VOD reciente con **una civ de tu *pool* contra la civ que más te cuesta**, en un mapa activo de la rotación.
+2. **Entrar con una sola pregunta técnica:** Ej. *"¿Con cuántas granjas clica Castillos e Imperial?"*, *"¿Dónde coloca los Outposts al min 24?"* o *"¿Qué hace con los Scouts sobrantes en el pase?"*.
+3. **Pausar y predecir antes de cada edad:** Detener el vídeo en cada clic de subida y verbalizar qué transición o número de TCs abrirá el jugador; acertar `7/10` predicciones confirma que comprendes el *matchup*.
+4. **Extraer un único micro-hábito:** Anotar un solo gesto accionable para tu siguiente bloque de *Ranked* (ej. *"Levantar herrería en el min 10:30 para no retrasar el +1"*).
 
 ---
 
@@ -688,6 +970,40 @@ Estos 7 ejercicios llevan más de una década forjando mecánicas desde 900 hast
    * Un jugador en solitario en Arabia o Acrópolis frente a **2 IAs en equipo** (en franjas en progresión: `1v2 Moderada/Difícil`; en `1500+ ELO`: `1v2 Muy Difícil` o `1 Extrema + 1 Difícil`). Al recibir ataques coordinados por ambos **flancos** desde el min 11, entrena el control del pánico, sostener un lado con castillos/asedio y cerrar rápido al otro oponente.
 7. **Carrera de *Timing* a Imperial (*Fast Imp* o Arbalestas):**
    * En Arena: ejecutar *Fast Imp* con **Turcos, Bohemios o Italianos** teniendo **cañones (*BBC*) + artilleros manuales (*HC*)** golpeando la puerta enemiga en **`<21:00`**. En Arabia: abrir `1 arquería` de arqueros y plantarse en Imperial con `25 arbalestas + el +3 de flecha + Química` en **`<27:30–28:30`**.
+
+8. **"Pantalla de Carga" (Elección de Apertura y Transición en `<20 s`):**
+   * *Sala (`1200 a 1600 ELO`):* En frío por Discord; un compañero dicta `20` combinaciones aleatorias de **mapa + civ propia + civ rival**.
+   * *Métrica de aprobado:* Cantar en **`<20 segundos reales`** apertura de Feudal, respuesta probable y transición de Castillos (Nivel 2.A.2 y Nivel 3.A.2 punto 6), coincidiendo en **`≥16/20`** casos con el criterio del mentor.
+9. **"Superviviente del *Drush*" (Estabilización en Alta Edad Media):**
+   * *Sala (`1100 a 1450 ELO`):* Arabia frente a compañero o IA ejecutando *Pre-mill Drush* o *Drush a FC*.
+   * *Métrica de aprobado:* Aplicar el Nivel 3.A punto 3 entrando en Feudal en **`<10:30`** con **`≤1-2 aldeanos` perdidos** y **`<30 s` de *Idle TC*** durante **`5` partidas seguidas**.
+10. **"Techo de Cristal `400` Bajo Combate Feudal":**
+    * *Sala (`1150 a 1650 ELO`):* Arabia contra IA Extrema abriendo `19-20 pop` (*Scouts* o `1` arquería) con presión ininterrumpida desde el `min 10:00`.
+    * *Métrica medible en `CaptureAge` (`min 20:00`):* Pisar Castillos en **`<19:30` (`1` arquería) o `<20:15` (*Scouts* + guerris)** con **`<15 s` de *Idle TC***, **banco puntual `<400`** en los `4` recursos antes del clic y **`0` edificios con `>2` unidades en cola**.
+11. **"Tres Finales de Feudal" (*Save & Load* en `min 14:00`):**
+    * *Sala (`1250 a 1650 ELO`):* Guardar partida contra IA Extrema en el `min 14:00` tras apertura estándar de *Scouts* o arqueros.
+    * *Métrica de aprobado:* Cargar `3` veces jugando `3` transiciones distintas de la tabla de Nivel 3.A.2 punto 6, comparar aldeanos y valor militar al `min 22:00` en `CaptureAge` y justificar cuál maximiza el *matchup*.
+12. **"Cuenta el *Trade* y Retirada" (Gimnasio `AEGIS`):**
+    * *Sala (`1200 a 1650 ELO`):* Montar con `AEGIS` + `Ctrl+Shift+F2` (Parte 5.4) `5` choques asimétricos de Feudal y Castillos.
+    * *Métrica de aprobado:* Predecir antes del choque qué bando gana en recursos netos (`≥4/5` aciertos) y ejecutar un *Disengage* limpio (Nivel 4.C punto 3) en el enfrentamiento desfavorable conservando `≥70%` de las unidades a distancia.
+13. **"Doble *Raid* Lateral con Centro Fijo" (*Save & Load* en `min 22:30`):**
+    * *Sala (`1350 a 1800 ELO`):* Guardar en `min 22:30`, pasar al rival con `Ctrl+Shift+F2` para lanzar `4 jinetes` a tu oro principal y `4 ligeras` a tu madera secundaria, y volver con `Ctrl+Shift+F1` micreando `20 ballesteros` en el centro.
+    * *Métrica de aprobado (`10` series):* Superar **`≥8/10` series** con **`≤1 aldeano` muerto**, **`<10 s` de *Idle TC***, uso limpio de `Seek Shelter` + `All Back to Work` ([Update 107882](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-107882/)) y **`0 casillas` de retroceso del ejército central**.
+14. **"Giro de `180 Grados` en `<3:30`" (*Save & Load* en `min 26:00`):**
+    * *Sala (`1350 a 1800 ELO`):* Cargar partida guardada en `min 26:00` con `110 aldeanos` en una sola rama activa y ejecutar al azar un *Tech switch* opuesto completo (ej. de jinetes a `guerris + alabarderos`, o de ballesteros a `ligera + onagro`).
+    * *Métrica de aprobado:* Levantar **`4-6` edificios de la nueva rama**, completar sus mejoras troncales de herrería y plantar **`20 unidades` del *switch* en el frente en `<3:30` de reloj de juego**, manteniendo banco `<600` y `0 s` de *Idle TC* hasta `130 aldeanos`.
+15. **"Sprint de Centro y Reliquias en Arena" (Individual e Interno `1v1`):**
+    * *Sala (`1250 a 1800 ELO`):* Arena jugando `FC 24+2 / 25+2` (`Establo + Monasterio`, Nivel 6.D.2.1).
+    * *Métrica de aprobado:* **Contra IA Extrema (`min 21:00`):** Castillos en **`<14:20`** (`0 s` de *Idle TC*), depositar **`≥4` de las `5 reliquias`** ([Update 34055](https://www.ageofempires.com/news/aoe2de-update-34055/)) antes del `min 21:00` con **`0` monjes muertos** y **`55+ aldeanos`** en `3 TCs`. **En `1v1` interno espejo (`min 25:00`):** asegurar **`≥3` reliquias** perdiendo `≤2` monjes.
+16. **"Defensa de *Castle Drop* en Arena":**
+    * *Sala (`1200 a 1750 ELO`):* Compañero ejecuta *Castle Drop* agresivo contra apertura propia de *Scouts* o *FC Boom* en Arena.
+    * *Métrica de aprobado:* Interceptar a los constructores antes del `50%` del cimiento o reubicar la economía tras segunda fila de casas (Nivel 6.D.2.1 puntos 4 y 5), llegando al `min 25:00` con **`≤3 aldeanos` perdidos y `3 TCs` activos**.
+17. **"Frenar el *Fast Imp* en Arena":**
+    * *Sala (`1300 a 1800 ELO`):* Un compañero ejecuta el Ejercicio `7` (*Fast Imp* `<21:00` con `BBC + HC`) y el defensor aplica la envolvente por puerta lateral a `2 TCs` de Nivel 6.D.2.1 punto 5.
+    * *Métrica de aprobado:* Superar **`3/5` defensas** conservando todos los TCs en pie en el `min 25:00` y limpiando el primer par de cañones en campo abierto.
+18. **"Partida con Guion" (Ejecución de *Matchup*):**
+    * *Sala (`1450 a 1800 ELO`):* `1v1` interno con civilizaciones fijadas de antemano.
+    * *Métrica de aprobado:* Redactar antes de empezar la frase de plan de Nivel 6.E y verificar en la revisión post-partida con un compañero que las ventanas de ataque, *Tech switch* y TCs respetaron el guion escrito con independencia del marcador.
 
 ### 2. Velocidad de Teclado, Grupos de Control y Cero Ratón en Menús
 * **Escenario `Hotkey Trainer` (en el buscador de MODs):** Mide la velocidad construyendo y seleccionando edificios exclusivamente por teclado.
@@ -730,6 +1046,20 @@ La diferencia entre usar únicamente el grupo `1` como un bloque rígido y manej
 * **`Quickwall Trainer` + "El Lobo y el Albañil":** Un jugador ataca solo con `4 Scouts` y el defensor debe llegar intacto al min 12 sin cuartel empleando *Small-walls*, *Hole check* y mureo trasero con casas.
 * **Gimnasio individual con `AEGIS` + `Ctrl + Shift + F2`:** Preparar en 30 segundos cualquier enfrentamiento (*20 ballesteros vs 2 mangoneles*, *6 monjes vs 8 jinetes*, apilar lanceros esteparios) con el truco `AEGIS`, desactivarlo, guardar (`F10`), cambiar al bando rival con `Ctrl+Shift+F2` para ordenar el ataque con `Patrol`, volver al bando propio con `Ctrl+Shift+F1` y repetir la secuencia 20 veces en `5 minutos reales`.
 * **Salas de Grupo (`MicroMania`, `Dodgeball`, `CBA`) + Ejercicio del "Metrónomo":** Calentar `10 min reales` en `Dodgeball` (`Attack Ground` puro con mangoneles) y mantener en partida oficial la disciplina de pulsar `Seleccionar TCs + Q` y `Seleccionar producción + Q` **cada 2 descargas de flechas**.
+
+### 5. Ruta de Ejercicios por Nivel y Dosis Semanal `[Importancia: Alta]`
+
+| Nivel / Bloque | Ejercicios troncales obligatorios | Complementos recomendados |
+| :--- | :--- | :--- |
+| **N1 (`500 a 800`)** | *Cero Ratón Abajo*, *Guardado en `0:00`* | *Hotkey Trainer* |
+| **N2 (`800 a 1000`)** | *El Arte de la Guerra*, *Cicero BO Guide*, Pantalla de Carga (`8`) | *Laboratorio de Pollos* |
+| **N3 (`1000 a 1200`)** | *Póker Feudal*, Superviviente del *Drush* (`9`), *El Lobo y el Albañil* | *Guardado en `2:30`* (ciervos y jabalíes) |
+| **N4 (`1200 a 1400`)** | *La Orquesta* escalones `1-2`, Techo de Cristal `400` (`10`), Cuenta el *Trade* (`12`) | *Dodgeball* + *Metrónomo* |
+| **N5 (`1400 a 1550`)** | Tres Finales de Feudal (`11`), *Guardado en `16:30`*, El Perro y el Gato (`3`), Doble *Raid* (`13`) | Feudal Infinita (`4`), `100` Aldeanos (`2`) |
+| **N6 (`1550 a 1800`)** | Superboom (`1`), `1` contra `2` IAs (`6`), *La Orquesta* escalones `3-4`, Giro de `180 Grados` (`14`), Partida con Guion (`18`) | Arabia Sin Empalizadas (`5`) |
+| **Especialidad Arena** | Sprint de Centro y Reliquias (`15`), Defensa de *Castle Drop* (`16`) | Frenar el *Fast Imp* (`17`), Carrera de *Timing* (`7`) |
+
+* **Dosis óptima:** Dedicar **`20-30 min reales` de *drills* específicos por cada `2 horas` de *Ranked***; acumular horas de gimnasio sin transferirlas el mismo día a cola competitiva reduce la retención.
 
 ---
 
@@ -789,7 +1119,37 @@ Cuando coinciden en sala privada miembros de franjas muy distantes (por ejemplo,
      * *"Obligación de jugar aperturas o transiciones menos habituales (ej. MAA → CA, o 1 TC asedio y monjes)"*.
      * *"Límite estricto de 1 unidad en espera por edificio durante toda la partida (disciplina radical anti-Overqueue)"*.
 
+4. **Liga Interna de *Matchups* (`1v1` entre compañeros con `<200 ELO` de diferencia):**
+   * **Formato semanal:** El clan fija **un *matchup* y un mapa** (ej. *Francos vs Britanos en Arabia*, o cruce cerrado en *Arena*); las parejas de franja cercana juegan una serie al mejor de `3` invirtiendo las civilizaciones en la `2.ª` partida.
+   * **Protocolo completo:** Antes de lanzar sala, ambos escriben en oculto su frase de guion (Nivel 6.E); al terminar, el derrotado publica la Ficha de Discord con triaje `I / D / E` (Parte 4, Protocolo C) y el ganador añade en una línea qué señal del mapa o del *score* delató la partida.
+
 ---
 
 ### E. Psicología Competitiva: Foco en el Proceso
 * **Evaluar por métricas de proceso, no por el resultado aislado:** En el canal de análisis del clan conviene destacar siempre los indicadores objetivos de `CaptureAge` por encima de la victoria o derrota puntual: reducir el *Idle TC* de Alta Edad Media a `<15 s` o alcanzar `120 aldeanos` garantiza la subida de ELO a medio plazo aunque esa partida concreta se haya escapado.
+
+* **Arquitectura de Sesión *Ranked* y Protocolo *Stop-Loss* Anti-*Tilt* `[Importancia: Crítica en 1200-1800]`:**
+  * **Bloques cerrados de `3 a 5` partidas (`90-120 min reales` máximo):** Superadas dos horas de `1v1` cae la frecuencia del bucle visual al minimapa; abrir cada sesión con `10 min` de calentamiento mecánico (Ejercicio `2` o *La Orquesta*) antes de entrar en cola.
+  * **Corte escalonado (*Stop-Loss*):** Tras **`2` derrotas seguidas** (o **`1` sola** si asoman señales de *tilt*: improvisar aperturas fuera del *pool*, rendirse antes del `min 15:00`, culpar a la civ/mapa o jugar acelerado sin explorar), **pausa obligatoria de `20 min reales`** fuera de la cola rellenando la ficha del Protocolo C. Tras **`3` derrotas seguidas, se cierra el *Ranked* `1v1` por ese día** pasando a ejercicios o internas; nunca jugar una partida para "recuperar puntos", sino para cumplir el hábito semanal.
+  * **Separar semanas de Aprendizaje frente a semanas de Pico de ELO:** Integrar una herramienta nueva (abrir Arena sin vetarlo, jugar *CA* o manejar `4` grupos de control) cuesta temporalmente `50-80 puntos` mientras se automatiza; mantener abiertos al menos `1` mapa cerrado y `1` híbrido en semanas de Aprendizaje y reservar vetos estrictos a tu mejor mapa para semanas de Pico o torneo.
+* **Reseteo Mental *In-Game* en `3 Segundos Reales` e Higiene del `GG` `[Importancia: Alta]`:**
+  * **Ancla mecánica post-error (`3 s reales`):** Tras perder un aldeano con el jabalí, encajar un golpe de mangonel o recibir un *Castle Drop*, cortar el impulso de estampar el resto del ejército: apartar la cámara `1 s`, soltar aire y ejecutar **`Seleccionar TCs + Q` → `Seleccionar producción + Q` → auditar banco y minimapa**.
+  * **Prohibido el contraataque emocional:** Si pierdes la bola principal en el `min 17:00`, enviar `5` refuerzos sueltos de frente sentencia la partida; cerrar segunda línea con casas, plantar `1` taller o monasterio defensivo y obligar al rival a empujar cuesta arriba reabre opciones de remontada (Nivel 6.B).
+  * **Criterio competitivo de `GG`:** Rendirse solo cuando coinciden **déficit económico irreversible + pérdida total de control de mapa + cero ventana tecnológica pendiente**; nunca cantar `GG` por frustración temprana con economía viva ni esconder aldeanos por las esquinas con la partida decidida.
+
+---
+
+### F. Plan Individual de 8 Semanas (`1200 a 1500` y `1500 a 1800 ELO`) `[Importancia: Alta]`
+
+| Semana | Hoja de ruta `1200 a 1500 ELO` | Hoja de ruta `1500 a 1800 ELO` |
+| :---: | :--- | :--- |
+| **1** | Fijar *pool* de `3` civs (Catálogo). Ventanas de Carretilla (Nivel 2.C) y Ejercicio `10`. | Fijar *pool* de `3` civs. Auditoría inicial de `"10 Derrotas"` con triaje `I / D / E` (Protocolo C). |
+| **2** | *Scouting* activo en `min 7:30` y `9:00` (Nivel 3.A.1). *Póker Feudal* y Ejercicio `8`. | Erradicar el *Overqueue* (`<200-250` recursos) y practicar *Guardado en `16:30`*. |
+| **3** | Ajedrez de Feudal (una rama por sesión) y defensa de *Drush*. Ejercicio `9`. | Red de *Outposts* en pases y matemática del mercado (Nivel 6.A punto 3). |
+| **4** | Cierre de Feudal en `min 14:00` y transición a Castillos (Nivel 3.A.2 punto 6). Ejercicio `11`. | Protocolo Anti-*Throw* y remontada asimétrica (Nivel 6.B). Ejercicio `13`. |
+| **5** | Tasación del *trade* y *Disengage* limpio (Nivel 4.C). Ejercicio `12`. | Guiones de *matchup* de las `3` civs titulares (Nivel 6.E). Ejercicio `18` y Liga Interna. |
+| **6** | Matriz de `1/2/3 TCs` en Castillos (Nivel 5.A.2) y Protocolo Puente en `CaptureAge`. | Rutas Castillos-Imperial, reserva de `1500 de oro` y *Tech switch* temprano. Ejercicios `1` y `14`. |
+| **7** | Arena: dominar `1` apertura fija y reliquias (Nivel 6.D.2.1). Ejercicio `15`. | Arena avanzada: posición de castillos, *Castle Drop* y *Fast Imp*. Ejercicios `16` y `17`. |
+| **8** | Auditoría completa de KPIs (Parte 3.C) con el mentor y reajuste del siguiente ciclo. | Auditoría completa de KPIs (Parte 3.C) con el mentor y preparación de rotación de mapas. |
+
+* **Volumen semanal orientativo:** `15-25` partidas de *Ranked* en bloques con *stop-loss* (Parte 6.E) + dosis de `20-30 min` de los *drills* asignados + Ficha de Discord en cada derrota y en `1` victoria sufrida semanal. Si al cerrar el domingo no se cumple el KPI de la Parte 3.C en `5` partidas seguidas, se repite la semana antes de avanzar.
