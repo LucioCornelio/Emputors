@@ -1,4 +1,4 @@
-import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useMinWidth from './useMinWidth';
@@ -10,6 +10,36 @@ import { Formula, Flowchart } from './MdVisuals';
 // GitHub alerts as callouts, wide tables, light flowcharts and formulas. The Markdown is shown as written.
 
 const SPY_OFFSET = 140;
+
+// Shareable links: the URL hash names a section (#nivel-1)
+const setHash = (id) => window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${id}`);
+const sectionUrl = (id) => `${window.location.origin}${window.location.pathname}${window.location.search}#${id}`;
+const copyText = async (text) => {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+};
+
+const LINK_CSS = `
+.acad-h { position: relative; }
+.acad-h .acad-link { opacity: 0; transition: opacity 0.15s; }
+.acad-h:hover .acad-link, .acad-h .acad-link:focus-visible { opacity: 1; }
+.acad-h.acad-tap { cursor: pointer; }
+.acad-h.acad-tap .acad-link { opacity: 0.45; }
+`;
+
+const LinkIcon = () => (
+  <svg width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
 
 const CALLOUT = {
   note: { label: 'Note', color: '#66b2ff', icon: 'ℹ' },
@@ -91,16 +121,21 @@ const HEAD_STYLE = {
 
 const inlineComponents = (narrow) => ({ ...mdComponents(narrow), p: ({ children }) => <>{children}</> });
 
-const SectionBlock = memo(({ section, showBody, query, narrow }) => {
+const SectionBlock = memo(({ section, showBody, query, narrow, onCopy }) => {
   const Tag = `h${section.level}`;
+  const copy = (e) => { e.preventDefault(); e.stopPropagation(); onCopy(section.id); };
   const rehype = useMemo(() => [rehypeHighlight(query)], [query]);
   const comps = useMemo(() => mdComponents(narrow), [narrow]);
   const inline = useMemo(() => inlineComponents(narrow), [narrow]);
   return (
     <section id={section.id} data-level={section.level} style={{ scrollMarginTop: `${SPY_OFFSET - 20}px` }}>
-      <Tag style={HEAD_STYLE[section.level]}>
+      <Tag className={`acad-h${narrow ? ' acad-tap' : ''}`} style={HEAD_STYLE[section.level]} onClick={narrow ? copy : undefined}>
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehype} components={inline}>{section.title.replace(/^(\d+)\.(\s)/, '$1\\.$2')}</ReactMarkdown>
         <Badge section={section} />
+        <a href={`#${section.id}`} className="acad-link no-print" onClick={copy} aria-label="Copy link to this section" title="Copy link to this section"
+          style={{ display: 'inline-flex', verticalAlign: 'middle', marginLeft: '8px', padding: '2px 4px', color: C.textMute, textDecoration: 'none', borderRadius: '4px' }}>
+          <LinkIcon />
+        </a>
       </Tag>
       {showBody && section.body && (
         <ReactMarkdown remarkPlugins={[remarkGfm, remarkAcademy]} rehypePlugins={rehype} components={comps}>{section.body}</ReactMarkdown>
@@ -168,8 +203,39 @@ const ManualView = ({ source }) => {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); };
   }, [shown]);
 
+  // Open the section named in the URL hash. The text is rendered after load and flowcharts can still
+  // change the height, so the jump is repeated briefly until the reader scrolls on their own.
+  useEffect(() => {
+    let timers = [];
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const jumpToHash = () => {
+      stop();
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const go = () => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); setActiveId(id); } };
+      go();
+      timers = [100, 400, 900, 1600].map(ms => setTimeout(go, ms));
+    };
+    const userScroll = (e) => { if (e.type !== 'keydown' || ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stop(); };
+    jumpToHash();
+    window.addEventListener('hashchange', jumpToHash);
+    const evs = ['wheel', 'touchmove', 'keydown', 'mousedown'];
+    evs.forEach(ev => window.addEventListener(ev, userScroll, { passive: true }));
+    return () => { stop(); window.removeEventListener('hashchange', jumpToHash); evs.forEach(ev => window.removeEventListener(ev, userScroll)); };
+  }, [sections]);
+
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(0);
+  const copyLink = useCallback(async (id) => {
+    setHash(id);
+    const ok = await copyText(sectionUrl(id));
+    setToast(ok ? 'Link copied' : 'Copy failed, use the address bar');
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 1800);
+  }, []);
+
   const activeToc = activeId ? tocIdOf[activeId] : null;
-  const goTo = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const goTo = (id) => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setHash(id); } };
   const toggleLevel = (k) => setLevels(l => l.includes(k) ? l.filter(x => x !== k) : [...l, k]);
   const isShown = (s) => !shown || shown.has(s.id);
   const isVisible = (s) => isShown(s) || context.has(s.id);
@@ -216,6 +282,12 @@ const ManualView = ({ source }) => {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: wide ? '270px minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: '28px', textAlign: 'left', alignItems: 'start' }}>
+      <style>{LINK_CSS}</style>
+      {toast && (
+        <div role="status" className="no-print" style={{ position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)', zIndex: 50, padding: '9px 16px', borderRadius: '8px', background: '#1f2937', border: `1px solid ${C.gold}`, color: C.textH, fontSize: '14px', fontWeight: 700, boxShadow: '0 6px 20px rgba(0,0,0,0.45)' }}>
+          {toast}
+        </div>
+      )}
       {wide && (
         <aside style={{ position: 'sticky', top: '12px', maxHeight: 'calc(100vh - 24px)', overflowY: 'auto', paddingRight: '6px', fontSize: '13px' }}>
           <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: C.textMute, padding: '14px 10px 8px' }}>Contents</div>
@@ -245,14 +317,14 @@ const ManualView = ({ source }) => {
       <div ref={contentRef} style={{ minWidth: 0, color: '#c9ced6', fontSize: '15px', lineHeight: 1.65 }}>
         {doc && (
           <div style={{ marginBottom: '6px' }}>
-            <SectionBlock section={doc} showBody={!shown} query={q} narrow={narrow} />
+            <SectionBlock section={doc} showBody={!shown} query={q} narrow={narrow} onCopy={copyLink} />
           </div>
         )}
         {toolbar}
         {jump}
         {shown && count === 0 && <div style={{ padding: '30px 0', color: C.textDim }}>No sections match.</div>}
         {body.map(s => isVisible(s) && (
-          <SectionBlock key={s.id} section={s} showBody={isShown(s)} query={q} narrow={narrow} />
+          <SectionBlock key={s.id} section={s} showBody={isShown(s)} query={q} narrow={narrow} onCopy={copyLink} />
         ))}
       </div>
     </div>

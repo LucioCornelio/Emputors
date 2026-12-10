@@ -17,7 +17,17 @@ export const importanceKey = (txt) => {
 // Plain text of an inline Markdown title (for the index and the mobile selector)
 export const plainTitle = (md) => md.replace(/`/g, '').replace(/\*\*?|__?/g, '').replace(/\s+/g, ' ').trim();
 
-const slugify = (s) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const slugify = (s) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Stable, shareable id of a heading. "Nivel 1: ..." or "Parte 2: ..." become #nivel-1 / #parte-2;
+// any other title becomes its slug, cut at a word boundary. Repeated slugs get -2, -3 (in document order).
+const LABEL_RE = /^(\p{L}+ \d+[a-z]?):\s/u;
+const headingSlug = (plain) => {
+  const label = LABEL_RE.exec(plain);
+  let s = slugify(label ? label[1] : plain);
+  if (s.length > 60) s = s.slice(0, 61).replace(/-[^-]*$/, '');
+  return s || 'section';
+};
 
 // Split the document into one section per heading (#, ##, ###, ####). Code fences are respected.
 export const splitSections = (md) => {
@@ -26,6 +36,13 @@ export const splitSections = (md) => {
   let cur = null;
   let fence = false;
   const stack = []; // open ancestors by level
+  const used = new Map();
+  const uniqueId = (base) => {
+    let id = base, n = used.get(base) || 0;
+    while (used.has(id)) { n += 1; id = `${base}-${n + 1}`; }
+    used.set(base, n); used.set(id, used.get(id) || 0);
+    return id;
+  };
   const push = () => { if (cur) { cur.body = cur.bodyLines.join('\n').trim(); delete cur.bodyLines; sections.push(cur); } };
 
   lines.forEach((line) => {
@@ -41,7 +58,7 @@ export const splitSections = (md) => {
       const parent = stack[stack.length - 1] || null;
       const own = tag ? importanceKey(tag[1]) : null;
       cur = {
-        id: `${slugify(plainTitle(title))}-${sections.length}`,
+        id: uniqueId(headingSlug(plainTitle(title))),
         level, title, plain: plainTitle(title),
         tagText: tag ? tag[1].trim() : null,
         importance: own || (parent ? parent.importance : null),
