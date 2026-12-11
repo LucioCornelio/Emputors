@@ -953,8 +953,8 @@ Hábito de la semana cumplido: [sí/no]
 
 (Nota: Los ajustes y MODs del Nivel 0 se configuran el primer día; el resto de destrezas se entrenan aislando cada mecánica).
 
-### 1. Los 7 Ejercicios del Entrenamiento Competitivo `[Importancia: Alta]`
-Estos 7 ejercicios llevan más de una década forjando mecánicas desde 900 hasta 2000+ ELO porque miden de forma objetiva el techo de macro y control:
+### 1. Los 18 Ejercicios del Entrenamiento Competitivo `[Importancia: Alta]`
+Los ejercicios 1 a 7 llevan más de una década forjando mecánicas desde 900 hasta 2000+ ELO porque miden de forma objetiva el techo de macro y control; del 8 al 18 entrenan decisiones concretas (apertura, defensa, cierres de Feudal, Arena y guion de *matchup*):
 
 1. **"Superboom hasta 200 de Población / 70 Paladines *Full*" (Prueba individual en Arena):**
    * *Sala:* Escaramuza en Arena o Michi contra 1 IA Fácil pasiva, eligiendo Francos, Persas o Teutones.
