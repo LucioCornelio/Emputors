@@ -161,14 +161,14 @@ En la pantalla de carga y los primeros segundos de partida se responden 3 pregun
 | | Rival con arqueros muy fuertes | Evitar el duelo puro de arqueros: Scouts + guerris o MAA para presionar su madera. |
 | | Rival de *FC* (civs de *boom*) | **Presión temprana** si el mapa lo permite, o *FC* propio sin regalar el centro. |
 
-* **Regla de oro:** La apertura se cambia como máximo una vez (en el `min 4:30`, al terminar de abrir el mapa propio). Cambiarla después de clicar a Feudal dispara el *Idle TC* y descuadra la madera.
+* **Regla de oro:** La apertura se cambia como máximo una vez, hacia el `min 4:30`, cuando el explorador ya ha descubierto tus recursos (ovejas, jabalís, bosques y oro). Cambiarla después de clicar a Feudal dispara el *Idle TC* y descuadra la madera.
 * **Práctica:** El Ejercicio `8` (Parte 5.1) entrena estas `3` preguntas en frío.
 
 #### B. Sistema Real de Counters: Duros vs Blandos y Masa Crítica `[Importancia: Crítica]`
 No basta con memorizar quién gana en el papel; es clave entender cuándo se invierte el enfrentamiento por masa crítica o mejoras:
 * **Lanceros / Piqueros / Alabarderos (*Halbs*) vs Caballería:** *Counter* económico puro (`+15 / +22 / +32` de daño extra). **Pero cuidado:** 6 jinetes con `el +2 de defensa` revientan a 6 lanceros de Feudal antes de que entre la mejora de piquero, y 25+ ballesteros (*Xbows*) con el `+2 de flecha` y Balística matan jinetes mucho mejor que los piqueros si pelean encajonados entre casas o subidos a una colina.
 * **Guerrilleros (*Guerris / Skirms*) vs Arqueros y *CA*:** *Counter* de *Trash* (`0 de oro`, mucha armadura anti-proyectil + daño extra). **Matiz vital contra arqueros a caballo (*CA*):** Contra *CA*, los piqueros son una trampa mortal (jamás los alcanzan y mueren gratis); lo que frena de verdad a los *CA* son guerrilleros de élite con `+2/+3 de flecha` y Balística, camellos, escorpiones en masa o mangoneles cerrando pasos estrechos.
-* **Ligera y Águilas (*Eagles*) vs Monjes y Asedio:** La ligera y las águilas (*Mayas y Aztecas*) meten daño extra y resisten conversiones (~8 intervalos mínimos frente a los 4–5 de un jinete). En civs sudamericanas (Incas, Mapuches, Muiscas y Tupíes), los guerreros Champi cumplen el rol anti-asedio e infantería de choque, mientras que el hondero (*Slinger*) asume el rol anti-monjes (`+4` de daño extra y resistencia parcial).
+* **Ligera y Águilas (*Eagles*) vs Monjes y Asedio:** La ligera y las águilas (*Mayas y Aztecas*) meten daño extra y resisten conversiones (~8 intervalos mínimos frente a los 4–5 de un jinete). En civs sudamericanas (Incas, Mapuches, Muiscas y Tupíes), los guerreros Champi cumplen el rol anti-asedio e infantería de choque, mientras que el hondero (*Slinger*) asume el rol anti-monjes y anti-asedio (`+4` de daño extra contra monjes y `+3` contra asedio).
 * **Infantería de espada (MAA / Campeones con Gambesones):** Sufren contra arqueros, *CA*, artilleros manuales (`HC`, `+10` de daño) y escorpiones, pero con gambesones (`+1` anti-proyectil por `50 de comida y 100 de oro`) destrozan guerris, alabarderos, águilas/*Champis* y edificios.
 
 #### C. Regla de la Herrería, Mejoras Económicas y las 5 Trampas *Noob* `[Importancia: Crítica]`
