@@ -204,7 +204,11 @@ No basta con memorizar quién gana en el papel; es clave entender cuándo se inv
 1. **Min `0:00 – 4:00` (Base Propia y Diagnóstico de Mapa Bueno vs Mapa Malo):**
    * Usar 2 ovejas cercanas para abrir la niebla pegada al TC y trazar arcos crecientes con el *Scout* usando `Shift`.
    * *Lista obligatoria:* 8 ovejas, 2 jabalíes, bayas, ciervos o pollos, 2–3 maderas, oro principal (7 bloques), oros secundarios (4 bloques) y piedra principal (5 bloques).
-   * **¿Mapa bueno o mapa malo? `[Importancia: Alta en 1300+]`:** Si el oro principal y las bayas están hacia delante en colina (*oro forward*) y las maderas quedan lejos, encerrarse pasivo es perdedor porque una torre o unos arqueros dejan sin recursos la base; ahí la *Call* (decisión táctica) correcta es abrir agresivo para llevar la iniciativa y obligar al rival a defender en su casa.
+   * **¿Mapa bueno o mapa malo? `[Importancia: Alta en 1300+]`:** Evalúa `5` ejes al `min 4:30`: (`1`) al menos `1` madera trasera gruesa y cercana; (`2`) oro principal seguro o secundario trasero (`4` bloques) como respaldo; (`3`) ausencia de colinas rivales frente a tus recursos (`+25%/-25%` en peleas); (`4`) espacio trasero para bayas y `14-18` granjas; y (`5`) base cerrable en `2-3` tramos cortos.
+     * **Mapa verde (cerrable y seguro):** te da libertad para cerrar limpio y buscar mejor *Uptime* a Castillos (`1` arquería o `3` *Scouts* + muro) sin regalar las colinas centrales.
+     * **Mapa amarillo (`1` recurso expuesto, respaldo atrás):** juega tu plan normal protegiendo solo el flanco débil con *small-walls* o edificios militares delante, y ten ubicado tu oro secundario de reserva.
+     * **Mapa rojo (`2+` defectos graves: maderas y oros expuestos, colina en contra o base muy abierta):** descarta el mureo largo temprano y usa *small-walls* baratos. Si tu civ y tu *Uptime* permiten llevar la iniciativa, presiona pronto (MAA, *Scouts* rápidos o arqueros) para pelear en su casa; si el rival golpea antes, defiende con ejército en casa (guerris con `el +1 de flecha`, lanceros o contratorre) antes de contraatacar.
+     * **Lectura relativa (`min 7:30-9:00`):** aplica los mismos `5` ejes a la base rival para decidir si castigar su oro o madera adelantados, o cortar inversión de Feudal si está cerrado.
 2. **Min `4:30 – 9:30` (Leer la Apertura del Rival):**
    * Poner siempre el *Scout* en `Stand Ground` cerca de la base enemiga para no estamparlo contra su TC.
    * **Señales inequívocas:**
