@@ -9,6 +9,10 @@ import BuildOrderCreator from './pages/admin/BuildOrderCreator';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import CurrentEvent from './pages/CurrentEvent'; 
 import GuidePage from './pages/academy/GuidePage';
+import { useScrollMemory } from './scrollMemory';
+
+// F5 keeps the scroll position (see scrollMemory.js); needs the router, so it lives inside it
+const ScrollMemory = () => { useScrollMemory(); return null; };
 
 // 1. Clan Wars VII import
 import ClanWarsVII from './pages/ClanWarsVII'; 
@@ -21,6 +25,7 @@ const About = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'ce
 function App() {
   return (
     <BrowserRouter>
+      <ScrollMemory />
       <div style={{ minHeight: '100vh', backgroundColor: '#161920', fontFamily: 'Segoe UI, sans-serif' }}>
         <Navbar />
         <Routes>

@@ -407,7 +407,7 @@ function DraftPlanCreator({ onPlansChanged }) {
           </div>
 
           {/* RIGHT COLUMN: FULL ROSTER */}
-          <div onClick={(e) => e.stopPropagation()} style={{ flex: 1, backgroundColor: C.card, padding: '20px', borderRadius: '6px', border: `1px solid ${C.border}`, position: 'sticky', top: '20px' }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ flex: 1, backgroundColor: C.card, padding: '20px', borderRadius: '6px', border: `1px solid ${C.border}`, position: 'sticky', top: 'calc(var(--nav-h, 0px) + 20px)', transition: 'top 0.25s ease' }}>
             <h3 style={{ color: C.gold, fontSize: '13px', margin: '0 0 15px 0', textTransform: 'uppercase' }}>Civilizations (Add to: {activeRoleIndex !== null ? roles[activeRoleIndex]?.role || 'None' : '---'})</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '6px' }}>
               {CIVS.map(c => {

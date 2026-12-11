@@ -1,14 +1,59 @@
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../supabaseClient'; // Supabase connection
 import useNarrow from '../useNarrow';
 import { GUIDES } from '../content/academy/guides';
+
+// The bar hides while scrolling down and slides back in as soon as the reader scrolls up.
+// --nav-h (its height while shown, 0 while hidden) lets sticky parts of the pages sit just under it.
+// Jumps made by the page itself (index links) send 'nav:hide' so the bar does not cover the target.
+const SLIDE = '0.25s ease';
+const useAutoHide = (keepShown) => {
+  const ref = useRef(null);
+  const [hidden, setHidden] = useState(false);
+  const keep = useRef(keepShown);
+  useEffect(() => { keep.current = keepShown; }, [keepShown]);
+
+  useEffect(() => {
+    let lastY = window.scrollY, frame = 0, quietUntil = 0;
+    const height = () => (ref.current ? ref.current.offsetHeight : 0);
+    const update = () => {
+      const y = Math.max(0, window.scrollY), dy = y - lastY;
+      if (y <= height() || keep.current) setHidden(false);
+      else if (dy > 4) setHidden(true);
+      else if (dy < -4 && Date.now() > quietUntil) setHidden(false);
+      if (Math.abs(dy) > 4 || y <= height()) lastY = y;
+    };
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    const onHide = () => { quietUntil = Date.now() + 1200; if (window.scrollY > height()) setHidden(true); lastY = window.scrollY; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('nav:hide', onHide);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('nav:hide', onHide); };
+  }, []);
+
+  const show = !hidden || keepShown;
+  useEffect(() => {
+    const set = () => document.documentElement.style.setProperty('--nav-h', `${show && ref.current ? ref.current.offsetHeight : 0}px`);
+    set();
+    window.addEventListener('resize', set);
+    return () => window.removeEventListener('resize', set);
+  });
+
+  const style = {
+    position: 'sticky', top: 0, zIndex: 1000,
+    transform: show ? 'none' : 'translateY(calc(-100% - 2px))',
+    transition: `transform ${SLIDE}, box-shadow ${SLIDE}`,
+  };
+  return { ref, style };
+};
 
 const Navbar = () => {
   const [dropdown, setDropdown] = useState(null);
   const [user, setUser] = useState(null); // State that holds the user
   const narrow = useNarrow();
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { ref: barRef, style: barStyle } = useAutoHide(dropdown !== null || (narrow && menuOpen));
 
   // Effect that listens for the user logging in or out
   useEffect(() => {
@@ -46,8 +91,7 @@ const Navbar = () => {
     alignItems: 'center',
     padding: '0 2rem',
     height: '65px',
-    position: 'relative',
-    zIndex: 1000
+    ...barStyle,
   };
 
   const menuContainerStyle = {
@@ -137,10 +181,10 @@ const Navbar = () => {
     e.target.style.backgroundColor = isEnter ? '#2a2d36' : 'transparent';
   };
 
-  if (narrow) return <MobileNav user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+  if (narrow) return <MobileNav user={user} onLogin={handleLogin} onLogout={handleLogout} open={menuOpen} setOpen={setMenuOpen} barRef={barRef} barStyle={barStyle} />;
 
   return (
-    <nav style={navStyle}>
+    <nav ref={barRef} style={navStyle}>
       {/* Logo and name */}
       <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: '150px' }}>
         <img 
@@ -266,9 +310,7 @@ const MOBILE_SECTIONS = [
   { title: 'Clan', links: [['/clan/roster', 'Roster'], ['/clan/about', 'About']] },
 ];
 
-const MobileNav = ({ user, onLogin, onLogout }) => {
-  const [open, setOpen] = useState(false);
-
+const MobileNav = ({ user, onLogin, onLogout, open, setOpen, barRef, barStyle }) => {
   const name = user && (user.user_metadata.full_name || user.user_metadata.name || 'Guerrero');
   const linkStyle = ({ isActive }) => ({
     display: 'block', textAlign: 'left', padding: '12px 20px', textDecoration: 'none',
@@ -276,7 +318,7 @@ const MobileNav = ({ user, onLogin, onLogout }) => {
   });
 
   return (
-    <nav style={{ backgroundColor: '#161920', borderBottom: '1px solid #2a2d36', position: 'relative', zIndex: 1000 }}>
+    <nav ref={barRef} style={{ backgroundColor: '#161920', borderBottom: '1px solid #2a2d36', ...barStyle }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '56px', padding: '0 12px' }}>
         <Link to="/" onClick={() => setOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
           <img src="/logo_emputors.png" alt="Emputors" style={{ height: '52px', objectFit: 'contain' }} />

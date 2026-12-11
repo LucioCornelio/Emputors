@@ -5,11 +5,14 @@ import useMinWidth from './useMinWidth';
 import { C, IMPORTANCE } from './theme';
 import { fold, splitSections, remarkAcademy, rehypeHighlight } from './mdTools';
 import { Formula, Flowchart } from './MdVisuals';
+import { reloadKeepsPosition } from '../../scrollMemory';
 
 // Reader of a Markdown guide: sticky index with scroll spy, instant search, importance filter,
 // GitHub alerts as callouts, wide tables, light flowcharts and formulas. The Markdown is shown as written.
 
 const SPY_OFFSET = 140;
+const NAV_TOP = 'var(--nav-h, 0px)';            // height of the site navbar while shown, 0 while hidden
+const SLIDE = 'top 0.25s ease';                 // sticky parts follow the navbar as it slides
 
 // Shareable links: the URL hash names a section (#nivel-1)
 const setHash = (id) => window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${id}`);
@@ -211,8 +214,8 @@ const ManualView = ({ source }) => {
     const jumpToHash = () => {
       stop();
       const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id) return;
-      const go = () => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); setActiveId(id); } };
+      if (!id || reloadKeepsPosition()) return;
+      const go = () => { const el = document.getElementById(id); if (el) { window.dispatchEvent(new Event('nav:hide')); el.scrollIntoView({ block: 'start' }); setActiveId(id); } };
       go();
       timers = [100, 400, 900, 1600].map(ms => setTimeout(go, ms));
     };
@@ -235,7 +238,7 @@ const ManualView = ({ source }) => {
   }, []);
 
   const activeToc = activeId ? tocIdOf[activeId] : null;
-  const goTo = (id) => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setHash(id); } };
+  const goTo = (id) => { const el = document.getElementById(id); if (el) { window.dispatchEvent(new Event('nav:hide')); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setHash(id); } };
   const toggleLevel = (k) => setLevels(l => l.includes(k) ? l.filter(x => x !== k) : [...l, k]);
   const isShown = (s) => !shown || shown.has(s.id);
   const isVisible = (s) => isShown(s) || context.has(s.id);
@@ -246,7 +249,7 @@ const ManualView = ({ source }) => {
   });
 
   const toolbar = (
-    <div style={{ position: wide ? 'sticky' : 'static', top: 0, zIndex: 5, background: C.bg, padding: '12px 0 10px', borderBottom: wide ? `1px solid ${C.border}` : 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div style={{ position: wide ? 'sticky' : 'static', top: NAV_TOP, transition: SLIDE, zIndex: 5, background: C.bg, padding: '12px 0 10px', borderBottom: wide ? `1px solid ${C.border}` : 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: 1 }}>
           <input
@@ -271,7 +274,7 @@ const ManualView = ({ source }) => {
   );
 
   const jump = !wide && (
-    <div style={{ position: 'sticky', top: 0, zIndex: 5, background: C.bg, padding: '8px 0', borderBottom: `1px solid ${C.border}` }}>
+    <div style={{ position: 'sticky', top: NAV_TOP, transition: SLIDE, zIndex: 5, background: C.bg, padding: '8px 0', borderBottom: `1px solid ${C.border}` }}>
         <select value={activeToc || ''} onChange={e => goTo(e.target.value)} aria-label="Jump to section"
           style={{ width: '100%', padding: '9px 10px', borderRadius: '8px', border: `1px solid ${C.border}`, background: C.card, color: C.text, fontSize: '14px' }}>
           <option value="" disabled>Jump to section</option>
@@ -289,7 +292,7 @@ const ManualView = ({ source }) => {
         </div>
       )}
       {wide && (
-        <aside style={{ position: 'sticky', top: '12px', maxHeight: 'calc(100vh - 24px)', overflowY: 'auto', paddingRight: '6px', fontSize: '13px' }}>
+        <aside style={{ position: 'sticky', top: `calc(${NAV_TOP} + 12px)`, maxHeight: `calc(100vh - ${NAV_TOP} - 24px)`, transition: SLIDE, overflowY: 'auto', paddingRight: '6px', fontSize: '13px' }}>
           <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: C.textMute, padding: '14px 10px 8px' }}>Contents</div>
           <nav aria-label="Manual contents">
             {toc.map(t => {
