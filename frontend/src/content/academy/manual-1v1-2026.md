@@ -141,7 +141,7 @@ Base recomendada: Cuadrícula por defecto de DE (*DE Grid*) (`Q W E R T` / `A S 
 
 * **Protocolo de desvío del *Build Order* bajo presión temprana (`1200 a 1350 ELO`) `[Importancia: Alta]`:**
   * **Expulsado de bayas o madera en el `min 9-11`:** Prohibido dejar aldeanos parados esperando limpiar; repartirlos al instante en árboles sueltos del TC y convertir cada `60 de madera` en granja interior segura con `Shift + Ctrl`.
-  * **Baja temprana de `1-2 aldeanos`:** Absorber el déficit retrasando granjas futuras, nunca vaciando los `4` leñadores base de producción militar ni los mineros asignados a pagar `el +1 de flecha`.
+  * **Baja temprana de `1-2 aldeanos`:** Absorber el déficit retrasando las siguientes granjas. No quitar aldeanos de los recursos que pagan tus unidades y tu mejora clave (p. ej. madera y oro para arqueros y el `+1 de flecha`).
   * **Entregas forzadas con `Drop-off` para salvar *Timings*:** Usar el atajo `Drop-off` en pastores y leñadores permite clavar cuartel, establo o herrería `10-15 s` antes cuando un *Drush* interrumpió la ruta normal.
   * **Estabilizar antes de contraatacar:** Tras sufrir una rotura de empalizada, asegurar primero `6 en comida` para no parar el TC + `1 edificio defensivo` antes de cruzar el mapa con las unidades supervivientes.
 
