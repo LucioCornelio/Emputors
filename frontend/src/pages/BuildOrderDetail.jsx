@@ -388,12 +388,12 @@ const StepRow = ({ step, prevRes, hideNotes, startVil, totalVil, adds }) => {
       }}>
         <div style={{ textAlign: 'center', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           {startVil != null ? (
-            <span title={`In game you see ${startVil} villagers: this is the step to do (until the next number)`} style={{
+            <span title={isAgeUp ? `Click the next age when you see ${startVil} villagers in game` : `In game you see ${startVil} villagers: this is the step to do (until the next number)`} style={{
               display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px 4px 1px 2px', borderRadius: '4px',
               background: '#000', border: '1px solid #3a3a3a', lineHeight: 1,
             }}>
               <img src="/aoe/resource/vil_counter.png" alt="" style={{ width: '15px', height: '12px', objectFit: 'contain', display: 'block' }} />
-              <span style={{ fontSize: '12px', fontWeight: '500', color: GAME_CYAN, fontVariantNumeric: 'tabular-nums', minWidth: '2ch', textAlign: 'right' }}>{startVil}</span>
+              <span style={{ fontSize: typeof startVil === 'string' ? '10px' : '12px', fontWeight: '500', color: GAME_CYAN, fontVariantNumeric: 'tabular-nums', minWidth: '2ch', textAlign: 'right', whiteSpace: 'nowrap' }}>{startVil}</span>
             </span>
           ) : null}
           
@@ -671,7 +671,8 @@ const AgeSections = ({ build, hideNotes = false }) => {
               lastVil = Math.max(lastVil, step.vil);
             } else if (step.task === 'age_up') {
               // vil_label lets an age up show a target range ("75-80") instead of the last counted total
-              totalVil = step.vil_label || lastVil;
+              // shown with the same in-game counter badge as the other steps
+              startVil = step.vil_label || lastVil;
             }
             return <StepRow key={si} step={step} prevRes={prevRes} hideNotes={hideNotes} startVil={startVil} totalVil={totalVil} adds={adds} />;
           })}
