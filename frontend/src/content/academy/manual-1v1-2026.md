@@ -146,7 +146,7 @@ Base recomendada: Cuadrícula por defecto de DE (*DE Grid*) (`Q W E R T` / `A S 
   * **Estabilizar antes de contraatacar:** Tras sufrir una rotura de empalizada, asegurar primero `6 en comida` para no parar el TC + `1 edificio defensivo` antes de cruzar el mapa con las unidades supervivientes.
 
 #### A.2. Elegir Apertura en 20 Segundos (Mapa + Civ Propia + Civ Rival) `[Importancia: Crítica en 1200-1600]`
-En la pantalla de carga y los primeros segundos de partida se responden 3 preguntas en orden. La primera que dé una respuesta clara decide la apertura:
+En la pantalla de carga y los primeros segundos de partida se responden 3 preguntas en orden. Las preguntas 1 y 2 dan la apertura base y la 3 la ajusta al cruce de civs:
 
 | Pregunta | Respuesta | Apertura por defecto |
 | :--- | :--- | :--- |
@@ -157,11 +157,14 @@ En la pantalla de carga y los primeros segundos de partida se responden 3 pregun
 | | Bono de arqueros | **1 arquería** (`2` solo si se cumplen las condiciones de Nivel 3.A.2 punto 1). |
 | | Bono de infantería | **MAA into Archers**. |
 | | Ninguno claro | **1 arquería** (la apertura más flexible para transicionar a Castillos). |
-| **3. ¿Qué castiga la civ rival?** | Rival con *Scouts* muy fuertes | Evitar arqueros desnudos: MAA o arqueros + 2 lanceros. |
+| **3. ¿Qué castiga la civ rival?** | Rival con *Scouts* muy fuertes | Evitar arqueros desnudos: MAA, o arqueros + 2 lanceros en cuanto el *scouting* confirme establo. |
 | | Rival con arqueros muy fuertes | Evitar el duelo puro de arqueros: Scouts + guerris o MAA para presionar su madera. |
 | | Rival de *FC* (civs de *boom*) | **Presión temprana** si el mapa lo permite, o *FC* propio sin regalar el centro. |
 
-* **Regla de oro:** La apertura se cambia como máximo una vez, hacia el `min 4:30`, cuando el explorador ya ha descubierto tus recursos (ovejas, jabalís, bosques y oro). Cambiarla después de clicar a Feudal dispara el *Idle TC* y descuadra la madera.
+* **Regla de oro:** separar la economía de Alta Edad Media del primer edificio de Feudal.
+  * **Economía de Alta Edad Media:** se fija una sola vez, hacia el `min 4:30` (`13-15 pop`), cuando el explorador ya ha descubierto tus recursos (ovejas, jabalís, bosques y oro), aunque aún no sepas qué hace el rival. Decide la población de subida, el oro temprano y si abres MAA o *FC*. Tras clicar a Feudal ya no se pasa a MAA ni a *FC*: vaciar la comida para pagarlo deja el TC parado al llegar.
+  * **Primer edificio de Feudal:** se decide durante el pase (`130 s`) con lo que veas del rival (cuartel temprano, aldeanos en oro o piedra, primer cimiento). Cambiar entre establo y arquería antes de poner el cimiento no para el TC: los dos cuestan `175 de madera`.
+  * **Feudal temprana:** levantado el primer edificio, no se abandona sin sacarle valor; solo se añade un apoyo (`1-2` lanceros, guerris o herrería).
 * **Práctica:** El Ejercicio `8` (Parte 5.1) entrena estas `3` preguntas en frío.
 
 #### B. Sistema Real de Counters: Duros vs Blandos y Masa Crítica `[Importancia: Crítica]`
