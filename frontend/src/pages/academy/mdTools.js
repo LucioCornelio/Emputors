@@ -72,7 +72,89 @@ export const splitSections = (md) => {
   });
   push();
   sections.forEach(s => { s.search = fold(`${s.plain}\n${s.body}`); });
+  addCodes(sections);
   return sections;
+};
+
+// ---- Cross references: "(Nivel 2.A.2)", "Parte 5.1", "1.4.B", "Drill 5" become links to that section ----
+// Each heading gets a code. "Nivel 2: ...", "Parte 5: ...", "Protocolo C: ...", "Drill 5: ..." are absolute;
+// "1.4.B Flanco" and "1.4 Aperturas" are absolute (dotted numbers, Team Games manual); "A.2. ...", "D.2.1. ..."
+// and a single "1. ..." are relative to the nearest ancestor with a code ("Nivel 2" + "A.2" = "Nivel 2.A.2").
+const ABS_LABEL_RE = /^((?:Nivel|Parte|Protocolo|Drill) [0-9A-Z][\p{L}0-9]*):\s/u;
+const DOTTED_RE = /^(\d+(?:\.\d+)+(?:\.[A-Z])?)\.?\s/;
+const REL_RE = /^([A-Z](?:\.\d+)*|\d+)\.\s/;
+
+const addCodes = (sections) => {
+  const byId = new Map(sections.map(s => [s.id, s]));
+  sections.forEach(s => {
+    let m;
+    if ((m = ABS_LABEL_RE.exec(s.plain))) s.code = m[1];
+    else if ((m = DOTTED_RE.exec(s.plain))) s.code = m[1];
+    else if ((m = REL_RE.exec(s.plain))) {
+      const parent = [...s.ancestors].reverse().map(a => byId.get(a)).find(a => a && a.code);
+      s.code = parent ? `${parent.code}.${m[1]}` : m[1];
+    }
+  });
+};
+
+// Table code -> section id (first heading wins when two share a code)
+export const refTable = (sections) => {
+  const map = new Map();
+  sections.forEach(s => { if (s.code && !map.has(s.code)) map.set(s.code, s.id); });
+  return map;
+};
+
+// A reference in the text: optional "Sección", then a label with optional dotted parts, or a bare dotted number
+const REF_RE = /(?<![\p{L}\d.])(?:[Ss]ecci[oó]n\s+)?((?:Nivel|Parte|Protocolo|Drill)\s+[0-9A-Z][\p{L}0-9]*(?:\.[0-9A-Z]+)*|\d+\.\d+(?:\.[0-9A-Z]+)*)(?![\p{L}\d]|\.\d)/gu;
+
+// Resolve a written code: exact match, else its nearest written parent ("Nivel 6.D.3" -> "Nivel 6.D",
+// "2.5.1" -> "2.5"). Bare numbers must keep at least "N.M", so "0.46" or "2.500" never link.
+export const resolveRef = (table, written) => {
+  const code = written.replace(/\s+/g, ' ');
+  const bare = /^\d/.test(code);
+  const parts = code.split('.');
+  for (let n = parts.length; n >= (bare ? 2 : 1); n -= 1) {
+    const id = table.get(parts.slice(0, n).join('.'));
+    if (id) return { id, exact: n === parts.length };
+  }
+  return null;
+};
+
+// All references of a text, resolved or not (used by the links and by the audit script)
+export const findRefs = (table, text) => {
+  const out = [];
+  for (const m of text.matchAll(REF_RE)) {
+    const r = resolveRef(table, m[1]);
+    out.push({ index: m.index, length: m[0].length, written: m[1], ...(r || {}) });
+  }
+  return out;
+};
+
+// remark plugin: wraps resolved references in links (#id, data-ref). Headings, links and code are left alone,
+// and so are references to the section itself or to one that contains it ("Criterio de Graduación Nivel 1").
+export const remarkRefs = (table, skip = []) => () => (tree) => {
+  if (!table || !table.size) return;
+  const visit = (node) => {
+    if (!node.children || node.type === 'heading' || node.type === 'link' || node.type === 'linkReference') return;
+    const out = [];
+    let changed = false;
+    node.children.forEach(c => {
+      if (c.type !== 'text') { visit(c); out.push(c); return; }
+      const refs = findRefs(table, c.value).filter(r => r.id && !skip.includes(r.id));
+      if (!refs.length) { out.push(c); return; }
+      changed = true;
+      let i = 0;
+      refs.forEach(r => {
+        if (r.index > i) out.push({ type: 'text', value: c.value.slice(i, r.index) });
+        const label = c.value.slice(r.index, r.index + r.length);
+        out.push({ type: 'link', url: `#${r.id}`, data: { hProperties: { 'data-ref': r.id } }, children: [{ type: 'text', value: label }] });
+        i = r.index + r.length;
+      });
+      if (i < c.value.length) out.push({ type: 'text', value: c.value.slice(i) });
+    });
+    if (changed) node.children = out;
+  };
+  visit(tree);
 };
 
 // ---- remark plugin: GitHub alerts, <br> in tables, $$ formulas ----

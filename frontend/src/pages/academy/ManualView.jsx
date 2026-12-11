@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useMinWidth from './useMinWidth';
 import { C, IMPORTANCE } from './theme';
-import { fold, splitSections, remarkAcademy, rehypeHighlight } from './mdTools';
+import { fold, splitSections, remarkAcademy, rehypeHighlight, refTable, remarkRefs } from './mdTools';
 import { Formula, Flowchart } from './MdVisuals';
 import { reloadKeepsPosition } from '../../scrollMemory';
 
@@ -35,6 +35,10 @@ const LINK_CSS = `
 .acad-h:hover .acad-link, .acad-h .acad-link:focus-visible { opacity: 1; }
 .acad-h.acad-tap { cursor: pointer; }
 .acad-h.acad-tap .acad-link { opacity: 0.45; }
+.acad-ref { color: #ffd700; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.acad-ref:hover { text-decoration-style: solid; }
+@keyframes acad-flash { from { background: rgba(255,215,0,0.22); } to { background: transparent; } }
+section.acad-flash > .acad-h { animation: acad-flash 1.8s ease-out; border-radius: 4px; }
 `;
 
 const LinkIcon = () => (
@@ -56,7 +60,9 @@ const mdComponents = (narrow) => ({
   p: ({ children }) => <p style={{ margin: '8px 0' }}>{children}</p>,
   strong: ({ children }) => <strong style={{ color: C.textH, fontWeight: 700 }}>{children}</strong>,
   em: ({ children }) => <em style={{ color: '#d4d8de' }}>{children}</em>,
-  a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer" style={{ color: C.gold }}>{children}</a>,
+  a: ({ href, children, ...props }) => props['data-ref']
+    ? <a href={href} data-ref={props['data-ref']} className="acad-ref">{children}</a>
+    : <a href={href} target="_blank" rel="noreferrer" style={{ color: C.gold }}>{children}</a>,
   hr: () => <hr style={{ border: 'none', borderTop: `1px solid ${C.border}`, margin: '22px 0' }} />,
   ul: ({ children }) => <ul style={{ margin: '6px 0', paddingLeft: '22px' }}>{children}</ul>,
   ol: ({ children, start }) => <ol start={start} style={{ margin: '6px 0', paddingLeft: '24px' }}>{children}</ol>,
@@ -124,12 +130,13 @@ const HEAD_STYLE = {
 
 const inlineComponents = (narrow) => ({ ...mdComponents(narrow), p: ({ children }) => <>{children}</> });
 
-const SectionBlock = memo(({ section, showBody, query, narrow, onCopy }) => {
+const SectionBlock = memo(({ section, showBody, query, narrow, onCopy, refs }) => {
   const Tag = `h${section.level}`;
   const copy = (e) => { e.preventDefault(); e.stopPropagation(); onCopy(section.id); };
   const rehype = useMemo(() => [rehypeHighlight(query)], [query]);
   const comps = useMemo(() => mdComponents(narrow), [narrow]);
   const inline = useMemo(() => inlineComponents(narrow), [narrow]);
+  const remark = useMemo(() => [remarkGfm, remarkAcademy, remarkRefs(refs, [section.id, ...section.ancestors])], [refs, section]);
   return (
     <section id={section.id} data-level={section.level} style={{ scrollMarginTop: `${SPY_OFFSET - 20}px` }}>
       <Tag className={`acad-h${narrow ? ' acad-tap' : ''}`} style={HEAD_STYLE[section.level]} onClick={narrow ? copy : undefined}>
@@ -141,7 +148,7 @@ const SectionBlock = memo(({ section, showBody, query, narrow, onCopy }) => {
         </a>
       </Tag>
       {showBody && section.body && (
-        <ReactMarkdown remarkPlugins={[remarkGfm, remarkAcademy]} rehypePlugins={rehype} components={comps}>{section.body}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={remark} rehypePlugins={rehype} components={comps}>{section.body}</ReactMarkdown>
       )}
     </section>
   );
@@ -151,6 +158,7 @@ const ManualView = ({ source }) => {
   const wide = useMinWidth(1024);
   const narrow = !useMinWidth(641);
   const sections = useMemo(() => splitSections(source), [source]);
+  const refs = useMemo(() => refTable(sections), [sections]);
   const [query, setQuery] = useState('');
   const [levels, setLevels] = useState([]); // importance keys; empty = all
   const [activeId, setActiveId] = useState(null);
@@ -214,7 +222,8 @@ const ManualView = ({ source }) => {
     const jumpToHash = () => {
       stop();
       const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id || reloadKeepsPosition()) return;
+      // Back from a cross reference: the popstate handler puts the reader where they were
+      if (!id || reloadKeepsPosition() || typeof window.history.state?.acadY === 'number') return;
       const go = () => { const el = document.getElementById(id); if (el) { window.dispatchEvent(new Event('nav:hide')); el.scrollIntoView({ block: 'start' }); setActiveId(id); } };
       go();
       timers = [100, 400, 900, 1600].map(ms => setTimeout(go, ms));
@@ -235,6 +244,51 @@ const ManualView = ({ source }) => {
     setToast(ok ? 'Link copied' : 'Copy failed, use the address bar');
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 1800);
+  }, []);
+
+  // Cross references in the text: each jump is a history entry, so the Back button and the browser's back
+  // both return to the exact place of the click (saved in the entry left behind as acadY)
+  const [canBack, setCanBack] = useState(() => !!window.history.state?.acadRef);
+  const flashTimer = useRef(0);
+  const jumpTo = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    window.dispatchEvent(new Event('nav:hide'));
+    el.scrollIntoView({ block: 'start' });
+    setActiveId(id);
+    document.querySelectorAll('section.acad-flash').forEach(x => x.classList.remove('acad-flash'));
+    void el.offsetWidth;
+    el.classList.add('acad-flash');
+    clearTimeout(flashTimer.current);
+    flashTimer.current = setTimeout(() => el.classList.remove('acad-flash'), 1900);
+    return true;
+  }, []);
+  const followRef = (id) => {
+    const st = window.history.state || {};
+    window.history.replaceState({ ...st, acadY: Math.round(window.scrollY) }, '');
+    const next = { ...st, acadRef: id };
+    delete next.acadY;
+    window.history.pushState(next, '', `${window.location.pathname}${window.location.search}#${id}`);
+    setCanBack(true);
+    if (!jumpTo(id)) { setQuery(''); setLevels([]); [80, 250, 600, 1100].forEach(ms => setTimeout(() => jumpTo(id), ms)); }
+  };
+  const onContentClick = (e) => {
+    const a = e.target.closest && e.target.closest('a[data-ref]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    followRef(a.getAttribute('data-ref'));
+  };
+  useEffect(() => {
+    const onPop = () => {
+      const st = window.history.state;
+      setCanBack(!!st?.acadRef);
+      if (typeof st?.acadY === 'number') {
+        window.dispatchEvent(new Event('nav:hide'));
+        window.scrollTo({ top: st.acadY, behavior: 'instant' });
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const activeToc = activeId ? tocIdOf[activeId] : null;
@@ -317,17 +371,23 @@ const ManualView = ({ source }) => {
         </aside>
       )}
 
-      <div ref={contentRef} style={{ minWidth: 0, color: '#c9ced6', fontSize: '15px', lineHeight: 1.65 }}>
+      {canBack && (
+        <button type="button" className="no-print" onClick={() => window.history.back()} aria-label="Back to where you were" title="Back to where you were"
+          style={{ position: 'fixed', right: narrow ? '14px' : '28px', bottom: narrow ? '18px' : '28px', zIndex: 40, display: 'flex', alignItems: 'center', gap: '8px', padding: narrow ? '10px 16px' : '9px 16px', borderRadius: '999px', background: '#1f2937', border: `1px solid ${C.gold}`, color: C.gold, fontSize: '14px', fontWeight: 800, cursor: 'pointer', boxShadow: '0 6px 20px rgba(0,0,0,0.45)' }}>
+          <span aria-hidden="true" style={{ fontSize: '16px', lineHeight: 1 }}>←</span> Back
+        </button>
+      )}
+      <div ref={contentRef} onClick={onContentClick} style={{ minWidth: 0, color: '#c9ced6', fontSize: '15px', lineHeight: 1.65 }}>
         {doc && (
           <div style={{ marginBottom: '6px' }}>
-            <SectionBlock section={doc} showBody={!shown} query={q} narrow={narrow} onCopy={copyLink} />
+            <SectionBlock section={doc} showBody={!shown} query={q} narrow={narrow} onCopy={copyLink} refs={refs} />
           </div>
         )}
         {toolbar}
         {jump}
         {shown && count === 0 && <div style={{ padding: '30px 0', color: C.textDim }}>No sections match.</div>}
         {body.map(s => isVisible(s) && (
-          <SectionBlock key={s.id} section={s} showBody={isShown(s)} query={q} narrow={narrow} onCopy={copyLink} />
+          <SectionBlock key={s.id} section={s} showBody={isShown(s)} query={q} narrow={narrow} onCopy={copyLink} refs={refs} />
         ))}
       </div>
     </div>
