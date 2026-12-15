@@ -245,28 +245,18 @@ No basta con memorizar quién gana en el papel; es clave entender cuándo se inv
   * **Crecimiento plano y lectura post-choque:** Una puntuación rival estancada `2-3 min` sin combate indica ahorro fuerte o *Idle TC* (ventana de presión); un repunte militar súbito avisa de tanda de asedio o unidades lista para salir; tras cada pelea, comparar la caída de ambos marcadores mide al instante quién ganó el *trade* (Nivel 4.C).
 
 #### A.2. Árboles de Decisión y Respuestas Estratégicas en Feudal (El Ajedrez de Aperturas) `[Importancia: Crítica en 1100–1800]`
-Conocer el *Build Order* solo cubre hasta el minuto 10; ganar Feudal depende de elegir la bifurcación correcta según el mapa y lo que muestre el rival:
+Conocer el *Build Order* solo cubre hasta el minuto 10; ganar Feudal (`min 8:30-15:00`) depende de elegir la bifurcación correcta según el mapa y lo que muestre el rival:
 
-```mermaid
-flowchart TD
-    Root["Ajedrez de Feudal (Min 8:30 - 15:00)"] --> B1["Abres SCOUTS"]
-    Root --> B2["Abres ARQUEROS"]
-    Root --> B3["Rival abre MAA"]
-
-    B1 --> S1{"¿Rival abre Arqueros?"}
-    S1 -->|"Abierto y 0-1 lancero"| S1A["6-10 Scouts + el +1 de defensa"]
-    S1 -->|"6+ arqueros + 2-3 lanceros"| S1B["Parar en 3 Scouts + 1 arquería Guerris"]
-    S1 -->|"Mapa propio corto de cerrar"| S1C["3 Scouts molestando + Casas + Castillos rápido"]
-
-    B2 --> A1{"¿Qué responde el rival?"}
-    A1 -->|"Full Guerris tempranos"| A1A["Cortar arqueros + Granjear + Castillos antes"]
-    A1 -->|"Espejo de Arqueros"| A1B["Mezclar 4-6 Guerris + el +1 de defensa"]
-    A1 -->|"Muchos Scouts"| A1C["Salir siempre con 2 lanceros + base cerrada"]
-
-    B3 --> M1{"¿Cuál fue tu apertura?"}
-    M1 -->|"Arqueros"| M1A["Small-walls + 1-2 arqueros + Bodyblock con Scout"]
-    M1 -->|"Scouts"| M1B["NO pelear 3 Scouts vs MAA+lancero -> 1 arquería + contra-raid"]
-```
+| Situación | Qué ves | Qué haces |
+| :--- | :--- | :--- |
+| **Abres *Scouts*** | Rival en arqueros, abierto y con `0-1` lancero. | `6-10` *Scouts* + `el +1 de defensa`. |
+| | Rival con `6+` arqueros + `2-3` lanceros. | Parar en `3` *Scouts* + `1` arquería de guerris. |
+| | Tu mapa es corto de cerrar. | `3` *Scouts* molestando + casas + Castillos rápido. |
+| **Abres arqueros** | Rival en guerris desde el principio. | Cortar arqueros, granjear y subir antes a Castillos. |
+| | Espejo de arqueros. | Mezclar `4-6` guerris + `el +1 de defensa`. |
+| | Rival con muchos *Scouts*. | Salir siempre con `2` lanceros y la base cerrada. |
+| **Rival abre MAA** | Tú abriste arqueros. | *Small-walls* + `1-2` arqueros + *Bodyblock* con el *Scout*. |
+| | Tú abriste *Scouts*. | No pelear `3` *Scouts* contra MAA + lancero: `1` arquería y contraataque a su base. |
 
 1. **¿Cuándo abrir a `1 arquería` vs `2 arquerías` (*Straight Archers*)?**
    * **`1 arquería` (El estándar moderno en 1400–2000 ELO):** Solo pide `175 de madera` y `4 aldeanos en oro`. Sobra madera para meter herrería y `el +1 de flecha` al instante, *granjear* a `14–16 granjas` sin ahogarse, intercalar `3–4 guerris` si hace falta y clavar un *Uptime* a Castillos demoledor (`~19:00–20:00`) con `12–15 arqueros` vivos listos para pasar a ballesteros con `el +2 de flecha`. Es la opción por defecto en mapas cerrables o subidas de `19 pop`.
