@@ -725,8 +725,8 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
    * **Ritmo de Castillos (`2 TCs` + control de colinas):** En lugar de encerrarse en `3 TCs` pasivos, el estándar competitivo en abierto es estabilizar a `2 TCs` + producción constante disputando las colinas centrales (que definen dónde caerá el primer castillo) y sembrando Outposts en ambos flancos al acercarse Imperial.
    * **Gestión de recursos *forward* vs traseros:** Explotar primero las maderas y oros adelantados mientras se tiene control de mapa, reservando las maderas y oros traseros como pulmón seguro cuando lleguen los *raids* de Imperial.
 
-2. **Mapas Cerrados (*Arena, Fortaleza*):**
-   * *Hideout* va aparte: cada jugador empieza con un castillo ya construido, así que el *FC*, la guerra de reliquias y los *Castle Drop* de esta sección no se aplican igual.
+2. **Mapas Cerrados (*Arena*):**
+   * Lo que sigue es específico de Arena; Fortaleza es un mapa distinto y no se juega con este mismo esquema.
    * Arena no es un mapa de "hacer boom 30 minutos y chocar": en ELO alto gira en torno a un triángulo piedra-papel-tijera muy definido alrededor del control del centro, las 5 reliquias y la velocidad de subida.
 
 | Plan | Gana a | Cómo |
