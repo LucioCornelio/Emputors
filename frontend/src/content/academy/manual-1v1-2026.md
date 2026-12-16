@@ -150,7 +150,7 @@ En la pantalla de carga y los primeros segundos de partida se responden 3 pregun
 
 | Pregunta | Respuesta | Apertura por defecto |
 | :--- | :--- | :--- |
-| **1. ¿Qué mapa es?** | Cerrado (*Arena*, *Fortaleza*) | **FC** (ver Nivel 6.D.2.1 para Arena). |
+| **1. ¿Qué mapa es?** | Cerrado (*Arena*) | **FC** (ver Nivel 6.D.2.1 para Arena). |
 | | Híbrido con agua | Apertura con pesqueros (Nivel 6.D.3). |
 | | Abierto (*Arabia*, *Atacama*) | Pasar a la pregunta 2. |
 | **2. ¿Qué hace bien mi civ en Feudal?** | Bono de caballería o *Scouts* | **Scouts** (con plan de 1 arquería de guerris si el rival abre arqueros, ver Nivel 3.A.2 punto 4). |
@@ -726,7 +726,6 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
    * **Gestión de recursos *forward* vs traseros:** Explotar primero las maderas y oros adelantados mientras se tiene control de mapa, reservando las maderas y oros traseros como pulmón seguro cuando lleguen los *raids* de Imperial.
 
 2. **Mapas Cerrados (*Arena*):**
-   * Lo que sigue es específico de Arena; Fortaleza es un mapa distinto y no se juega con este mismo esquema.
    * Arena no es un mapa de "hacer boom 30 minutos y chocar": en ELO alto gira en torno a un triángulo piedra-papel-tijera muy definido alrededor del control del centro, las 5 reliquias y la velocidad de subida.
 
 | Plan | Gana a | Cómo |
