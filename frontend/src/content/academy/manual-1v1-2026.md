@@ -725,18 +725,18 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
    * **Ritmo de Castillos (`2 TCs` + control de colinas):** En lugar de encerrarse en `3 TCs` pasivos, el estándar competitivo en abierto es estabilizar a `2 TCs` + producción constante disputando las colinas centrales (que definen dónde caerá el primer castillo) y sembrando Outposts en ambos flancos al acercarse Imperial.
    * **Gestión de recursos *forward* vs traseros:** Explotar primero las maderas y oros adelantados mientras se tiene control de mapa, reservando las maderas y oros traseros como pulmón seguro cuando lleguen los *raids* de Imperial.
 
-2. **Mapas Cerrados (*Arena, Fortaleza, Escondite*):**
+2. **Mapas Cerrados (*Arena, Fortaleza*):**
+   * *Hideout* va aparte: cada jugador empieza con un castillo ya construido, así que el *FC*, la guerra de reliquias y los *Castle Drop* de esta sección no se aplican igual.
    * Arena no es un mapa de "hacer boom 30 minutos y chocar": en ELO alto gira en torno a un triángulo piedra-papel-tijera muy definido alrededor del control del centro, las 5 reliquias y la velocidad de subida.
 
-```mermaid
-flowchart LR
-    Relics["Control de Mapa + 5 Reliquias\n(FC Ligera + Monjes + 2-3 TCs)"] -->|"Asfixia por oro infinito\ny frena asedio temprano"| Boom["Boom Puro 3-4 TCs\n(Sin mapa ni reliquias)"]
-    Relics -->|"Limpia monjes y\nniega colina/muro"| Cheese["All-in: Smush o\nCastle Drop Forward"]
-    Boom -->|"Casa detrás + Taller/Monjes\n+ doble economía"| Cheese
-    Cheese -->|"Rompe el muro antes de\nque el Boom rinda"| Boom
-    FastImp["Fast Imp\n(Turcos / Bohemios / Italianos)"] -->|"BBC + HC antes del min 21\nrompe el Boom lento"| Boom
-    Cav["3 Establos Jinetes/Ligera +2\nen campo abierto"] -->|"Rodea y limpia los\npocos BBC/HC sin masa"| FastImp
-```
+| Plan | Gana a | Cómo |
+| :--- | :--- | :--- |
+| **Reliquias** (*FC* ligera + monjes + `2-3` TCs) | Boom puro | Oro infinito de las reliquias y freno al asedio temprano. |
+| | *All-in* (*Smush* o *Castle Drop* adelantado) | Limpia los monjes y le niega la colina y el muro. |
+| **Boom puro** (`3-4` TCs, sin mapa ni reliquias) | *All-in* | Casas detrás, taller o monjes y doble economía. |
+| ***All-in*** (*Smush* o *Castle Drop* adelantado) | Boom puro | Rompe el muro antes de que el boom rinda. |
+| ***Fast Imp*** (Turcos, Bohemios, Italianos) | Boom lento | *BBC* + *HC* antes del `min 21`. |
+| **`3` establos** de jinetes o ligera con `el +2 de defensa` | *Fast Imp* | En campo abierto rodean y limpian los pocos *BBC* y *HC* sin masa. |
 
    * **Los 4 pilares tácticos de Arena:**
      * **Guerra de reliquias (`FC 24+2` o `25+2` con establo + herrería):** Sacar `3–5 Scouts` (con mejora a caballería ligera) + monasterio al pisar Castillos. Ganar `4–5 reliquias` equivale a `6–8 mineros infinitos` sin gastar población y frena en seco cualquier *Smush* o intento de *Castle Drop*.
