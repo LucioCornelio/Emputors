@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import useMinWidth from './useMinWidth';
 import { C, IMPORTANCE } from './theme';
-import { fold, splitSections, remarkAcademy, rehypeHighlight, refTable, remarkRefs } from './mdTools';
+import { fold, splitSections, remarkAcademy, rehypeHighlight, rehypeTableCols, refTable, remarkRefs } from './mdTools';
 import { Formula, Flowchart } from './MdVisuals';
 import { reloadKeepsPosition } from '../../scrollMemory';
 
@@ -83,7 +83,7 @@ const mdComponents = (narrow) => ({
     if (lang || text.includes('\n')) {
       return <pre style={{ background: '#12141a', border: `1px solid ${C.border}`, borderRadius: '8px', padding: '12px', overflowX: 'auto', fontSize: '13px', color: C.text }}><code>{children}</code></pre>;
     }
-    return <code style={{ display: 'inline', fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '0.88em', padding: '1px 5px', borderRadius: '4px', background: '#262a35', color: '#fde68a', overflowWrap: 'anywhere' }}>{children}</code>;
+    return <code className={text.length <= 18 ? 'acad-cs' : undefined} style={{ display: 'inline', fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '0.88em', padding: '1px 5px', borderRadius: '4px', background: '#262a35', color: '#fde68a', overflowWrap: 'anywhere' }}>{children}</code>;
   },
   blockquote: ({ children, ...props }) => {
     const c = CALLOUT[props['data-callout']];
@@ -100,16 +100,63 @@ const mdComponents = (narrow) => ({
       </div>
     );
   },
-  table: ({ children }) => (
-    <div style={{ overflowX: 'auto', margin: '14px 0', border: `1px solid ${C.border}`, borderRadius: '8px' }}>
-      <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '14px', lineHeight: 1.5 }}>{children}</table>
-    </div>
-  ),
-  thead: ({ children }) => <thead style={{ background: '#22252f' }}>{children}</thead>,
-  tr: ({ children }) => <tr style={{ borderTop: `1px solid ${C.border}` }}>{children}</tr>,
-  th: ({ children, style }) => <th style={{ ...style, textAlign: 'left', padding: '10px 14px', color: C.gold, fontSize: '12.5px', fontWeight: 800, letterSpacing: '0.3px', minWidth: narrow ? '120px' : '140px', verticalAlign: 'bottom', borderBottom: `2px solid ${C.border}` }}>{children}</th>,
-  td: ({ children, style }) => <td style={{ ...style, textAlign: 'left', padding: '10px 14px', verticalAlign: 'top', minWidth: narrow ? '130px' : '150px', color: '#c9ced6' }}>{children}</td>,
+  table: ({ children, ...props }) => <WideTable cols={Number(props['data-cols']) || 0} narrow={narrow}>{children}</WideTable>,
+  thead: ({ children }) => <thead>{children}</thead>,
+  tr: ({ children }) => <tr>{children}</tr>,
+  th: ({ children, style }) => <th style={style}>{children}</th>,
+  td: ({ children, style }) => <td style={style}>{children}</td>,
 });
+
+const TABLE_CSS = `
+.acad-tw { position: relative; margin: 14px 0; }
+.acad-ts { overflow-x: auto; border: 1px solid ${C.border}; border-radius: 8px; scrollbar-color: #4b5060 transparent; }
+.acad-t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; line-height: 1.5; }
+.acad-t th, .acad-t td { text-align: left; padding: 10px 14px; }
+.acad-t th { background: #22252f; color: ${C.gold}; font-size: 12.5px; font-weight: 800; letter-spacing: 0.3px; vertical-align: bottom; border-bottom: 2px solid ${C.border}; }
+.acad-t td { vertical-align: top; color: #c9ced6; border-top: 1px solid ${C.border}; }
+.acad-t tbody tr:first-child td { border-top: none; }
+.acad-t.minw th { min-width: 140px; } .acad-t.minw td { min-width: 150px; }
+.acad-t.minw.nw th { min-width: 120px; } .acad-t.minw.nw td { min-width: 130px; }
+.acad-t.compact { font-size: 13.5px; } .acad-t.compact th, .acad-t.compact td { padding: 9px 10px; }
+.acad-t.compact th { min-width: 0; } .acad-t.compact td { min-width: 0; }
+.acad-t.compact td:first-child { min-width: 130px; }
+.acad-t.dense { font-size: 13px; } .acad-t.dense th, .acad-t.dense td { padding: 8px 8px; } .acad-t.dense td:first-child { min-width: 110px; }
+.acad-t.compact code.acad-cs { white-space: nowrap; }
+.acad-t.stick th:first-child, .acad-t.stick td:first-child { position: sticky; left: 0; z-index: 1; background: ${C.bg}; box-shadow: 1px 0 0 ${C.border}; }
+.acad-t.stick th:first-child { background: #22252f; }
+.acad-t.stick.nw th:first-child, .acad-t.stick.nw td:first-child { min-width: 0; max-width: 34vw; }
+.acad-tw .acad-fade { position: absolute; top: 1px; bottom: 1px; right: 1px; width: 44px; pointer-events: none; border-radius: 0 8px 8px 0; background: linear-gradient(to right, rgba(22,25,32,0), rgba(22,25,32,0.95)); }
+.acad-hint { display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: ${C.textDim}; margin: 0 2px 4px; }
+`;
+
+// Tables. On a computer a table with 4 or more columns uses a compact style so the whole table fits
+// next to the index. When a table is still wider than the text (always on a phone) it scrolls sideways
+// with the first column fixed, a fade on the cut edge and a hint above, so no column hides unannounced
+const WideTable = ({ cols, narrow, children }) => {
+  const box = useRef(null);
+  const [over, setOver] = useState({ any: false, right: false });
+  const compact = narrow ? cols < 3 : cols >= 4;
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const check = () => setOver({ any: el.scrollWidth > el.clientWidth + 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    el.addEventListener('scroll', check, { passive: true });
+    return () => { ro.disconnect(); el.removeEventListener('scroll', check); };
+  }, []);
+  const cls = ['acad-t', compact ? 'compact' : 'minw', compact && cols >= 6 ? 'dense' : '', narrow ? 'nw' : '', over.any ? 'stick' : ''].join(' ');
+  return (
+    <div className="acad-tw">
+      {over.any && <div className="acad-hint no-print">Scroll sideways to see all {cols} columns <span aria-hidden="true">→</span></div>}
+      <div style={{ position: 'relative' }}>
+        <div className="acad-ts" ref={box}><table className={cls}>{children}</table></div>
+        {over.right && <div className="acad-fade" />}
+      </div>
+    </div>
+  );
+};
 
 const Badge = ({ section }) => {
   if (!section.tagText) return null;
@@ -133,7 +180,7 @@ const inlineComponents = (narrow) => ({ ...mdComponents(narrow), p: ({ children 
 const SectionBlock = memo(({ section, showBody, query, narrow, onCopy, refs }) => {
   const Tag = `h${section.level}`;
   const copy = (e) => { e.preventDefault(); e.stopPropagation(); onCopy(section.id); };
-  const rehype = useMemo(() => [rehypeHighlight(query)], [query]);
+  const rehype = useMemo(() => [rehypeHighlight(query), rehypeTableCols], [query]);
   const comps = useMemo(() => mdComponents(narrow), [narrow]);
   const inline = useMemo(() => inlineComponents(narrow), [narrow]);
   const remark = useMemo(() => [remarkGfm, remarkAcademy, remarkRefs(refs, [section.id, ...section.ancestors])], [refs, section]);
@@ -339,7 +386,7 @@ const ManualView = ({ source }) => {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: wide ? '270px minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: '28px', textAlign: 'left', alignItems: 'start' }}>
-      <style>{LINK_CSS}</style>
+      <style>{LINK_CSS + TABLE_CSS}</style>
       {toast && (
         <div role="status" className="no-print" style={{ position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)', zIndex: 50, padding: '9px 16px', borderRadius: '8px', background: '#1f2937', border: `1px solid ${C.gold}`, color: C.textH, fontSize: '14px', fontWeight: 700, boxShadow: '0 6px 20px rgba(0,0,0,0.45)' }}>
           {toast}

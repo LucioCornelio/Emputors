@@ -14,6 +14,7 @@ Last update: 9 Dec 2026 (Team Games manual audit, Step 4).
 - Team Games manual, multi-AI audit (9 Dec 2026): section 1.4.B (two 19-20 pop flank openings) rewritten with Javier's text. Then Step 4 of the audit applied the approved change list (Carbon, Step 3) to `manual-tg-2026.md`: corrections with wiki sources, new sections 1.2.D-F, 1.5.B, 1.6.B, 1.7.D-E, 1.8.C, 1.9.B, 2.3.D-E, 2.4.D-F, 2.6.D, 3.2-3.3, 4.3-4.5, Drills 7-15 with a route by level, 6.5-6.6 and Part 7 (2v2 and 4v4). The manual is no longer "stored unaltered": it carries the approved edits. Audit reports in project files `audits/`.
 - Navigation (11 Dec 2026): F5 keeps the scroll position on every page (`scrollMemory.js`) and the navbar hides on scroll down and slides back in on scroll up (sticky parts of the guides follow it through `--nav-h`). See architecture.md, Shared.
 - Guide cross references (11 Dec 2026): references in the manuals are clickable, with a floating Back button and browser back to return. Not linked: "Ejercicio N" (no heading per exercise) and words like "Nivel Verde" or "Protocolo Anti-Throw".
+- Guide tables (16 Dec 2026): on a computer every table of the manuals fits next to the index (tables with 4 or more columns use a compact style, 6 or more a denser one, short code chips such as times do not wrap). When a table is still wider than the text (always on a phone) it scrolls sideways with the first column fixed, a fade on the cut edge and the hint "Scroll sideways to see all N columns". Checked at 1024 to 1920: no table scrolls.
 
 ## Done in November 2026
 

@@ -233,3 +233,20 @@ export const rehypeHighlight = (query) => () => (tree) => {
   };
   visit(tree);
 };
+
+// Tables: each table carries its column count (data-cols), so wide tables can use a compact style
+export const rehypeTableCols = () => (tree) => {
+  const walk = (node) => {
+    if (!node.children) return;
+    if (node.tagName === 'table') {
+      let first = null;
+      const find = (n) => { if (first) return; if (n.tagName === 'tr') first = n; else (n.children || []).forEach(find); };
+      find(node);
+      const cols = first ? first.children.filter(c => c.tagName === 'th' || c.tagName === 'td').length : 0;
+      node.properties = { ...node.properties, dataCols: String(cols) };
+      return;
+    }
+    node.children.forEach(walk);
+  };
+  walk(tree);
+};
