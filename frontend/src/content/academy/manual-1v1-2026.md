@@ -726,23 +726,7 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
    * **Gestión de recursos *forward* vs traseros:** Explotar primero las maderas y oros adelantados mientras se tiene control de mapa, reservando las maderas y oros traseros como pulmón seguro cuando lleguen los *raids* de Imperial.
 
 2. **Mapas Cerrados (*Arena*):**
-   * Arena no es un mapa de "hacer boom 30 minutos y chocar": en ELO alto gira en torno a un triángulo piedra-papel-tijera muy definido alrededor del control del centro, las 5 reliquias y la velocidad de subida.
-
-| Plan | Gana a | Cómo |
-| :--- | :--- | :--- |
-| **Reliquias** (*FC* ligera + monjes + `2-3` TCs) | Boom puro | Oro infinito de las reliquias y freno al asedio temprano. |
-| | *All-in* (*Smush* o *Castle Drop* adelantado) | Limpia los monjes y le niega la colina y el muro. |
-| **Boom puro** (`3-4` TCs, sin mapa ni reliquias) | *All-in* | Casas detrás, taller o monjes y doble economía. |
-| ***All-in*** (*Smush* o *Castle Drop* adelantado) | Boom puro | Rompe el muro antes de que el boom rinda. |
-| ***Fast Imp*** (Turcos, Bohemios, Italianos) | Boom lento | *BBC* + *HC* antes del `min 21`. |
-| **`3` establos** de jinetes o ligera con `el +2 de defensa` | *Fast Imp* | En campo abierto rodean y limpian los pocos *BBC* y *HC* sin masa. |
-
-   * **Los 4 pilares tácticos de Arena:**
-     * **Guerra de reliquias (`FC 24+2` o `25+2` con establo + herrería):** Sacar `3–5 Scouts` (con mejora a caballería ligera) + monasterio al pisar Castillos. Ganar `4–5 reliquias` equivale a `6–7 mineros infinitos` sin gastar población y da visión para ver venir un *Smush* o un *Castle Drop*, aunque no los frena por sí sola (Nivel 6.D.2.1 punto 4).
-     * **Defensa contra *Castle Drop* sin entrar en pánico:** Si el rival planta un castillo pegado a tu muro, no regalar aldeanos ni intentar pelearlo de frente. Levantar una segunda línea de casas/edificios 3–4 casillas detrás dejando fuera de alcance la economía, añadir taller de asedio (mangoneles contra petardos/arietes) o monasterio (contra unidades únicas lentas), seguir *boomeando* a `3 TCs` y subir antes a Imperial para derribar ese castillo con lanzapiedras.
-     * **Cuándo ejecutar *Smush* o *Castle Drop*:** Ideal cuando se tiene una civilización con unidad única explosiva o bonos de asedio/monjes (Españoles, Portugueses, Bohemios, Turcos, Birmanos, Aztecas) frente a un rival de *boom* pasivo que no ha sacado *Scouts* ni ha puesto *Outposts* fuera de sus puertas.
-     * **Cómo frenar un *Fast Imp* (*Turcos, Bohemios, Italianos*):** Si el rival llega a Castillos con pocos aldeanos, vende piedra y clica Imperial antes del min `17`, no intentar empatar su Imperial ni levantar un castillo inútil (sus cañones lo tirarán gratis). Quedarse en Castillos, levantar 3 establos y saturar con jinetes o caballería ligera con `el +2 de defensa` y Pureza para rodear sus cañones y artilleros manuales en cuanto asomen.
-
+   * Arena no es un mapa de "hacer boom 30 minutos y chocar": muralla de piedra de inicio, sin colinas, `5` reliquias en el centro y oro escaso al final. La partida gira en torno a subir sin Telar, leer el reloj del rival en Feudal, disputar las reliquias y el pico de entrada a Imperial.
    * **Guía completa de Arena:** ver Nivel 6.D.2.1, al final de esta sección D.
 
 3. **Mapas Híbridos (Cuatro Lagos, Kawasan, Cross, Islas de Pantano):**
@@ -753,8 +737,8 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
 
 4. **Mapas Nómadas (*Nomad, Land Nomad, Steppe*):**
    * **Colocación del primer TC (Decisión más importante de la partida):** Levantar el TC cuanto antes (máximo `30–40 s` buscando) pegado a madera + caza u oro. En *Nomad* con agua, evitar pegar el TC a la misma orilla si hay riesgo de sufrir galeras de guerra en Castillos; mejor situarlo a `5–6 casillas` tierra adentro con acceso rápido a la costa para el muelle.
-   * **Muelle desde el segundo `0:00`:** El aldeano más cercano al agua construye muelle + 1 casa de inmediato para empezar a producir pesqueros incluso antes de que termine el TC (usando las `275 de madera` sobrantes con cabeza).
-   * **Lectura de proximidad y *Castle Drops*:** En *Nomad* es muy frecuente aparecer a una pantalla del rival. Si se detecta al vecino cerca, priorizar picar piedra temprano o asegurar visión con el *Scout* / aldeanos para evitar un *Castle Drop* sorpresa en la cara, y preparar muros internos + respuesta en agua/tierra según qué bando tenga el mejor *Timing* de Castillos.
+   * **Muelle justo después del TC:** Se empieza con `3` aldeanos y `475 de madera` (`275` extra para el TC). El TC (`275 de madera y 100 de piedra`) va primero; quedan `200 de madera`, que dan para muelle (`150`) + `1` casa (`25`) pero no para un pesquero (`75`). Lo normal es levantar el muelle al terminar el TC y sacar los pesqueros con la primera madera recogida; solo las civs con madera extra de inicio pueden adelantarlo.
+   * **Lectura de proximidad y *Castle Drops*:** En *Nomad* es muy frecuente aparecer a una pantalla del rival. Si se detecta al vecino cerca, priorizar picar piedra temprano o asegurar visión con aldeanos (en *Nomad* no hay *Scout* de inicio) para evitar un *Castle Drop* sorpresa en la cara, y preparar muros internos + respuesta en agua/tierra según qué bando tenga el mejor *Timing* de Castillos.
 
 #### D.2.1. Guía Profunda del Mapa Arena (`1200 a 1800 ELO`) `[Importancia: Crítica en Mapas Cerrados]`
 
@@ -1043,10 +1027,10 @@ Los ejercicios 1 a 7 llevan más de una década forjando mecánicas desde 900 ha
     * *Métrica de aprobado:* Levantar `4-6` edificios de la nueva rama, completar sus mejoras troncales de herrería y plantar `20 unidades` del *switch* en el frente en `<3:30` de reloj de juego, manteniendo banco `<600` y `0 s` de *Idle TC* hasta `130 aldeanos`.
 15. **"Sprint de Centro y Reliquias en Arena" (Individual e Interno `1v1`):**
     * *Sala (`1250 a 1800 ELO`):* Arena jugando `FC 24+2 / 25+2` (`Establo + Monasterio`, Nivel 6.D.2.1).
-    * *Métrica de aprobado:* Contra IA Extrema (`min 21:00`): Castillos en `<14:20` (`0 s` de *Idle TC*), depositar `≥4` de las `5 reliquias` antes del `min 21:00` con `0` monjes muertos y `55+ aldeanos` en `3 TCs`. **En `1v1` interno espejo (`min 25:00`):** asegurar `≥3` reliquias perdiendo `≤2` monjes.
+    * *Métrica de aprobado:* Contra IA Extrema (`min 21:00`): Castillos en `14:30` o antes (`0 s` de *Idle TC*), depositar `≥4` de las `5 reliquias` antes del `min 21:00` con `0` monjes muertos y `55+ aldeanos` en `3 TCs`. **En `1v1` interno espejo (`min 25:00`):** asegurar `≥3` reliquias perdiendo `≤2` monjes.
 16. **"Defensa de *Castle Drop* en Arena":**
     * *Sala (`1200 a 1750 ELO`):* Compañero ejecuta *Castle Drop* agresivo contra apertura propia de *Scouts* o *FC Boom* en Arena.
-    * *Métrica de aprobado:* Interceptar a los constructores antes del `50%` del cimiento o reubicar la economía tras segunda fila de casas (Nivel 6.D.2.1 puntos 4 y 5), llegando al `min 25:00` con `≤3 aldeanos` perdidos y `3 TCs` activos.
+    * *Métrica de aprobado:* Frenarlo con aldeanos con Telar antes del `35-40%` del cimiento o, si va a subir, reubicar la economía tras un segundo muro a `8-9` casillas (Nivel 6.D.2.1 punto 4), llegando al `min 25:00` con `≤3 aldeanos` perdidos y `3 TCs` activos.
 17. **"Frenar el *Fast Imp* en Arena":**
     * *Sala (`1300 a 1800 ELO`):* Un compañero ejecuta el Ejercicio `7` (*Fast Imp* `<21:00` con `BBC + HC`) y el defensor aplica la envolvente por puerta lateral a `2 TCs` de Nivel 6.D.2.1 punto 5.
     * *Métrica de aprobado:* Superar `3/5` defensas conservando todos los TCs en pie en el `min 25:00` y limpiando el primer par de cañones en campo abierto.
