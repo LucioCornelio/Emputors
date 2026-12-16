@@ -83,6 +83,7 @@ Tabla de referencia para conectar al instante las *calls* (avisos por voz) habit
 | **Jinetes (*Knights*) → Cavalier → Paladines** | Jinete → Caballero (*Cavalier*) → Paladín | Línea pesada de oro del establo (se dice *Cavalier* para no confundirlo con jinete). |
 | **MAA / Piqueros-Alabarderos (*Halbs*) / Águilas / Champis** | Hombre de armas / Piquero-Alabardero / Guerrero águila / Guerrero Champi | Infantería de cuartel (*Águilas*: Mayas y Aztecas; *Champis*: civs sudamericanas). |
 | **Mangoneles / Lanzapiedras (*Trebs*) / Cañones (*BBC*)** | Mangonel / Lanzapiedras / Cañón de asedio | Asedio clave de Castillos e Imperial. |
+| **Hulk / War Hulk / Carrack, Galeras, Brulotes, Demos** | Línea Hulk, línea de galeras, barcos de fuego y barcos de demolición | Triángulo naval: Hulk gana a brulotes, brulotes ganan a galeras, galeras ganan a Hulk; los *Demos* castigan barcos agrupados. |
 | **En el pase / Uptime / Timing / Flotear** | Mientras avanza de edad / Minuto de llegada / Ventana de ataque / Acumular recursos | Conceptos de ritmo (*Tempo*) y gestión del banco de recursos. |
 
 #### D. ¿Sirven los Tutoriales Oficiales del Propio Juego? (Criterio de Academia) `[Importancia: Media]`
@@ -151,7 +152,7 @@ En la pantalla de carga y los primeros segundos de partida se responden 3 pregun
 | Pregunta | Respuesta | Apertura por defecto |
 | :--- | :--- | :--- |
 | **1. ¿Qué mapa es?** | Cerrado (*Arena*) | **FC** (ver Nivel 6.D.2.1 para Arena). |
-| | Híbrido con agua | Apertura con pesqueros (Nivel 6.D.3). |
+| | Híbrido con agua o agua pura | Apertura con pesqueros y control naval con Hulks y galeras (Nivel 6.D.3). |
 | | Abierto (*Arabia*, *Atacama*) | Pasar a la pregunta 2. |
 | **2. ¿Qué hace bien mi civ en Feudal?** | Bono de caballería o *Scouts* | **Scouts** (con plan de 1 arquería de guerris si el rival abre arqueros, ver Nivel 3.A.2 punto 4). |
 | | Bono de arqueros | **1 arquería** (`2` solo si se cumplen las condiciones de Nivel 3.A.2 punto 1). |
@@ -505,13 +506,16 @@ flowchart LR
 9. **Aldeanos en Defensa `[Importancia: Media-Alta]`:**
    * `3–4 aldeanos` con Telar ganan a `1 Scout`; contra un *Trush* sin empalizadas en la base de la torre, `6–8 aldeanos` la derriban cuerpo a cuerpo porque en Feudal no existen Matacanes.
 10. **Barcos en Mapas Híbridos y de Agua `[Importancia: Situacional]`:**
-    * Galeras = Stand Ground + Hit & Run; brulotes (*Fire Ships*) = encerrar contra la orilla; barcos de demolición (*Demos*) = emboscadas tras salientes y abrir formación en flanco (`R`) al instante si avanza un *Demo* rival hacia las galeras.
+    * **Triángulo naval:** Hulk gana a brulotes, brulotes ganan a galeras y galeras ganan a Hulk. El Hulk (`75 de madera y 35 de oro`) pega cuerpo a cuerpo a alcance `1`, mejora con el ataque cuerpo a cuerpo de la herrería y tiene `1` de armadura anti-proyectil en todas las edades; las galeras no tienen bonus contra él, pero lo desgastan a distancia si tienen espacio para retroceder. En charcos cerrados, el Hulk (velocidad `1,42` frente a `1,36` de la galera) las alcanza.
+    * **Muelle guarecido:** Cada muelle guarece hasta `5` pesqueros y dispara flechas a alcance `6`; no lanzar `2-3` Hulks solos bajo un muelle defendido, y menos para tirarlo (el Hulk apenas daña edificios).
 
-```mermaid
-flowchart LR
-    NV1["Galeras: Stand Ground + Hit & Run en agua abierta"] --> NV2["Si viene Demo -> Flanco (R) inmediato"]
-    NV3["Brulotes: Encerrar contra orilla y cortar escape"] --> NV4["Demos: Emboscada tras salientes o muelles"]
-```
+    | Barco | Micro | Contra qué brilla | Qué evitar |
+    | :--- | :--- | :--- | :--- |
+    | **Hulk / War Hulk / Carrack** | Avanzar en bloque y entrar a alcance `1` rodeando; herrería cuerpo a cuerpo + Carenado + velocidad | Brulotes en todas las edades, galeras sueltas sin espacio y barcos de asedio dentro de su alcance mínimo | Apiñarse ante *Demos*, perseguir masas de galeras en agua abierta o atacar muelles |
+    | **Galeras / War Galleys / Galleons** | `Stand Ground` + *Hit & Run* hacia agua abierta; *Focus* con `<12` y `Stop` o `Attack Move` con `18+`; Flanco (`R`) al instante si viene un *Demo* | Hulks en cuanto hay masa, mejoras de flecha y espacio para *kitear* | Pelear sin espacio de retroceso o en inferioridad numérica contra Hulks |
+    | **Brulotes** | Encerrar galeras contra la orilla y cortar su escape | Galeras en números bajos y medios; quemar muelles enemigos | Chocar contra Hulks (su fuego cae al daño mínimo) o apiñarse ante *Demos* |
+    | ***Demos*** | Emboscar tras muelles, cabos o dentro de tus galeras y detonar solo sobre `3+` barcos | Bolas compactas de Hulks o brulotes | Gastarlos de uno en uno contra barcos sueltos |
+    | **Galeones de asedio** | Siempre detrás de la flota y con `Attack Ground` sobre la costa | Muelles, torres y castillos desde lejos | Dejarlos sin escolta ante Hulks o *Demos* |
 
 #### C. Contar el Intercambio (*Trade*) y Salir de un Choque sin Regalar el Ejército `[Importancia: Crítica en 1200-1800]`
 1. **Tasar el *trade* en recursos, no en cuerpos:** Al cerrar un choque, comparar el valor total perdido por cada bando. Cambiar `4 Scouts` (`320 de comida`, a `80 de comida` c/u) por `6 aldeanos` (`300 de comida`, a `50 de comida` c/u, más su recolección perdida) es rentable; perder `6` arqueros de oro para limpiar `3` lanceros es deficitario aunque conserves el terreno.
@@ -729,15 +733,25 @@ Uno de los mayores saltos competitivos entre 1500 y 1800 ELO consiste en cambiar
    * Arena no es un mapa de "hacer boom 30 minutos y chocar": muralla de piedra de inicio, sin colinas, `5` reliquias en el centro y oro escaso al final. La partida gira en torno a subir sin Telar, leer el reloj del rival en Feudal, disputar las reliquias y el pico de entrada a Imperial.
    * **Guía completa de Arena:** ver Nivel 6.D.2.1, al final de esta sección D.
 
-3. **Mapas Híbridos (Cuatro Lagos, Kawasan, Cross, Islas de Pantano):**
-   * **El muelle de Alta Edad Media es un 2.º TC gratis:** Construir el muelle con el aldeano 7–8 y mantener producción continua de pesqueros (mínimo `4–5` por charco seguro) dispara la economía de comida por encima de cualquier apertura puramente terrestre.
-   * **Pelea naval en Feudal (*Brulotes vs Galeras*):** En charcos pequeños o medianos mandan los brulotes (*Fire Galleys*) por su resistencia a flechas y daño continuo; las galeras solo ganan cuando alcanzan masa crítica (`6+`) con `el +1 de flecha` y espacio para *kitear*.
-   * **Cuándo *lamear* o quemar pesca:** En mapas con varios charcos (*Cuatro Lagos*), mandar 1 aldeano en Alta o Feudal a plantar un muelle sigiloso en el lago rival para sacar 2 brulotes limpia `5–6 pesqueros` gratis y decide la partida.
-   * **Regla de oro 1700+ (Saber abandonar el agua):** Si se pierde claramente el control del agua en Feudal, cortar la inversión naval de inmediato. El rival tiene `600–800 de madera` inmovilizados en barcos que no pisan tierra: aprovechar ese margen para subir 2 minutos antes a Castillos, asegurar las colinas terrestres y castigar su base principal.
+3. **Mapas Híbridos y de Agua (Cuatro Lagos, Kawasan, Cross, Islas de Pantano, Islas):**
+   * **El muelle de Alta Edad Media es un 2.º TC gratis:** Construir el muelle con el aldeano 7–8 y mantener producción continua de pesqueros (mínimo `4–5` por charco seguro) dispara la economía de comida por encima de cualquier apertura puramente terrestre. `Hilo de pesca` (`50 de comida y 100 de madera`, `20 s`) en cuanto los pesqueros estén seguros, y guarecerlos en el muelle (hasta `5`) ante cualquier incursión.
+   * **Pelea naval en Feudal:** En charcos pequeños o medianos el Hulk (`42 s` en Feudal) es la apertura por defecto: gana a los brulotes y alcanza a galeras sueltas. Las galeras toman el control cuando juntan masa con `el +1 de flecha` y tienen agua abierta para *kitear*; los brulotes solo entran cuando el rival se ha quedado en galeras.
+   * **Cuándo *lamear* o quemar pesca:** En mapas con varios charcos (*Cuatro Lagos*), mandar 1 aldeano en Alta o Feudal a plantar un muelle sigiloso en el lago rival y sacar `1-2` Hulks limpia pesqueros y gana a cualquier brulote defensivo; para tirarle el muelle hacen falta brulotes o galeras, no Hulks.
+   * **Castillos e Imperial:** La mejora del muelle (`150 de madera y 100 de oro`, `50 s`) sube a la vez galeras, brulotes y Hulks, y la de Imperial (`400 de madera y 315 de oro`, `65 s`) los lleva a Galleon, Fast Fire Ship y Carrack. En agua abierta, núcleo de galeras con War Hulks delante para frenar brulotes; en canales estrechos o contra brulotes, mayoría de War Hulks. En Imperial, Galleons + Carracks + asedio naval, con *Demos* en reserva.
+   * **Civs sin Carrack (Britanos, Daneses, Georgianos, Hunos, Lituanos, Mongoles, Romanos, Tupíes):** Evitar el espejo de Hulks en Imperial y jugar masa de Galleons con *Demos* (Daneses: Longships) apoyados desde la costa, o decidir la partida en tierra antes de Imperial en los híbridos.
+   * **Regla de oro 1700+ (Saber abandonar el agua):** Si se pierde claramente el control del agua en Feudal, cortar la inversión naval de inmediato (como mucho `1-2` Hulks + pesqueros guarecidos para ganar tiempo). El rival tiene `600–800 de madera` inmovilizados en barcos que no pisan tierra: aprovechar ese margen para subir 2 minutos antes a Castillos, asegurar las colinas terrestres y castigar su base principal.
+
+   | Escenario | Muelles | Plan de barcos | Mejoras clave |
+   | :--- | :---: | :--- | :--- |
+   | **Híbrido, Feudal** | `1-2` | Hulks en charcos disputados o muelle sigiloso; galeras si el lago es amplio y el rival juega Hulks | `Hilo de pesca`, Forja o `el +1 de flecha` |
+   | **Híbrido, Castillos** | `2-3` (o `0` si pasas a tierra) | War Hulks + War Galleys a partes iguales + `1-2` *Demos* | Mejora del muelle, Fundición o `el +2 de flecha`, Carenado |
+   | **Agua pura, Feudal** | `3-4` | Galeras + Hulks (más galeras que Hulks); brulotes solo para tirar muelles tras ganar el agua | `Hilo de pesca`, `el +1 de flecha`, Forja |
+   | **Agua pura, Castillos** | `4-5` | Mayoría de War Galleys + War Hulks delante + `1-2` *Demos* escondidos | Mejora del muelle, `el +2 de flecha`, Balística, Carenado |
+   | **Agua pura, Imperial** | `6-8+` | Galleons + Carracks + asedio naval (+ *Demos*) | Mejora de Imperial, `el +3 de flecha` o Alto Horno, Dique seco |
 
 4. **Mapas Nómadas (*Nomad, Land Nomad, Steppe*):**
    * **Colocación del primer TC (Decisión más importante de la partida):** Levantar el TC cuanto antes (máximo `30–40 s` buscando) pegado a madera + caza u oro. En *Nomad* con agua, evitar pegar el TC a la misma orilla si hay riesgo de sufrir galeras de guerra en Castillos; mejor situarlo a `5–6 casillas` tierra adentro con acceso rápido a la costa para el muelle.
-   * **Muelle justo después del TC:** Se empieza con `3` aldeanos y `475 de madera` (`275` extra para el TC). El TC (`275 de madera y 100 de piedra`) va primero; quedan `200 de madera`, que dan para muelle (`150`) + `1` casa (`25`) pero no para un pesquero (`75`). Lo normal es levantar el muelle al terminar el TC y sacar los pesqueros con la primera madera recogida; solo las civs con madera extra de inicio pueden adelantarlo.
+   * **Muelle justo después del TC:** Se empieza con `3` aldeanos y `475 de madera` (`275` extra para el TC). El TC (`275 de madera y 100 de piedra`) va primero; quedan `200 de madera`, que dan para muelle (`150`) + `1` casa (`25`) pero no para un pesquero (`75`). Lo normal es levantar el muelle al terminar el TC y sacar los pesqueros con la primera madera recogida; solo las civs con madera extra de inicio pueden adelantarlo. Si el agua se disputa pronto, Hulks en Feudal y pesqueros guarecidos en el muelle ante cualquier incursión.
    * **Lectura de proximidad y *Castle Drops*:** En *Nomad* es muy frecuente aparecer a una pantalla del rival. Si se detecta al vecino cerca, priorizar picar piedra temprano o asegurar visión con aldeanos (en *Nomad* no hay *Scout* de inicio) para evitar un *Castle Drop* sorpresa en la cara, y preparar muros internos + respuesta en agua/tierra según qué bando tenga el mejor *Timing* de Castillos.
 
 #### D.2.1. Guía Profunda del Mapa Arena (`1200 a 1800 ELO`) `[Importancia: Crítica en Mapas Cerrados]`
