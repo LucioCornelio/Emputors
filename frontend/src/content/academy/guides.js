@@ -23,6 +23,15 @@ export const GUIDES = [
       { id: 'manual', label: 'Master Manual', kind: 'markdown', load: () => import('./manual-1v1-2026.md?raw').then(m => m.default) },
     ],
   },
+  {
+    id: 'training-1v1',
+    menu: '1v1 Training Guide',
+    title: '1v1 Training Guide',
+    subtitle: 'Drills and a 2-week plan to turn a strong economy into army (1350 to 1500 ELO).',
+    tabs: [
+      { id: 'manual', label: 'Training Manual', kind: 'markdown', load: () => import('./training-1v1-2026.md?raw').then(m => m.default) },
+    ],
+  },
 ];
 
 export const guideById = (id) => GUIDES.find(g => g.id === id);

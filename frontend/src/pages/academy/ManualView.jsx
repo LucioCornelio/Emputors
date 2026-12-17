@@ -362,7 +362,8 @@ const ManualView = ({ source }) => {
         </div>
         {(shown) && <span style={{ fontSize: '12px', color: C.textDim, whiteSpace: 'nowrap' }}>{count} {count === 1 ? 'section' : 'sections'}</span>}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+      {/* Importance filter only for manuals whose sections carry importance tags */}
+      {Object.keys(counts).length > 0 && <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
         <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.6px', textTransform: 'uppercase', color: C.textMute, marginRight: '2px' }}>Importance</span>
         <button type="button" onClick={() => setLevels([])} style={chip(levels.length === 0, C.gold)}>All</button>
         {Object.entries(IMPORTANCE).map(([k, v]) => (
@@ -370,7 +371,7 @@ const ManualView = ({ source }) => {
             {v.label}{counts[k] ? ` (${counts[k]})` : ' (0)'}
           </button>
         ))}
-      </div>
+      </div>}
     </div>
   );
 
