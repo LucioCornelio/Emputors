@@ -193,7 +193,7 @@ El esquema por defecto obliga a cruzar la mano izquierda hasta `H, B, L, K, Y` p
 | **`Barracks` a ciegas** | `Select all Barracks` | `Ctrl + Shift + B` | `Ctrl + Shift + Q` (o `F1`*) | Espejo de construcción (`W` + `Q`) sin mover cámara |
 | **`Archery Ranges` a ciegas** | `Select all Archery Ranges` | `Ctrl + Shift + A` | `Ctrl + Shift + W` (o `F2`*) | Espejo de construcción (`W` + `W`) sin mover cámara |
 | **`Stables` a ciegas** | `Select all Stables` | `Ctrl + Shift + L` | `Ctrl + Shift + E` (o `F3`*) | Espejo de construcción (`W` + `E`) sin mover cámara |
-| **`Siege Workshops` a ciegas** | `Select all Siege Workshops` | `Ctrl + Shift + K` | `Ctrl + Shift + R` (o `F4`*) | Espejo de construcción (`W` + `R`) sin mover cámara |
+| **`Siege Workshops` a ciegas** | `Select all Siege Workshops` | `Ctrl + Shift + K` | `Ctrl + Shift + R` (o `F4`*) | Espejo de construcción (`W` + `R`) sin mover cámara; dentro, `Q` crea `Battering Ram`, `W` crea `Mangonel` y `E` crea `Scorpion` |
 | **`Castles` y `Monasteries`** | `Select all Castles` / `Monasteries` | `Ctrl + Shift + V` / `Y` | `Ctrl + Shift + V` / `T` (o `F5` / `F6`) | Encolar unidad única, `Trebuchet` o `Monks` desde el frente |
 | **Mejoras a ciegas** | `Select all Blacksmiths` / `Universities` | `Ctrl + Shift + S` / `U` | `Ctrl + S` / `Ctrl + U` | Investigar `Bodkin Arrow`, armaduras o `Ballistics` sin volver a base |
 | **Órdenes de combate** | `Patrol` / `Attack Move` / `Stop` | `Q` / `Tab` / `F` (o `G` según preset, SIN VERIFICAR) | `Q` / `Tab` / `F` | Evitar atascos de unidades cuerpo a cuerpo y ejecutar *kiting* |
@@ -218,15 +218,73 @@ A diferencia de otros RTS, en este motor **nunca debes añadir con `Shift + 1` u
 
 ### Rutina de 10 Minutos para Memorizar el Esquema
 
-Inicia una partida `Skirmish` contra `Easiest AI`, edad inicial `Castle Age`, recursos `Infinite` (o `High`), mapa `Arena`. Levanta `2 Town Centers`, `2 Barracks`, `3 Archery Ranges`, `2 Stables` y `1 Siege Workshop`.
+Protocolo operativo completo en cuatro fases: montaje previo con el cronómetro parado (Fase 0) y `10:00` minutos reales de práctica (Fases A, B y C).
 
-| Fase | Tiempo | Ejercicio exacto | Regla de bloqueo |
-| :--- | :---: | :--- | :--- |
-| **Fase A: Producción ciega pura** | `0:00 - 3:00` | Lleva la cámara a una esquina vacía del mapa. Repite sin pausa: `Select all Town Centers` + `Q`, `Select all Archery Ranges` + `Q` (`Crossbowman`), `Select all Stables` + `W` (`Knight`), `Select all Siege Workshops` + `E` (`Mangonel`). | Prohibido mirar tu base o usar el ratón en el panel inferior de iconos. |
-| **Fase B: `Set Gather Point` y fusión en pantalla** | `3:00 - 7:00` | Asigna tus `Crossbowmen` en el centro del mapa a `Ctrl + 1`, `Knights` a `Ctrl + 2` y `Mangonels` a `Ctrl + 3`. Fija el `Set Gather Point` (`T`) de tus `Archery Ranges` a `8` casillas detrás del grupo `1`. Comprueba que `1-1` no descentra la cámara mientras los refuerzos caminan. Cuando se junten `3-4` refuerzos en tu misma pantalla, intégralos con `Double Click` + `Ctrl + 1` (tropas limpias) y practica `Shift + 1` a corta distancia cuando mezcles `Mangonels` al lado. | Prohibido meter unidades al grupo mientras sigan cerca de tus edificios de producción. |
-| **Fase C: Circuito completo de partida** | `7:00 - 10:00` | Encadena a velocidad real: `1-1` (orden y postura `D`), `2-2` (orden `Patrol` `Q` y postura `S`), `Select all Town Centers` + `Q`, `Select all Archery Ranges` + `Q`, `Select all Stables` + `W`, `Go to Next Idle Villager`. | Cero miradas al teclado físico. |
+#### Fase 0: Configuración de sala y montaje previo (2 minutos con el cronómetro parado)
 
-* **Criterio medible de superación:** Completar `15` vueltas limpias de la Fase C en los últimos `3` minutos (`< 3 s` en el tramo de producción ciega) con `0` clics en la botonera inferior y `0` errores de tecla.
+| Ajuste en `Single Player` (modo `Skirmish`) | Valor | Motivo |
+| :--- | :--- | :--- |
+| `Location` / `Map Size` | `Arena` / `Tiny (2 player)` | Las `Stone Walls` aíslan la base y dejan una llanura central limpia. |
+| `AI Difficulty` | `Easiest` | `AI` pasiva, sin interrupciones. |
+| `Civilization` | `Huns` | `200` de límite de población desde el inicio sin construir `Houses`. |
+| `Resources` / `Population` | `Infinite` / `200` | Producción sin límites de recursos. |
+| `Starting Age` | `Castle Age` | Todos los edificios militares disponibles desde el primer minuto. |
+| `Game Speed` | `Normal` (`1.7x`) | Velocidad real de `Ranked 1v1`. |
+| `Reveal Map` | `All Visible` | Permite ver el centro y los flancos sin explorar, conservando el vacío negro exterior fuera de los bordes del mapa para la Fase A. |
+
+Pasos previos antes de iniciar el cronómetro de `10:00` minutos reales:
+
+1. Construye con los `Villagers` iniciales `1 Town Center` adicional (total `2 Town Centers`), `2 Barracks`, `3 Archery Ranges`, `2 Stables` y `1 Siege Workshop`.
+2. Al terminar los `3 Archery Ranges`, pulsa `Select all Archery Ranges` + `A` una vez para investigar `Crossbowman` (el inicio en `Castle Age` solo trae investigadas las tecnologías de edades previas).
+3. Fija el `Set Gather Point` inicial: `Select all Town Centers` + `Right Click` en un árbol del bosque interior (`Woodline`); los edificios militares, con `Set Gather Point` (`T`) en el césped abierto justo fuera de la `Gate`.
+4. Inicia un cronómetro externo de `10:00` minutos reales.
+
+#### Fase A: Mano izquierda aislada y encolado ciego (00:00 a 03:00 reales)
+
+**Posición física:** Mueve la cámara al vacío negro fuera del borde del mapa (cero edificios o unidades en pantalla), suelta el ratón apoyando la mano derecha en la mesa y mira exclusivamente la cola global de producción arriba a la izquierda. Prohibido mirar el teclado físico.
+
+Secuencia exacta cada `3-4 s`, con toques sueltos (sin `Shift`, `1` unidad por edificio):
+
+1. `Select all Town Centers` + `Q, Q` (`2` toques sueltos para `2 Town Centers`).
+2. `Select all Archery Ranges` + `Q, Q, Q` (`3` toques sueltos para `3 Archery Ranges`).
+3. `Select all Stables` + `W, W` (`2` toques sueltos de `Knight` para `2 Stables`).
+4. `Select all Siege Workshops` + `W` (`1` toque suelto de `Mangonel`). En la cuadrícula `Definitive` del `Siege Workshop`, `Q` crea `Battering Ram`, `W` crea `Mangonel` y `E` crea `Scorpion`.
+
+**Protocolo al llegar a `200/200` de población** (ocurre hacia el minuto `01:30`): coge el ratón `3 s`, clica en el minimapa fuera de la `Gate`, encuadra la masa acumulada, pulsa `Shift + Delete` (`Delete All Selected Units`), devuelve la cámara al vacío negro, vuelve a soltar el ratón y sigue hasta `03:00`.
+
+#### Fase B: Dos frentes, doble pulsación frente a toque simple y oleadas de refuerzo (03:00 a 07:00 reales)
+
+**Preparación en `03:00` (`25 s`):** Limpia sobrantes con `Shift + Delete` dejando unos `10 Crossbowmen`, `6 Knights` y `2 Mangonels` (`60-80/200` de población). Haz `Double Click` en `Crossbowmen`, pulsa `Ctrl + 1`, pon `D` (`Stand Ground`) y envíalos al centro del mapa. Selecciona los `2 Mangonels`, pulsa `Ctrl + 3` y sitúalos `4` casillas detrás del grupo `1`. Haz `Double Click` en `Knights`, pulsa `Ctrl + 2`, pon `S` (`Defensive Stance`) y envíalos a un flanco lejano (`30-40` casillas del centro, fuera de la pantalla del grupo `1`).
+
+Bucle de 4 pasos de `03:25` a `07:00`:
+
+| Paso | Ejecución |
+| :--- | :--- |
+| **B1: `Set Gather Point` de oleada** | Centra con `1-1`, pulsa `Select all Archery Ranges` + `T` (`Set Gather Point`) y clica `8` casillas detrás de los `Crossbowmen`. Salta con `2-2` al flanco, pulsa `Select all Stables` + `T` y clica `8` casillas detrás de los `Knights`. |
+| **B2: Encolado ciego** | `Select all Archery Ranges` + `Q, Q, Q` y `Select all Stables` + `W, W`, sin meter esos refuerzos en ningún `Control Group` mientras cruzan el mapa. |
+| **B3: Micro mientras viaja la oleada (`20-25 s`)** | Salta con `1-1` al centro y mueve los `Crossbowmen` `3` casillas alternando `Flank Formation` (`V`) y `Line Formation` (`Z`). Pulsa `3` una sola vez (sin doble pulsación, ya están en pantalla) para acompañar con los `Mangonels` sin tirones de cámara. Salta con `2-2` al flanco y mueve los `Knights` con `Patrol` (`Q`). |
+| **B4: Fusión al llegar a pantalla** | Vuelve con `1-1` cuando los `3 Crossbowmen` nuevos estén a `8` casillas detrás. En vueltas impares, intégralos con `Double Click` + `Ctrl + 1` (sobrescritura limpia). En vueltas pares, acerca antes los `Mangonels`, encuadra solo a los `3` recién llegados con caja pequeña y pulsa `Shift + 1` (con `Shift Group Appending` activo en `Options`, pestaña `Game`). Salta con `2-2` y une los `2 Knights` nuevos con `Double Click` + `Ctrl + 2`. Si la población llega a `185/200`, borra `15-20` unidades con `Shift + Delete`. |
+
+#### Fase C: Circuito real con generador automático de Idle Villagers (07:00 a 10:00 reales)
+
+**Ajuste en `07:00` (`10 s`):** Pulsa `H` (`Go to Town Center`), borra unos `25 Villagers` del bosque con `Shift + Delete` y cambia el `Set Gather Point` (`T`) de `Select all Town Centers` a césped vacío sin recursos. Así nacen `2 Idle Villagers` reales en cada ciclo para entrenar su detección.
+
+Circuito continuo de 6 pasos (`07:10 a 10:00`):
+
+| Paso | Tiempo | Ejecución |
+| :--- | :---: | :--- |
+| **C1** | `2,0 s` | `1-1` al centro, mueve los `Crossbowmen` en `Stand Ground` (`D`), un toque a `3` y recoloca los `Mangonels`. |
+| **C2** | `2,0 s` | `2-2` al flanco lejano, orden corta de `Patrol` (`Q`) con los `Knights` en `Defensive Stance` (`S`). |
+| **C3** | `1,0 s` | Sin mover la cámara del flanco, `Select all Town Centers` + `Q, Q`. |
+| **C4** | `1,5 s` | Sin mover la cámara del flanco, `Select all Archery Ranges` + `Q, Q, Q` y `Select all Stables` + `W, W`. |
+| **C5** | `1,5-2,5 s` | Pulsa `Go to Next Idle Villager` (`Period (.)` o `Mouse Button 5`). Si no nació ninguno, la cámara no se mueve y pasas a C6. Si salta a base, pulsa `Shift + Period (.)` (`Select all Idle Villagers`) y haz `Right Click` a un árbol en `< 2 s` sin quedarte mirando cómo caminan. |
+| **C6** | `2,0 s` | Regresa con `1-1` al centro, absorbe la oleada si llegó (`Double Click` + `Ctrl + 1`) y repite. |
+
+#### Criterios medibles de superación
+
+* **Vueltas:** `>= 15` vueltas completas `C1-C6` entre `07:10` y `10:00` (`<= 12 s` por vuelta).
+* **Panel inferior:** `0` clics de ratón en los iconos de unidades del panel inferior en los `10` minutos.
+* **Cámara:** `0` saltos accidentales de cámara a la base en `C3-C4` y `0` saltos a mitad del mapa vacío al pulsar `1-1` o `2-2`.
 * **Error más típico:** Confundir `Go to Archery Range` (`Ctrl + A`) con `Select all Archery Ranges`, arrancando la cámara del frente en cada ciclo.
 
 ---
