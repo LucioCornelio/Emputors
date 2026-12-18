@@ -95,3 +95,17 @@
 .smc .games img { width: 26px; height: 26px; }
 .smc .links a { color: #e8c27a; display: block; padding: 4px 0; word-break: break-all; }
 .smc .err { color: #ff8a7a; font-size: 14px; margin-top: 8px; }
+
+/* between games: game by game list (civ vs civ, winner) */
+.sm-games { position: absolute; top: 640px; left: 50%; transform: translateX(-50%); width: 1000px; display: flex; flex-direction: column; gap: 10px; }
+.sm-grow { display: grid; grid-template-columns: 1fr 180px 1fr; align-items: center; height: 70px; padding: 0 18px; }
+.sm-grow .side { display: flex; align-items: center; gap: 14px; font-family: Cinzel, serif; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
+.sm-grow .side.l { justify-content: flex-end; }
+.sm-grow .side img { width: 50px; height: 50px; border: 2px solid #6b5636; border-radius: 4px; }
+.sm-grow .side.w { color: #fff; }
+.sm-grow .side.w img { border-color: #e8c27a; box-shadow: 0 0 12px rgba(232,194,122,.6); }
+.sm-grow .side.x { color: #7d776c; }
+.sm-grow .side.x img { filter: grayscale(1) brightness(.55); }
+.sm-grow .mid { text-align: center; }
+.sm-grow .gno { font-family: Cinzel, serif; font-weight: 900; font-size: 18px; letter-spacing: 3px; color: #e8c27a; }
+.sm-grow .arrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #ff9a4a; margin-top: 2px; }

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import './showmatch.css';
 import {
-  useShowmatchState, useStreamPage, PLAYERS, DEFAULT_STICKERS, score, matchWinner, civsUsed, civIcon, BEST_OF,
+  useShowmatchState, useStreamPage, PLAYERS, DEFAULT_STICKERS, score, matchWinner, civIcon, BEST_OF,
 } from './showmatchState';
 
 const IMG = (n) => `/stream/showmatch/${n}.webp`;
@@ -142,15 +142,27 @@ function SceneInGame() {
   );
 }
 
-function CivsUsed({ state, side }) {
-  const used = civsUsed(state, side);
+function GamesList({ state }) {
+  const games = state.games || [];
+  if (games.length === 0) return null;
   return (
-    <div className="sm-cu">
-      <div className="lbl">CIVS USADAS · {PLAYERS[side].name}</div>
-      <div className="ic">
-        {used.length === 0 && <div className="none">Ninguna todavía</div>}
-        {used.map((u, i) => <img key={i} src={civIcon(u.civ)} className={u.won ? '' : 'lost'} alt={u.civ} title={u.civ} />)}
-      </div>
+    <div className="sm-games">
+      {games.map((g, i) => (
+        <div className="sm-grow sm-plate" key={i}>
+          <div className={'side l ' + (g.winner === 'r' ? 'w' : 'x')}>
+            <span className="civn">{g.civR}</span>
+            <img src={civIcon(g.civR)} alt="" />
+          </div>
+          <div className="mid">
+            <div className="gno">GAME {i + 1}</div>
+            <div className="arrow">{g.winner === 'r' ? '◀ GANA' : 'GANA ▶'}</div>
+          </div>
+          <div className={'side r ' + (g.winner === 'c' ? 'w' : 'x')}>
+            <img src={civIcon(g.civC)} alt="" />
+            <span className="civn">{g.civC}</span>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -171,10 +183,7 @@ function SceneBreak({ state }) {
         <div className="sm-bignum">{s.c}</div>
         <div className="sm-portrait" style={{ width: 340, height: 420, backgroundImage: `url(${IMG('caronte_win')})` }} />
       </div>
-      <div className="sm-used">
-        <CivsUsed state={state} side="r" />
-        <CivsUsed state={state} side="c" />
-      </div>
+      <GamesList state={state} />
     </>
   );
 }
