@@ -186,11 +186,10 @@ function SceneVictory({ state, forced }) {
   const sticker = state.stickers?.[l] || DEFAULT_STICKERS[l];
   return (
     <>
-      <div className="sm-split">
-        <div className="sm-vwin" style={{ backgroundImage: `url(${IMG(PLAYERS[w].win)})` }} />
-        <div className="sm-vlose" style={{ backgroundImage: `url(${IMG(PLAYERS[l].lose)})` }} />
-      </div>
+      <div className="sm-vwin" style={{ backgroundImage: `url(${IMG(PLAYERS[w].win)})` }} />
+      <div className="sm-vlose" style={{ backgroundImage: `url(${IMG(PLAYERS[l].lose)})` }} />
       <div className="sm-crack" />
+      <div className="sm-slash" />
       <div className="sm-ko">DERROTA</div>
       {sticker && (
         <div className="sm-stickerbox">

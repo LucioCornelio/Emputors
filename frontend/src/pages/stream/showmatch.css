@@ -54,13 +54,14 @@
 .sm-cu .none { color: #8f8a80; font-size: 16px; padding-top: 20px; }
 
 /* victory */
-.sm-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr .85fr; background: #0b0b0d; }
-.sm-vwin { position: relative; background-color: #0b0b0d; background-size: cover; background-position: center 15%; }
-.sm-vwin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.9)), linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 45%); }
-.sm-vlose { position: relative; background-color: #0b0b0d; background-size: cover; background-position: center 15%; filter: saturate(.75) brightness(.85);
-  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
-.sm-crack { position: absolute; top: 0; bottom: 0; right: 0; width: 42.5%; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+.sm-vwin { position: absolute; left: 0; top: 0; width: 1130px; height: 1080px; background-color: #0b0b0d; background-size: cover; background-position: center 15%; }
+.sm-vwin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45)), linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 45%); }
+.sm-vlose { position: absolute; left: 1004px; top: 0; width: 916px; height: 1080px; background-color: #0b0b0d; background-size: cover; background-position: center 15%; filter: saturate(.75) brightness(.85);
+  clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%); }
+.sm-crack { position: absolute; left: 1004px; top: 0; width: 916px; height: 1080px; clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%);
   background: repeating-linear-gradient(115deg, transparent 0 60px, rgba(255,255,255,.06) 60px 62px); }
+.sm-slash { position: absolute; left: 1000px; top: 0; width: 130px; height: 1080px; clip-path: polygon(110px 0, 118px 0, 8px 100%, 0 100%);
+  background: linear-gradient(180deg, #e8c27a, #b3261e 60%, #6b1a14); filter: drop-shadow(0 0 10px rgba(255,90,20,.8)); }
 .sm-ko { position: absolute; right: 60px; top: 40px; font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 120px; color: #b3261e;
   transform: rotate(-8deg); text-shadow: 0 0 30px rgba(200,0,0,.6), 0 6px 0 #000; letter-spacing: 4px; animation: sm-slam .6s cubic-bezier(.2,1.6,.4,1) both .4s; }
 @keyframes sm-slam { from { transform: rotate(-8deg) scale(2.4); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
