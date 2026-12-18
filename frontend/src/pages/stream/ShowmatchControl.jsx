@@ -4,16 +4,8 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../supabaseClient';
 import './showmatch.css';
 import {
-  useShowmatchState, useStreamPage, PLAYERS, score, matchWinner, civsUsed, CIVS, civIcon, DEFAULT_STATE, WINS_NEEDED,
+  useShowmatchState, useStreamPage, PLAYERS, score, matchWinner, civsUsed, CIVS, civIcon, WINS_NEEDED,
 } from './showmatchState';
-
-const SCENES = [
-  ['soon', 'Starting Soon (cuenta atrás)'],
-  ['tape', 'Cara a cara'],
-  ['ingame', 'In Game (placa sobre CaptureAge)'],
-  ['break', 'Entre games'],
-  ['victory', 'Victoria (automática según el marcador)'],
-];
 
 export default function ShowmatchControl() {
   useStreamPage();
@@ -58,8 +50,6 @@ export default function ShowmatchControl() {
   const reset = () => {
     if (window.confirm('¿Borrar todos los games y dejar el marcador a 0-0?')) commit({ ...state, games: [] });
   };
-
-  const origin = window.location.origin;
 
   return (
     <div className="smc">
@@ -107,12 +97,11 @@ export default function ShowmatchControl() {
         <div style={{ fontWeight: 700, marginBottom: 6 }}>Games jugados</div>
         {state.games.length === 0 && <div className="muted">Ninguno todavía.</div>}
         {state.games.map((g, i) => (
-          <div key={i}>
-            <b style={{ width: 70 }}>Game {i + 1}</b>
-            <img src={civIcon(g.civR)} alt="" /> {g.civR}
+          <div key={i} className="grow">
+            <b>G{i + 1}</b>
+            <span className={'civ' + (g.winner === 'r' ? ' won' : '')}><img src={civIcon(g.civR)} alt="" />{g.civR}</span>
             <span className="muted">vs</span>
-            <img src={civIcon(g.civC)} alt="" /> {g.civC}
-            <span style={{ marginLeft: 'auto', fontWeight: 700 }}>{PLAYERS[g.winner].name}</span>
+            <span className={'civ' + (g.winner === 'c' ? ' won' : '')}><img src={civIcon(g.civC)} alt="" />{g.civC}</span>
           </div>
         ))}
         <div className="row" style={{ marginTop: 10 }}>
@@ -122,29 +111,13 @@ export default function ShowmatchControl() {
       </div>
 
       <div className="card">
-        <div style={{ fontWeight: 700, marginBottom: 8 }}>Ajustes</div>
-        <div className="muted">Hora de inicio (cuenta atrás)</div>
+        <div style={{ fontWeight: 700, marginBottom: 8 }}>Hora de inicio (cuenta atrás)</div>
         <div className="row">
           <input type="datetime-local" defaultValue={toLocalInput(state.startAt)} key={state.startAt}
             onBlur={(e) => e.target.value && commit({ ...state, startAt: new Date(e.target.value).toISOString() })} />
         </div>
-        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Ruizk (vacío = Remazo de honor)</div>
-        <input style={{ width: '100%' }} defaultValue={state.stickers?.r || ''} key={'r' + state.stickers?.r}
-          onBlur={(e) => commit({ ...state, stickers: { ...DEFAULT_STATE.stickers, ...state.stickers, r: e.target.value.trim() } })} />
-        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Caronte (vacío = Canelazo de honor)</div>
-        <input style={{ width: '100%' }} defaultValue={state.stickers?.c || ''} key={'c' + state.stickers?.c}
-          onBlur={(e) => commit({ ...state, stickers: { ...DEFAULT_STATE.stickers, ...state.stickers, c: e.target.value.trim() } })} />
       </div>
 
-      <div className="card links">
-        <div style={{ fontWeight: 700, marginBottom: 6 }}>URLs para Streamlabs (Browser Source 1920x1080)</div>
-        {SCENES.map(([k, label]) => (
-          <div key={k} style={{ marginBottom: 6 }}>
-            <div className="muted">{label}</div>
-            <a href={`/stream/showmatch/${k}`} target="_blank" rel="noreferrer">{origin}/stream/showmatch/{k}</a>
-          </div>
-        ))}
-      </div>
       {err && <div className="err">{err}</div>}
     </div>
   );
