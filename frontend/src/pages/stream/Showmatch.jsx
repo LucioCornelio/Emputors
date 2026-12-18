@@ -198,7 +198,18 @@ function SceneVictory({ state, forced }) {
         </div>
       )}
       <div className="sm-champ">
-        <div style={{ fontSize: 70 }}>👑</div>
+        <svg width="120" height="78" viewBox="0 0 120 78" style={{ display: 'block', marginBottom: 6, filter: 'drop-shadow(0 0 14px rgba(255,140,40,.55)) drop-shadow(0 3px 2px rgba(0,0,0,.9))' }}>
+          <defs>
+            <linearGradient id="smCrown" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff3d6" /><stop offset=".45" stopColor="#e8c27a" /><stop offset="1" stopColor="#9a6a2a" />
+            </linearGradient>
+          </defs>
+          <path d="M8 66 L4 18 L32 40 L60 6 L88 40 L116 18 L112 66 Z" fill="url(#smCrown)" stroke="#5a3d17" strokeWidth="2" strokeLinejoin="round" />
+          <rect x="8" y="64" width="104" height="10" rx="2" fill="url(#smCrown)" stroke="#5a3d17" strokeWidth="2" />
+          <circle cx="4" cy="16" r="4" fill="#e8c27a" /><circle cx="60" cy="5" r="5" fill="#e8c27a" /><circle cx="116" cy="16" r="4" fill="#e8c27a" />
+          <circle cx="60" cy="48" r="6" fill="#8e1b14" stroke="#5a3d17" strokeWidth="1.5" />
+          <circle cx="34" cy="54" r="4" fill="#8e1b14" stroke="#5a3d17" strokeWidth="1.5" /><circle cx="86" cy="54" r="4" fill="#8e1b14" stroke="#5a3d17" strokeWidth="1.5" />
+        </svg>
         <div className="n sm-title">{PLAYERS[w].name}</div>
         <div className="t">CAMPEÓN VIGENTE</div>
         <div className="s">{Math.max(s.r, s.c)} - {Math.min(s.r, s.c)} · AL MEJOR DE {BEST_OF} · ARABIA</div>
