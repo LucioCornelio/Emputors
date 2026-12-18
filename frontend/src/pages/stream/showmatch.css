@@ -1,0 +1,94 @@
+/* Show match overlay (Streamlabs browser sources). Design stage 1920x1080, scaled to the window. */
+.sm-root { position: fixed; inset: 0; overflow: hidden; background: transparent; }
+.sm-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  font-family: Inter, 'Segoe UI', sans-serif; color: #eee; line-height: 1.25; text-align: left; }
+.sm-stage * { box-sizing: border-box; }
+.sm-bg { position: absolute; inset: 0; background: url(/stream/showmatch/bg.webp) center/cover; }
+.sm-vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%, rgba(0,0,0,.75) 100%); }
+.sm-dim { position: absolute; inset: 0; }
+.sm-cinzel { font-family: Cinzel, serif; }
+.sm-title { font-family: Cinzel, serif; font-weight: 900; letter-spacing: 4px;
+  background: linear-gradient(180deg, #fff3d6 0%, #e8c27a 45%, #9a6a2a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255,120,40,.45)) drop-shadow(0 4px 2px rgba(0,0,0,.9)); }
+.sm-plate { background: linear-gradient(180deg, rgba(40,36,40,.92), rgba(18,16,20,.94)); border: 2px solid #6b5636;
+  box-shadow: inset 0 0 0 1px rgba(232,194,122,.25), 0 10px 30px rgba(0,0,0,.6); border-radius: 6px; }
+.sm-logo { position: absolute; }
+.sm-tag { font-family: Cinzel, serif; font-weight: 800; letter-spacing: 3px; color: #e8c27a; }
+.sm-gold { color: #e8c27a; }
+
+/* embers */
+.sm-ember { position: absolute; bottom: -20px; width: 4px; height: 4px; border-radius: 50%; background: #ff7a2e;
+  box-shadow: 0 0 8px 2px #ff7a2e; animation: sm-rise linear infinite; opacity: 0; }
+@keyframes sm-rise { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(var(--dx), -1150px); opacity: 0; } }
+
+/* starting soon */
+.sm-ss { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+.sm-ss .sub { font-family: Cinzel, serif; font-weight: 800; font-size: 30px; color: #e9dcc0; letter-spacing: 6px; }
+.sm-versus { display: flex; justify-content: center; align-items: center; gap: 60px; margin-top: 40px; }
+.sm-name { font-family: Cinzel, serif; font-weight: 900; font-size: 64px; letter-spacing: 3px; padding: 10px 40px; }
+.sm-vs { font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 90px; color: #ff9a4a; text-shadow: 0 0 25px rgba(255,90,20,.9); }
+.sm-count { font-family: Cinzel, serif; font-weight: 900; font-size: 110px; color: #fff; text-shadow: 0 0 30px rgba(255,140,60,.6); font-variant-numeric: tabular-nums; }
+.sm-chips { display: flex; gap: 16px; justify-content: center; margin-top: 28px; }
+.sm-chip { font-family: Cinzel, serif; font-weight: 800; font-size: 24px; color: #e9dcc0; padding: 10px 26px; letter-spacing: 2px; }
+
+/* tale of the tape */
+.sm-tape { position: absolute; left: 180px; right: 180px; top: 150px; bottom: 110px; padding: 40px 60px; }
+.sm-tape-head { display: grid; grid-template-columns: 1fr 360px 1fr; align-items: center; margin-bottom: 18px; }
+.sm-tape-row { display: grid; grid-template-columns: 1fr 360px 1fr; align-items: center; height: 58px; border-top: 1px solid rgba(232,194,122,.15); }
+.sm-tape-row .v { font-family: Cinzel, serif; font-weight: 900; font-size: 32px; }
+.sm-tape-row .k { text-align: center; font-weight: 600; letter-spacing: 2px; color: #cdbb95; font-size: 16px; text-transform: uppercase; }
+.sm-hi { color: #fff; text-shadow: 0 0 12px rgba(255,170,80,.7); }
+.sm-lo { color: #8f8a80; }
+.sm-bar { height: 10px; border-radius: 5px; background: #333; overflow: hidden; display: flex; margin-top: 10px; }
+.sm-portrait { border: 3px solid #6b5636; background-size: cover; background-position: center 15%; box-shadow: 0 0 40px rgba(0,0,0,.8); background-color: #0b0b0d; }
+
+/* between games */
+.sm-big { position: absolute; top: 170px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 50px; }
+.sm-bignum { font-family: Cinzel, serif; font-weight: 900; font-size: 180px; color: #fff; text-shadow: 0 0 40px rgba(255,120,40,.7); min-width: 120px; text-align: center; }
+.sm-used { position: absolute; bottom: 150px; left: 0; right: 0; display: flex; justify-content: center; gap: 440px; }
+.sm-cu { text-align: center; width: 340px; }
+.sm-cu .lbl { font-size: 14px; letter-spacing: 3px; color: #cdbb95; margin-bottom: 10px; font-weight: 600; }
+.sm-cu .ic { display: flex; gap: 10px; justify-content: center; min-height: 64px; }
+.sm-cu img { width: 64px; height: 64px; border: 2px solid #6b5636; border-radius: 4px; }
+.sm-cu img.lost { filter: grayscale(1) brightness(.5); }
+.sm-cu .none { color: #8f8a80; font-size: 16px; padding-top: 20px; }
+
+/* victory */
+.sm-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr .85fr; background: #0b0b0d; }
+.sm-vwin { position: relative; background-color: #0b0b0d; background-size: cover; background-position: center 15%; }
+.sm-vwin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.9)), linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0) 45%); }
+.sm-vlose { position: relative; background-color: #0b0b0d; background-size: cover; background-position: center 15%; filter: saturate(.75) brightness(.85);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.sm-crack { position: absolute; top: 0; bottom: 0; right: 0; width: 42.5%; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(115deg, transparent 0 60px, rgba(255,255,255,.06) 60px 62px); }
+.sm-ko { position: absolute; right: 60px; top: 40px; font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 120px; color: #b3261e;
+  transform: rotate(-8deg); text-shadow: 0 0 30px rgba(200,0,0,.6), 0 6px 0 #000; letter-spacing: 4px; animation: sm-slam .6s cubic-bezier(.2,1.6,.4,1) both .4s; }
+@keyframes sm-slam { from { transform: rotate(-8deg) scale(2.4); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+.sm-sticker { position: absolute; right: 50px; top: 580px; width: 300px; height: 300px; object-fit: contain; transform: rotate(12deg);
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.8)); animation: sm-stick .5s cubic-bezier(.2,1.6,.4,1) both 1.1s; }
+@keyframes sm-stick { from { transform: rotate(40deg) scale(3); opacity: 0; } to { transform: rotate(12deg) scale(1); opacity: 1; } }
+.sm-champ { position: absolute; left: 80px; bottom: 90px; }
+.sm-champ .n { font-size: 120px; line-height: 1; }
+.sm-champ .t { font-family: Cinzel, serif; font-weight: 800; font-size: 38px; color: #e8c27a; letter-spacing: 6px; margin-top: 10px; }
+.sm-champ .s { font-size: 26px; color: #e9dcc0; margin-top: 14px; letter-spacing: 2px; }
+
+/* in game plate */
+.sm-ig { position: absolute; left: 18px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 10px; }
+
+/* control panel */
+.smc, .smc * { box-sizing: border-box; }
+.smc { text-align: left; line-height: 1.35; min-height: 100vh; background: #121318; color: #eee; font-family: Inter, 'Segoe UI', sans-serif; padding: 16px; max-width: 760px; margin: 0 auto; }
+.smc h1 { font-family: Cinzel, serif; color: #e8c27a; font-size: 26px; margin: 4px 0 2px; }
+.smc .muted { color: #8f8a80; font-size: 13px; }
+.smc .card { background: #1c1d24; border: 1px solid #3a3326; border-radius: 10px; padding: 14px; margin-top: 14px; }
+.smc .score { line-height: 1.1; white-space: nowrap; font-size: 24px !important; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: Cinzel, serif; font-weight: 900; font-size: 34px; }
+.smc .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.smc select, .smc input { background: #0f1014; color: #eee; border: 1px solid #3a3326; border-radius: 6px; padding: 10px; font-size: 16px; }
+.smc button { border: 0; border-radius: 8px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.smc .win-r { background: #2f5fb8; color: #fff; flex: 1; }
+.smc .win-c { background: #a8322a; color: #fff; flex: 1; }
+.smc .ghost { background: #2a2b33; color: #ddd; }
+.smc .games div { padding: 6px 0; border-top: 1px solid #2a2b33; display: flex; gap: 10px; align-items: center; }
+.smc .games img { width: 26px; height: 26px; }
+.smc .links a { color: #e8c27a; display: block; padding: 4px 0; word-break: break-all; }
+.smc .err { color: #ff8a7a; font-size: 14px; margin-top: 8px; }

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Leat11Draft from './pages/Leat11Draft';
 import AdvancedSearch from './pages/AdvancedSearch';
@@ -10,6 +10,8 @@ import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import CurrentEvent from './pages/CurrentEvent'; 
 import GuidePage from './pages/academy/GuidePage';
 import { useScrollMemory } from './scrollMemory';
+import Showmatch from './pages/stream/Showmatch';
+import ShowmatchControl from './pages/stream/ShowmatchControl';
 
 // F5 keeps the scroll position (see scrollMemory.js); needs the router, so it lives inside it
 const ScrollMemory = () => { useScrollMemory(); return null; };
@@ -22,10 +24,25 @@ const HallOfFame = () => <div style={{ padding: '3rem', color: '#fff', textAlign
 const Roster = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>⚔️ Clan Roster</h2><p>Member list in development...</p></div>;
 const About = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>🛡️ About</h2><p>Philosophy and Rules...</p></div>;
 
+// Stream overlays (/stream/...) render alone: no navbar, transparent background for Streamlabs
+function StreamOrSite({ children }) {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/stream/')) {
+    return (
+      <Routes>
+        <Route path="/stream/showmatch/control" element={<ShowmatchControl />} />
+        <Route path="/stream/showmatch/:scene" element={<Showmatch />} />
+      </Routes>
+    );
+  }
+  return children;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <ScrollMemory />
+      <StreamOrSite>
       <div style={{ minHeight: '100vh', backgroundColor: '#161920', fontFamily: 'Segoe UI, sans-serif' }}>
         <Navbar />
         <Routes>
@@ -53,6 +70,7 @@ function App() {
           <Route path="/admin/draft-plan-creator" element={<DraftPlanCreator />} />
         </Routes>
       </div>
+      </StreamOrSite>
     </BrowserRouter>
   );
 }

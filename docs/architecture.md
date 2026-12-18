@@ -29,6 +29,8 @@ Website of the Emputors clan (Age of Empires II). Owner and only maintainer: Jav
 | Clan > Roster | `/clan/roster` | inline in `App.jsx` | Placeholder | |
 | Clan > About | `/clan/about` | inline in `App.jsx` | Placeholder | |
 | (admin) | `/admin/creator` | `pages/admin/BuildOrderCreator.jsx` | Build order editor (upsert, soft delete with `is_deleted`) | `build_orders` |
+| (stream, no menu) | `/stream/showmatch/{soon,tape,ingame,break,victory}` | `pages/stream/Showmatch.jsx` | Streamlabs overlay scenes for the Ruizk vs Caronte show match (Dec 2026): 1920x1080 stage scaled to the window, transparent background, no navbar, noindex. Text in Spanish (stream audience). Images in `public/stream/showmatch/`. | `showmatch_state` |
+| (stream, admin) | `/stream/showmatch/control` | `pages/stream/ShowmatchControl.jsx` | Control panel: record each game (winner + civs, no repeat civs), undo, start time, defeat stickers, scene URLs. Overlays update live (Realtime + 5 s polling). | `showmatch_state` |
 | (admin) | `/admin/draft-plan-creator` | `pages/admin/DraftPlanCreator.jsx` | CW7 draft plan editor: per map, up to 3 roles with ordered civ priorities and essentials | `cw7_draft_plans` |
 
 Shared: `components/Navbar.jsx` (menu, Discord login; on phones, up to 640px, it becomes a logo + menu button with the links in a panel; sticky bar that hides while scrolling down and slides back in on scroll up, stays shown while a dropdown or the phone menu is open; it writes `--nav-h` on `<html>` (its height while shown, 0 while hidden) so sticky parts of pages use `top: var(--nav-h)`; page jumps such as index links dispatch `window` event `nav:hide` so the bar does not cover the target), `scrollMemory.js` (F5 keeps the scroll position on every page: saved per path + query in sessionStorage, restored after a reload while late content loads, until the user scrolls; after a reload it wins over the section hash the page was loaded with, a fresh shared link with a hash still opens that section), `useNarrow.js` (hook for that 640px phone breakpoint: mobile-only layout changes hang from it so desktop stays untouched; used by Navbar and BuildOrderDetail, where step rows put the resource counters on a second line and Game Mode hides the page arrows), `data/iconPaths.js` (`ICON_MAP` + `iconPath()`), `data/aoeIcons.json` (game name to `/aoe/...` icon path).
@@ -44,6 +46,7 @@ Shared: `components/Navbar.jsx` (menu, Discord login; on phones, up to 640px, it
 | `cw7_rival_drafts` | 3 | Rival drafts loaded from aoe2cm: `rival_name`, `draft_id`, `rival_side`, `events`, `turns`. |
 | `cw7_civ_scenarios` | 0 | Civ Planner and Map Draft matches: `match_name`, `rival_name`, `mode`, `match_date`, `scenarios` (jsonb), `role_edits` (jsonb), `map_draft` (jsonb, Map Draft setup; added 18 Nov 2026, backup `backup.cw7_civ_scenarios_20261118`). |
 | `cw7_rival_profiles` | 1 | `rival_name` (key), `team_name`, `map_stats` (civs played per map). |
+| `showmatch_state` | 1 | Stream overlay state: `id` (match key, e.g. `ruizk-caronte-2026`), `state` (jsonb: `startAt`, `games` [{winner r/c, civR, civC}], `stickers` {r, c}), `updated_at`. In the `supabase_realtime` publication. Created 18 Dec 2026. |
 | `backup.*` | | Copies taken before data migrations (schema not exposed to the API). |
 
 ### Permissions (RLS) and roles
@@ -62,6 +65,7 @@ Applied 12 Nov 2026 (`docs/sql/2026-11-12-rls-by-role.sql`, backups in `backup.*
 | `cw7_rival_profiles` | members | insert/update members |
 | `match_results` | public | insert: admin or a player of either team (`leat11_team_members`); update/delete: admin |
 | `leat11_team_members` | public | admin |
+| `showmatch_state` | public | insert/update admin (no DELETE) |
 
 - TRUNCATE, REFERENCES and TRIGGER revoked from `anon` and `authenticated` on these tables (TRUNCATE ignores RLS).
 - The interface still reads the role with `user_metadata` for display only; real protection is the RLS above. The CW7 page calls `rpc('current_clan_role')` to show "Log in to see the plans" to visitors.
