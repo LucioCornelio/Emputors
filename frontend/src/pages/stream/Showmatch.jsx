@@ -192,7 +192,12 @@ function SceneVictory({ state, forced }) {
       </div>
       <div className="sm-crack" />
       <div className="sm-ko">DERROTA</div>
-      {sticker && <img className="sm-sticker" src={sticker} alt="" />}
+      {sticker && (
+        <div className="sm-stickerbox">
+          <div className="sm-unlock">NEW STICKER UNLOCKED!</div>
+          <img className="sm-sticker" src={sticker} alt="" />
+        </div>
+      )}
       <div className="sm-champ">
         <div style={{ fontSize: 70 }}>👑</div>
         <div className="n sm-title">{PLAYERS[w].name}</div>
