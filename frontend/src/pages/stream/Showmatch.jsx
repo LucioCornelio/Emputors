@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import './showmatch.css';
 import {
-  useShowmatchState, useStreamPage, PLAYERS, score, matchWinner, civsUsed, civIcon, BEST_OF,
+  useShowmatchState, useStreamPage, PLAYERS, DEFAULT_STICKERS, score, matchWinner, civsUsed, civIcon, BEST_OF,
 } from './showmatchState';
 
 const IMG = (n) => `/stream/showmatch/${n}.webp`;
@@ -183,7 +183,7 @@ function SceneVictory({ state, forced }) {
   const s = score(state);
   const w = forced || matchWinner(state) || (s.c > s.r ? 'c' : 'r');
   const l = w === 'r' ? 'c' : 'r';
-  const sticker = state.stickers?.[l];
+  const sticker = state.stickers?.[l] || DEFAULT_STICKERS[l];
   return (
     <>
       <div className="sm-split">
@@ -199,7 +199,7 @@ function SceneVictory({ state, forced }) {
         <div className="t">CAMPEÓN VIGENTE</div>
         <div className="s">{Math.max(s.r, s.c)} - {Math.min(s.r, s.c)} · AL MEJOR DE {BEST_OF} · ARABIA</div>
       </div>
-      <Logo style={{ right: 40, bottom: 30, width: 110 }} />
+      <Logo style={{ left: 40, top: 30, width: 110 }} />
     </>
   );
 }

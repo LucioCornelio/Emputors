@@ -14,6 +14,12 @@ export const PLAYERS = {
 };
 
 export const BEST_OF = 5;
+
+// Built-in stickers made by Javier, keyed by the loser: Remazo (Caronte wins), Canelazo (Ruizk wins)
+export const DEFAULT_STICKERS = {
+  r: '/stream/showmatch/sticker_remazo.webp',
+  c: '/stream/showmatch/sticker_canelazo.webp',
+};
 export const WINS_NEEDED = 3;
 
 export const DEFAULT_STATE = {
@@ -21,7 +27,7 @@ export const DEFAULT_STATE = {
   startAt: '2026-12-19T21:30:00+01:00',
   // finished games: { winner: 'r' | 'c', civR, civC }
   games: [],
-  // stickers shown on the defeat screen (URL of an image), per loser
+  // stickers shown on the defeat screen (URL of an image), per loser; empty = built-in sticker
   stickers: { r: '', c: '' },
 };
 

@@ -128,10 +128,10 @@ export default function ShowmatchControl() {
           <input type="datetime-local" defaultValue={toLocalInput(state.startAt)} key={state.startAt}
             onBlur={(e) => e.target.value && commit({ ...state, startAt: new Date(e.target.value).toISOString() })} />
         </div>
-        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Ruizk (URL de imagen)</div>
+        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Ruizk (vacío = Remazo de honor)</div>
         <input style={{ width: '100%' }} defaultValue={state.stickers?.r || ''} key={'r' + state.stickers?.r}
           onBlur={(e) => commit({ ...state, stickers: { ...DEFAULT_STATE.stickers, ...state.stickers, r: e.target.value.trim() } })} />
-        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Caronte (URL de imagen)</div>
+        <div className="muted" style={{ marginTop: 10 }}>Sticker si pierde Caronte (vacío = Canelazo de honor)</div>
         <input style={{ width: '100%' }} defaultValue={state.stickers?.c || ''} key={'c' + state.stickers?.c}
           onBlur={(e) => commit({ ...state, stickers: { ...DEFAULT_STATE.stickers, ...state.stickers, c: e.target.value.trim() } })} />
       </div>
