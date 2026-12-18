@@ -226,15 +226,15 @@ Protocolo operativo completo en cuatro fases: montaje previo con el cronómetro 
 | :--- | :--- | :--- |
 | `Location` / `Map Size` | `Arena` / `Tiny (2 player)` | Las `Stone Walls` aíslan la base y dejan una llanura central limpia. |
 | `AI Difficulty` | `Easiest` | `AI` pasiva, sin interrupciones. |
-| `Civilization` | `Huns` | `200` de límite de población desde el inicio sin construir `Houses`. |
-| `Resources` / `Population` | `Infinite` / `200` | Producción sin límites de recursos. |
+| `Civilization` | `Huns` | No necesitan `Houses`: empiezan con el máximo de población fijado en el lobby (`500` con el ajuste de abajo), así que nunca te atascas por población en los `10` minutos de la rutina. |
+| `Resources` / `Population` | `Infinite` / `500` | Producción sin límites de recursos ni de población. |
 | `Starting Age` | `Castle Age` | Todos los edificios militares disponibles desde el primer minuto. |
 | `Game Speed` | `Normal` (`1.7x`) | Velocidad real de `Ranked 1v1`. |
 | `Reveal Map` | `All Visible` | Permite ver el centro y los flancos sin explorar, conservando el vacío negro exterior fuera de los bordes del mapa para la Fase A. |
 
 Pasos previos antes de iniciar el cronómetro de `10:00` minutos reales:
 
-1. Construye con los `Villagers` iniciales `1 Town Center` adicional (total `2 Town Centers`), `2 Barracks`, `3 Archery Ranges`, `2 Stables` y `1 Siege Workshop`.
+1. Construye con los `Villagers` iniciales la estructura `3/3/3/3`: `2 Town Centers` adicionales (total `3 Town Centers`), `3 Archery Ranges`, `3 Stables` y `3 Siege Workshops`, más `2 Barracks`. Cada edificio admite como máximo `15` unidades en cola: con un solo `Siege Workshop`, la cola de `Mangonel` se llenaría en menos de `1` minuto de repetición.
 2. Al terminar los `3 Archery Ranges`, pulsa `Select all Archery Ranges` + `A` una vez para investigar `Crossbowman` (el inicio en `Castle Age` solo trae investigadas las tecnologías de edades previas).
 3. Fija el `Set Gather Point` inicial: `Select all Town Centers` + `Right Click` en un árbol del bosque interior (`Woodline`); los edificios militares, con `Set Gather Point` (`T`) en el césped abierto justo fuera de la `Gate`.
 4. Inicia un cronómetro externo de `10:00` minutos reales.
@@ -243,14 +243,12 @@ Pasos previos antes de iniciar el cronómetro de `10:00` minutos reales:
 
 **Posición física:** Mueve la cámara al vacío negro fuera del borde del mapa (cero edificios o unidades en pantalla), suelta el ratón apoyando la mano derecha en la mesa y mira exclusivamente la cola global de producción arriba a la izquierda. Prohibido mirar el teclado físico.
 
-Secuencia exacta cada `3-4 s`, con toques sueltos (sin `Shift`, `1` unidad por edificio):
+Cadencia objetivo: `1` ciclo completo cada `3 s` reales (`~60` ciclos en los `3:00` minutos reales), sin machacar teclas a ciegas. Así no llenas el tope de `45` huecos de cola (`15` x `3` edificios) de los `Siege Workshops` y entrenas el mismo ritmo limpio que usarás en el Drill 1. Cada ciclo, con toques sueltos (sin `Shift`, `1` unidad por edificio):
 
-1. `Select all Town Centers` + `Q, Q` (`2` toques sueltos para `2 Town Centers`).
+1. `Select all Town Centers` + `Q, Q, Q` (`3` toques sueltos para `3 Town Centers`).
 2. `Select all Archery Ranges` + `Q, Q, Q` (`3` toques sueltos para `3 Archery Ranges`).
-3. `Select all Stables` + `W, W` (`2` toques sueltos de `Knight` para `2 Stables`).
-4. `Select all Siege Workshops` + `W` (`1` toque suelto de `Mangonel`). En la cuadrícula `Definitive` del `Siege Workshop`, `Q` crea `Battering Ram`, `W` crea `Mangonel` y `E` crea `Scorpion`.
-
-**Protocolo al llegar a `200/200` de población** (ocurre hacia el minuto `01:30`): coge el ratón `3 s`, clica en el minimapa fuera de la `Gate`, encuadra la masa acumulada, pulsa `Shift + Delete` (`Delete All Selected Units`), devuelve la cámara al vacío negro, vuelve a soltar el ratón y sigue hasta `03:00`.
+3. `Select all Stables` + `W, W, W` (`3` toques sueltos de `Knight` para `3 Stables`).
+4. `Select all Siege Workshops` + `W, W, W` (`3` toques sueltos de `Mangonel` para `3 Siege Workshops`). En la cuadrícula `Definitive` del `Siege Workshop`, `Q` crea `Battering Ram`, `W` crea `Mangonel` y `E` crea `Scorpion`.
 
 #### Fase B: Dos frentes, doble pulsación frente a toque simple y oleadas de refuerzo (03:00 a 07:00 reales)
 
