@@ -7,7 +7,7 @@
 //   bestOf, maps, rules, casters, vod (YouTube url, '' = pending)
 //   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value]
 //   stickers    sticker shown for each player after losing (index = player)
-//   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or '') }
+//   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or ''), vodAt (start of the game in the VOD, 'h:mm:ss' or 'mm:ss') }
 //   stateId     row of showmatch_state (stream overlay) that drives the LIVE score while the match is on
 const IMG = '/stream/showmatch/';
 
@@ -24,7 +24,7 @@ export const SHOW_MATCHES = [
     maps: ['Arabia'],
     rules: ['Best of 5: first to 3 wins takes the match.', 'Arabia on every game.', 'No repeat civs: each player can use a civ only once.'],
     casters: ['LucioCornelio'],
-    vod: '',
+    vod: 'https://youtube.com/live/H7laGc3bnrk',
     banner: IMG + 'bg.webp',
     stickers: [IMG + 'sticker_remazo.webp', IMG + 'sticker_canelazo.webp'],
     tapeSource: 'AoE Buddy comparison, last 20 ranked 1v1 games (18 Dec 2026)',
@@ -40,9 +40,9 @@ export const SHOW_MATCHES = [
       ['Map control', 1728, 1064],
     ],
     games: [
-      { map: 'Arabia', civs: ['Khitans', 'Persians'], winner: 1, duration: '' },
-      { map: 'Arabia', civs: ['Magyars', 'Japanese'], winner: 1, duration: '' },
-      { map: 'Arabia', civs: ['Mayans', 'Celts'], winner: 1, duration: '' },
+      { map: 'Arabia', civs: ['Khitans', 'Persians'], winner: 1, duration: '', vodAt: '11:07' },
+      { map: 'Arabia', civs: ['Magyars', 'Japanese'], winner: 1, duration: '', vodAt: '55:08' },
+      { map: 'Arabia', civs: ['Mayans', 'Celts'], winner: 1, duration: '', vodAt: '1:29:47' },
     ],
     stateId: 'ruizk-caronte-2026',
   },

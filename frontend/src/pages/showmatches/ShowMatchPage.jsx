@@ -133,6 +133,8 @@ function Result({ m }) {
   const upset = m.players[w].odds < m.players[l].odds;
   const civsOf = (i) => m.games.map((g) => ({ civ: g.civs[i], won: g.winner === i }));
   const hasTime = m.games.some((g) => g.duration);
+  const hasVodAt = yt && m.games.some((g) => g.vodAt);
+  const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
   return (
     <>
       <div className="rhero" style={{ backgroundImage: `url(${m.banner})` }}>
@@ -156,7 +158,7 @@ function Result({ m }) {
             <h2>Games</h2>
             <div className="note">Winner in bold</div>
             <div className="tscroll"><table className="games">
-              <thead><tr><th>#</th><th>Map</th><th>{m.players[0].name}</th><th>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}</tr></thead>
+              <thead><tr><th>#</th><th>Map</th><th>{m.players[0].name}</th><th>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}{hasVodAt && <th>Watch</th>}</tr></thead>
               <tbody>
                 {m.games.map((g, i) => (
                   <tr key={i}>
@@ -165,6 +167,7 @@ function Result({ m }) {
                     {[0, 1].map((k) => <td key={k}><span className={'civ ' + (g.winner === k ? 'w' : 'l')}><img src={civIcon(g.civs[k])} alt="" />{g.civs[k]}</span></td>)}
                     <td><span className="wtag" style={{ color: P_COLORS[g.winner] }}>{m.players[g.winner].name}</span></td>
                     {hasTime && <td>{g.duration || '-'}</td>}
+                    {hasVodAt && <td>{g.vodAt ? <a className="lk" href={`https://www.youtube.com/watch?v=${yt}&t=${secs(g.vodAt)}s`} target="_blank" rel="noreferrer" style={{ whiteSpace: 'nowrap' }} title="Watch this game on YouTube">{g.vodAt}</a> : '-'}</td>}
                   </tr>
                 ))}
               </tbody>
