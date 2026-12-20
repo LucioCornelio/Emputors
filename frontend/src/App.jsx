@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Leat11Draft from './pages/Leat11Draft';
 import AdvancedSearch from './pages/AdvancedSearch';
@@ -12,6 +12,9 @@ import GuidePage from './pages/academy/GuidePage';
 import { useScrollMemory } from './scrollMemory';
 import Showmatch from './pages/stream/Showmatch';
 import ShowmatchControl from './pages/stream/ShowmatchControl';
+import ShowMatches from './pages/showmatches/ShowMatches';
+import ShowMatchPage from './pages/showmatches/ShowMatchPage';
+import { EmputorsCups, ClanParticipations, HallOfFame } from './pages/showmatches/TournamentPages';
 
 // F5 keeps the scroll position (see scrollMemory.js); needs the router, so it lives inside it
 const ScrollMemory = () => { useScrollMemory(); return null; };
@@ -19,8 +22,6 @@ const ScrollMemory = () => { useScrollMemory(); return null; };
 // 1. Clan Wars VII import
 import ClanWarsVII from './pages/ClanWarsVII'; 
 
-const PastEvents = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>📚 Past Events</h2><p>Tournament archive in development...</p></div>;
-const HallOfFame = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>🏅 Hall of Fame</h2><p>Hall of Fame in development...</p></div>;
 const Roster = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>⚔️ Clan Roster</h2><p>Member list in development...</p></div>;
 const About = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>🛡️ About</h2><p>Philosophy and Rules...</p></div>;
 
@@ -60,8 +61,14 @@ function App() {
           
           {/* Tournament routes */}
           <Route path="/tournaments/current" element={<CurrentEvent />} />
-          <Route path="/tournaments/past-events" element={<PastEvents />} />
+          <Route path="/tournaments/cups" element={<EmputorsCups />} />
+          <Route path="/tournaments/participations" element={<ClanParticipations />} />
+          <Route path="/tournaments/past-events" element={<Navigate to="/tournaments/participations" replace />} />
           <Route path="/tournaments/hall-of-fame" element={<HallOfFame />} />
+
+          {/* Show matches (register in content/showmatches.js) */}
+          <Route path="/show-matches" element={<ShowMatches />} />
+          <Route path="/show-matches/:matchId" element={<ShowMatchPage />} />
           
           {/* Clan routes */}
           <Route path="/clan/roster" element={<Roster />} />

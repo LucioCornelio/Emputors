@@ -1,0 +1,106 @@
+// Register of Emputors show matches (past and upcoming). Every show match page reads from here.
+// To add a show match: append an entry (newest last). Fields:
+//   id          url slug (/show-matches/<id>)
+//   number      running number of the show match
+//   startAt     ISO date and time with the Madrid offset
+//   players     [p1, p2]: { name, handle, elo, odds (AoE Buddy % before the match), win, lose (portraits) }
+//   bestOf, maps, rules, title (true = the title holder is decided here), casters, vod (YouTube url, '' = pending)
+//   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value]
+//   stickers    sticker shown for each player after losing (index = player)
+//   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or '') }
+//   stateId     row of showmatch_state (stream overlay) that drives the LIVE score while the match is on
+const IMG = '/stream/showmatch/';
+
+export const SHOW_MATCHES = [
+  {
+    id: 'ruizk-vs-caronte-2026',
+    number: 1,
+    startAt: '2026-12-19T21:30:00+01:00',
+    players: [
+      { name: 'Ruizk', handle: 'ruizcanela', elo: 1367, odds: 65, win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp' },
+      { name: 'Caronte', handle: 'Caronte', elo: 1186, odds: 35, win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp' },
+    ],
+    bestOf: 5,
+    maps: ['Arabia'],
+    rules: ['Best of 5: first to 3 wins takes the match.', 'Arabia on every game.', 'No repeat civs: each player can use a civ only once.', 'The winner holds the title until the next challenge.'],
+    title: true,
+    casters: ['LucioCornelio'],
+    vod: '',
+    banner: IMG + 'bg.webp',
+    stickers: [IMG + 'sticker_remazo.webp', IMG + 'sticker_canelazo.webp'],
+    tapeSource: 'AoE Buddy comparison, last 20 ranked 1v1 games (18 Dec 2026)',
+    tape: [
+      ['Elo 1v1 ranked', 1367, 1186],
+      ['Gameplay Elo', 1258, 1147],
+      ['Macro', 1106, 1149],
+      ['Economy', 1302, 1348],
+      ['Micro', 1226, 1097],
+      ['Speed', 1316, 1051],
+      ['Army control', 1327, 1391],
+      ['Multitasking', 1508, 1113],
+      ['Map control', 1728, 1064],
+    ],
+    games: [
+      { map: 'Arabia', civs: ['Khitans', 'Persians'], winner: 1, duration: '' },
+      { map: 'Arabia', civs: ['Magyars', 'Japanese'], winner: 1, duration: '' },
+      { map: 'Arabia', civs: ['Mayans', 'Celts'], winner: 1, duration: '' },
+    ],
+    stateId: 'ruizk-caronte-2026',
+  },
+];
+
+export const winsNeeded = (m) => Math.floor(m.bestOf / 2) + 1;
+
+export function scoreOf(m, games = m.games) {
+  const s = [0, 0];
+  for (const g of games) if (g.winner === 0 || g.winner === 1) s[g.winner] += 1;
+  return s;
+}
+
+export function winnerOf(m, games = m.games) {
+  const s = scoreOf(m, games);
+  const need = winsNeeded(m);
+  if (s[0] >= need) return 0;
+  if (s[1] >= need) return 1;
+  return null;
+}
+
+// upcoming: before start and no result; live: started, no winner yet; finished: a player reached the wins needed
+export function statusOf(m, now = Date.now()) {
+  if (winnerOf(m) !== null) return 'finished';
+  return now >= new Date(m.startAt).getTime() ? 'live' : 'upcoming';
+}
+
+// Current title holder: walk the finished title matches in order. A holder who wins again counts a defence.
+export function titleHolder(list = SHOW_MATCHES) {
+  const done = list.filter((m) => m.title && winnerOf(m) !== null).sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
+  let cur = null;
+  for (const m of done) {
+    const p = m.players[winnerOf(m)];
+    if (cur && cur.player.name === p.name) cur.defences += 1;
+    else cur = { player: p, since: m.startAt, defences: 0, match: m };
+  }
+  return cur;
+}
+
+// Series and games won and lost per player
+export function playerRecords(list = SHOW_MATCHES) {
+  const rec = {};
+  for (const m of list) {
+    const w = winnerOf(m);
+    if (w === null) continue;
+    const s = scoreOf(m);
+    m.players.forEach((p, i) => {
+      const r = (rec[p.name] ||= { name: p.name, w: 0, l: 0, gw: 0, gl: 0 });
+      if (w === i) r.w += 1; else r.l += 1;
+      r.gw += s[i];
+      r.gl += s[1 - i];
+    });
+  }
+  return Object.values(rec).sort((a, b) => b.w - a.w || a.l - b.l || b.gw - a.gw);
+}
+
+export const fmtDate = (iso, opts = {}) =>
+  new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', ...opts });
+export const fmtTime = (iso) =>
+  new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
