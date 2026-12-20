@@ -184,3 +184,4 @@
 .smx .h2hsum small { color:var(--dim); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
 .smx .h2hrow { display:grid; grid-template-columns:100px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-top:1px solid #23262e; font-size:13.5px; }
 .smx a.h2hrow:hover { background:#1f2129; }
+.smx .pimg { position:absolute; inset:0; background-size:cover; background-position:inherit; }

@@ -1,4 +1,17 @@
+import { mirrored } from '../../content/showmatches';
+
 // Small shared pieces of the show match pages
+
+// Portrait in its frame (the frame keeps the fade mask); the image is mirrored when it would look outwards.
+// side: 0 = left, 1 = right
+export function Portrait({ className, player, kind = 'win', side }) {
+  return (
+    <div className={className}>
+      <i className="pimg" style={{ backgroundImage: `url(${player[kind]})`, transform: mirrored(player, side) ? 'scaleX(-1)' : undefined }} />
+    </div>
+  );
+}
+
 export function Countdown({ to, now }) {
   const left = Math.max(0, new Date(to).getTime() - now);
   const parts = [

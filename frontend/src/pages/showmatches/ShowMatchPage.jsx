@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, fmtDate, fmtTime } from '../../content/showmatches';
-import { useCinzel, useNow, useLiveGames, civIcon, mapImg, youtubeId } from './common';
-import { Countdown, Crown } from './parts';
+import { useCinzel, useNow, useLiveGames, civIcon, youtubeId } from './common';
+import { Countdown, Crown, Portrait } from './parts';
 import './showmatches.css';
 
 const P_COLORS = ['#6f9bf0', '#e0675a'];
@@ -71,15 +71,15 @@ function Preview({ m, now, live, liveGames }) {
   return (
     <>
       <div className="hero" style={{ backgroundImage: `url(${m.banner})` }}>
-        <div className="por l" style={{ backgroundImage: `url(${a.win})` }} />
-        <div className="por r" style={{ backgroundImage: `url(${b.win})` }} />
+        <Portrait className="por l" player={a} side={0} />
+        <Portrait className="por r" player={b} side={1} />
         <div className="mid">
           <img className="logo" src="/stream/showmatch/logo.webp" alt="Emputors" />
           <div className="tag">AOE2 SHOW MATCH</div>
           <div className="names">
-            <div className="nm"><div className="n">{a.name}</div><div className="h">{a.handle} · {a.elo} Elo</div></div>
+            <div className="nm"><div className="n">{a.name}</div><div className="h">{[a.handle, a.elo && `${a.elo} Elo`].filter(Boolean).join(' · ')}</div></div>
             <div className="vsb">VS</div>
-            <div className="nm"><div className="n">{b.name}</div><div className="h">{b.handle} · {b.elo} Elo</div></div>
+            <div className="nm"><div className="n">{b.name}</div><div className="h">{[b.handle, b.elo && `${b.elo} Elo`].filter(Boolean).join(' · ')}</div></div>
           </div>
           {!live && <Countdown to={m.startAt} now={now} />}
           {m.vod && <div className="btns" style={{ marginTop: live ? 20 : 0 }}><a className="btn ytb" href={m.vod} target="_blank" rel="noreferrer">Watch on YouTube</a></div>}
@@ -94,7 +94,7 @@ function Preview({ m, now, live, liveGames }) {
       )}
       <div className="strip">
         <div><small>Date</small><b>{fmtDate(m.startAt)}</b></div>
-        <div><small>Start</small><b>{fmtTime(m.startAt)} (Madrid)</b></div>
+        <div><small>Start</small><b>{fmtTime(m.startAt) ? `${fmtTime(m.startAt)} (Madrid)` : 'To be confirmed'}</b></div>
         <div><small>Format</small><b>Best of {m.bestOf}</b></div>
         <div><small>Map</small><b>{m.maps.join(', ')}{m.maps.length === 1 ? ' only' : ''}</b></div>
         <div><small>Stream</small><b>YouTube</b></div>
@@ -102,12 +102,14 @@ function Preview({ m, now, live, liveGames }) {
       <div className="cols">
         <div>{m.tape?.length > 0 && <Tape m={m} />}</div>
         <div>
-          <div className="box">
-            <h2>Win probability</h2>
-            <div className="note">AoE Buddy estimate</div>
-            <div className="prob"><span style={{ color: P_COLORS[0] }}>{a.odds}%</span><span style={{ color: P_COLORS[1] }}>{b.odds}%</span></div>
-            <div className="pbar"><i style={{ width: `${a.odds}%`, background: '#3b6fd1' }} /><i style={{ width: `${b.odds}%`, background: '#c0392b' }} /></div>
-          </div>
+          {a.odds != null && (
+            <div className="box">
+              <h2>Win probability</h2>
+              <div className="note">AoE Buddy estimate</div>
+              <div className="prob"><span style={{ color: P_COLORS[0] }}>{a.odds}%</span><span style={{ color: P_COLORS[1] }}>{b.odds}%</span></div>
+              <div className="pbar"><i style={{ width: `${a.odds}%`, background: '#3b6fd1' }} /><i style={{ width: `${b.odds}%`, background: '#c0392b' }} /></div>
+            </div>
+          )}
           <HeadToHead m={m} />
           <div className="box">
             <h2>Rules</h2>
@@ -138,8 +140,8 @@ function Result({ m }) {
   return (
     <>
       <div className="rhero" style={{ backgroundImage: `url(${m.banner})` }}>
-        <div className="win" style={{ backgroundImage: `url(${m.players[w].win})` }} />
-        <div className="lose" style={{ backgroundImage: `url(${m.players[l].lose})` }} />
+        <Portrait className="win" player={m.players[w]} side={0} />
+        <Portrait className="lose" player={m.players[l]} kind="lose" side={1} />
         <div className="mid">
           <Crown />
           <div className="tag" style={{ margin: '8px 0 6px' }}>WINNER</div>
@@ -147,7 +149,7 @@ function Result({ m }) {
           <div className="final">{s[w]}<em>:</em>{s[l]}</div>
           <div className="fnames"><span>{m.players[w].name}</span><span>{m.players[l].name}</span></div>
           <div className="meta" style={{ marginTop: 14 }}>
-            {fmtDate(m.startAt, { weekday: undefined })} · Best of {m.bestOf} · {m.maps.join(', ')}{upset ? ` · Upset (${m.players[w].odds}% odds)` : ''}
+            {fmtDate(m.startAt, { weekday: undefined })} · Best of {m.bestOf} · {m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ')}{upset ? ` · Upset (${m.players[w].odds}% odds)` : ''}
           </div>
         </div>
         {m.stickers?.[l] && <div className="stk"><img src={m.stickers[l]} alt="" /><small>NEW STICKER UNLOCKED</small></div>}
@@ -163,7 +165,7 @@ function Result({ m }) {
                 {m.games.map((g, i) => (
                   <tr key={i}>
                     <td>{i + 1}</td>
-                    <td><span className="mapc"><img src={mapImg(g.map)} alt="" />{g.map}</span></td>
+                    <td>{g.map}</td>
                     {[0, 1].map((k) => <td key={k}><span className={'civ ' + (g.winner === k ? 'w' : 'l')}><img src={civIcon(g.civs[k])} alt="" />{g.civs[k]}</span></td>)}
                     <td><span className="wtag" style={{ color: P_COLORS[g.winner] }}>{m.players[g.winner].name}</span></td>
                     {hasTime && <td>{g.duration || '-'}</td>}
@@ -197,12 +199,14 @@ function Result({ m }) {
                 : <div className="pending">VOD coming soon</div>}
             </div>
           </div>
-          <div className="box">
-            <h2>Pre-match tape</h2>
-            <div className="note">{m.tapeSource}</div>
-            <div className="kv"><span>Elo 1v1 ranked</span><span>{m.players.map((p, i) => <b key={i} style={{ color: i === w ? '#ffd700' : '#7d8794' }}>{i ? ' · ' : ''}{p.elo}</b>)}</span></div>
-            <div className="kv"><span>Win probability</span><span>{m.players.map((p, i) => <b key={i} style={{ color: i === w ? '#ffd700' : '#7d8794' }}>{i ? ' · ' : ''}{p.odds}%</b>)}</span></div>
-          </div>
+          {m.players.every((p) => p.elo) && (
+            <div className="box">
+              <h2>Pre-match tape</h2>
+              <div className="note">{m.tapeSource}</div>
+              <div className="kv"><span>Elo 1v1 ranked</span><span>{m.players.map((p, i) => <b key={i} style={{ color: i === w ? '#ffd700' : '#7d8794' }}>{i ? ' · ' : ''}{p.elo}</b>)}</span></div>
+              <div className="kv"><span>Win probability</span><span>{m.players.map((p, i) => <b key={i} style={{ color: i === w ? '#ffd700' : '#7d8794' }}>{i ? ' · ' : ''}{p.odds}%</b>)}</span></div>
+            </div>
+          )}
         </div>
       </div>
     </>

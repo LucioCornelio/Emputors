@@ -2,10 +2,11 @@
 // To add a show match: append an entry (newest last). Fields:
 //   id          url slug (/show-matches/<id>)
 //   number      running number of the show match
-//   startAt     ISO date and time with the Madrid offset
-//   players     [p1, p2]: { name, handle, elo, odds (AoE Buddy % before the match), win, lose (portraits) }
+//   startAt     ISO date and time with the Madrid offset, or only the date ('YYYY-MM-DD') when the time is unknown
+//   players     [p1, p2]: p1 is home (left), p2 is away (right). { name, handle, elo, odds (AoE Buddy % before the match, optional),
+//               win, lose (portraits), facing ('left' | 'right': where the portrait looks; it is mirrored when it would look outwards) }
 //   bestOf, maps, rules, casters, vod (YouTube url, '' = pending)
-//   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value]
+//   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value] (optional)
 //   stickers    sticker shown for each player after losing (index = player)
 //   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or ''), vodAt (start of the game in the VOD, 'h:mm:ss' or 'mm:ss') }
 //   stateId     row of showmatch_state (stream overlay) that drives the LIVE score while the match is on
@@ -13,12 +14,34 @@ const IMG = '/stream/showmatch/';
 
 export const SHOW_MATCHES = [
   {
-    id: 'ruizk-vs-caronte-2026',
+    id: 'caronte-vs-ryzenvelos-2026',
     number: 1,
+    startAt: '2026-03-07',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'Ryzenvelos', handle: 'Ryzenvelos', win: IMG + 'ryzenvelos_win.webp', lose: IMG + 'ryzenvelos_lose.webp', facing: 'left' },
+    ],
+    bestOf: 5,
+    maps: ['Arabia', 'Skukuza', 'Thames', 'Coast to Mountain'],
+    rules: ['Best of 5: first to 3 wins takes the match.', 'A different map in every game.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/4lqVwUNiinQ',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Celts', 'Vietnamese'], winner: 1, duration: '', vodAt: '0:00' },
+      { map: 'Skukuza', civs: ['Mongols', 'Malay'], winner: 0, duration: '', vodAt: '33:50' },
+      { map: 'Thames', civs: ['Japanese', 'Khitans'], winner: 1, duration: '', vodAt: '1:01:19' },
+      { map: 'Coast to Mountain', civs: ['Huns', 'Magyars'], winner: 1, duration: '', vodAt: '1:34:07' },
+    ],
+  },
+  {
+    id: 'ruizk-vs-caronte-2026',
+    number: 2,
     startAt: '2026-12-19T21:30:00+01:00',
     players: [
-      { name: 'Ruizk', handle: 'ruizcanela', elo: 1367, odds: 65, win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp' },
-      { name: 'Caronte', handle: 'Caronte', elo: 1186, odds: 35, win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp' },
+      { name: 'Ruizk', handle: 'ruizcanela', elo: 1367, odds: 65, win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', elo: 1186, odds: 35, win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
     ],
     bestOf: 5,
     maps: ['Arabia'],
@@ -108,5 +131,10 @@ export function playerRecords(list = SHOW_MATCHES) {
 
 export const fmtDate = (iso, opts = {}) =>
   new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', ...opts });
+// '' when only the date is known
 export const fmtTime = (iso) =>
-  new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+  (iso.length <= 10 ? '' : new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }));
+export const fmtDateTime = (iso) => [fmtDate(iso), fmtTime(iso)].filter(Boolean).join(' · ');
+
+// Portraits look towards the centre: mirror one when its side would make it look outwards
+export const mirrored = (player, side) => (side === 0 ? player.facing === 'left' : player.facing === 'right');

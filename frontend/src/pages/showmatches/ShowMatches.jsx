@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, fmtDate, fmtTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, fmtDate, fmtTime, fmtDateTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
-import { Countdown } from './parts';
+import { Countdown, Portrait } from './parts';
 import './showmatches.css';
 
 const INTRO = 'One on one show matches between Emputors players, cast live on YouTube. Every match played and every match announced is listed here.';
@@ -15,12 +15,12 @@ function Overview({ now }) {
     <>
       {next ? (
         <div className="feat" style={{ backgroundImage: `url(${next.banner})` }}>
-          <div className="por l" style={{ backgroundImage: `url(${next.players[0].win})` }} />
-          <div className="por r" style={{ backgroundImage: `url(${next.players[1].win})` }} />
+          <Portrait className="por l" player={next.players[0]} side={0} />
+          <Portrait className="por r" player={next.players[1]} side={1} />
           <div className="mid">
             <span className={'badge ' + (statusOf(next, now) === 'live' ? 'b-live' : 'b-gold')}>{statusOf(next, now) === 'live' ? 'Live now' : 'Next show match'}</span>
             <div className="vs" style={{ marginTop: 12 }}>{next.players[0].name.toUpperCase()}<em>VS</em>{next.players[1].name.toUpperCase()}</div>
-            <div className="meta">{fmtDate(next.startAt, { weekday: 'long', month: 'long' })} · {fmtTime(next.startAt)} (Madrid) · Best of {next.bestOf} · {next.maps.join(', ')}</div>
+            <div className="meta">{fmtDate(next.startAt, { weekday: 'long', month: 'long' })}{fmtTime(next.startAt) && ` · ${fmtTime(next.startAt)} (Madrid)`} · Best of {next.bestOf} · {next.maps.join(', ')}</div>
             {statusOf(next, now) === 'upcoming' && <Countdown to={next.startAt} now={now} />}
             <div className="btns" style={{ marginTop: 6 }}><Link className="btn gold" to={`/show-matches/${next.id}`}>Match preview</Link></div>
           </div>
@@ -79,13 +79,13 @@ function Register({ now }) {
               return (
                 <tr key={m.id} className="rowlink" onClick={() => navigate(`/show-matches/${m.id}`)}>
                   <td>{m.number}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(m.startAt)} · {fmtTime(m.startAt)}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(m.startAt)}</td>
                   <td><span className={'badge ' + (st === 'finished' ? 'b-done' : st === 'live' ? 'b-live' : 'b-gold')}>{STATUS_LABEL[st]}</span></td>
                   <td className={'p' + (w === 1 ? ' l' : '')} style={{ textAlign: 'right' }}>{m.players[0].name}</td>
                   <td className="scr" style={w === null ? { color: '#a0aab5' } : undefined}>{w === null ? 'vs' : `${s[0]} : ${s[1]}`}</td>
                   <td className={'p' + (w === 0 ? ' l' : '')}>{m.players[1].name}</td>
                   <td>Bo{m.bestOf}</td>
-                  <td>{m.maps.join(', ')}</td>
+                  <td>{m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ')}</td>
                   <td>{m.vod ? <a className="lk" href={m.vod} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>YouTube</a> : <span style={{ color: '#a0aab5' }}>Pending</span>}</td>
                 </tr>
               );

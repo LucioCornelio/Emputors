@@ -45,7 +45,6 @@ export function useLiveGames(stateId, enabled, map = 'Arabia') {
 }
 
 export const civIcon = (civ) => `/civs/${String(civ).toLowerCase()}.png`;
-export const mapImg = (map) => `/maps/${map}.png`;
 
 // YouTube id from a watch, live or youtu.be link
 export function youtubeId(url) {
