@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
-import { titleHolder, fmtDate } from '../../content/showmatches';
 import { useCinzel } from './common';
 import './showmatches.css';
 
-// Tournaments menu: Emputors Cups (internal), Clan Participations (external), Hall of Fame.
+// Tournaments menu: Emputors Cups (internal), Clan Participations (external), Hall of Fame (cup champions).
 
 export function EmputorsCups() {
   useCinzel();
@@ -48,27 +47,14 @@ export function ClanParticipations() {
 
 export function HallOfFame() {
   useCinzel();
-  const holder = titleHolder();
   return (
     <div className="smx">
       <h1 className="pt">Hall of Fame</h1>
-      <p className="sub">Champions of the Emputors Cups and holders of the show match title.</p>
-      <div className="holder">
-        {holder && (
-          <Link className="hcard" to={`/show-matches/${holder.match.id}`} style={{ backgroundImage: `url(${holder.match.banner})` }}>
-            <div className="pp" style={{ backgroundImage: `url(${holder.player.win})` }} />
-            <div className="tx">
-              <span className="badge b-gold">Show match title holder</span>
-              <div className="cz" style={{ fontWeight: 900, fontSize: 36, color: '#ffd700', marginTop: 8 }}>{holder.player.name.toUpperCase()}</div>
-              <div style={{ color: '#cdbb95', fontSize: 13 }}>Since {fmtDate(holder.since, { weekday: undefined })} · Defences: {holder.defences}</div>
-            </div>
-          </Link>
-        )}
-        <div className="next">
-          <div className="sec" style={{ marginBottom: 10 }}>Emputors Cup champions</div>
-          <div className="q" style={{ fontSize: 30 }}>No cup played yet</div>
-          <div className="meta" style={{ marginTop: 10 }}>The first champion will be listed here.</div>
-        </div>
+      <p className="sub">Champions of the Emputors Cups.</p>
+      <div className="next" style={{ minHeight: 220 }}>
+        <div className="sec" style={{ marginBottom: 10 }}>Emputors Cup champions</div>
+        <div className="q" style={{ fontSize: 30 }}>No cup played yet</div>
+        <div className="meta" style={{ marginTop: 10 }}>The first champion will be listed here.</div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, fmtDate, fmtTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow, useLiveGames, civIcon, mapImg, youtubeId } from './common';
 import { Countdown, Crown } from './parts';
 import './showmatches.css';
@@ -24,6 +24,43 @@ function Tape({ m }) {
           <span className={'v ' + (b > a ? 'hi' : 'lo')} style={{ textAlign: 'right' }}>{b}</span>
         </div>
       ))}
+    </div>
+  );
+}
+
+function HeadToHead({ m }) {
+  const h = headToHead(m);
+  const [a, b] = m.players;
+  return (
+    <div className="box">
+      <h2>Head to head</h2>
+      <div className="note">Every show match between {a.name} and {b.name}</div>
+      {h.matches.length === 0 ? (
+        <div style={{ color: '#a0aab5', fontSize: 14 }}>First show match between them.</div>
+      ) : (
+        <>
+          <div className="h2hsum">
+            <div><span>{a.name}</span><b style={{ color: h.series[0] >= h.series[1] ? '#ffd700' : '#7d8794' }}>{h.series[0]}</b></div>
+            <div className="mid2"><small>Series</small><small>Games {h.games[0]} - {h.games[1]}</small></div>
+            <div><b style={{ color: h.series[1] >= h.series[0] ? '#ffd700' : '#7d8794' }}>{h.series[1]}</b><span>{b.name}</span></div>
+          </div>
+          {h.matches.slice().reverse().map((x) => {
+            const s = scoreOf(x);
+            const w = winnerOf(x);
+            const here = x.id === m.id;
+            const row = (
+              <>
+                <span>{fmtDate(x.startAt, { weekday: undefined })}</span>
+                <span className="cz" style={{ fontWeight: 900, color: '#fff' }}>{x.players[0].name} {s[0]} : {s[1]} {x.players[1].name}</span>
+                <span style={{ color: here ? '#a0aab5' : '#ffd700' }}>{here ? 'This match' : `Won by ${x.players[w].name}`}</span>
+              </>
+            );
+            return here
+              ? <div className="h2hrow" key={x.id}>{row}</div>
+              : <Link className="h2hrow" key={x.id} to={`/show-matches/${x.id}`}>{row}</Link>;
+          })}
+        </>
+      )}
     </div>
   );
 }
@@ -71,6 +108,7 @@ function Preview({ m, now, live, liveGames }) {
             <div className="prob"><span style={{ color: P_COLORS[0] }}>{a.odds}%</span><span style={{ color: P_COLORS[1] }}>{b.odds}%</span></div>
             <div className="pbar"><i style={{ width: `${a.odds}%`, background: '#3b6fd1' }} /><i style={{ width: `${b.odds}%`, background: '#c0392b' }} /></div>
           </div>
+          <HeadToHead m={m} />
           <div className="box">
             <h2>Rules</h2>
             <ul className="rules">{m.rules.map((r) => <li key={r}>{r}</li>)}</ul>
@@ -102,7 +140,7 @@ function Result({ m }) {
         <div className="lose" style={{ backgroundImage: `url(${m.players[l].lose})` }} />
         <div className="mid">
           <Crown />
-          <div className="tag" style={{ margin: '8px 0 6px' }}>{m.title ? 'SHOW MATCH CHAMPION' : 'WINNER'}</div>
+          <div className="tag" style={{ margin: '8px 0 6px' }}>WINNER</div>
           <div className="champ">{m.players[w].name}</div>
           <div className="final">{s[w]}<em>:</em>{s[l]}</div>
           <div className="fnames"><span>{m.players[w].name}</span><span>{m.players[l].name}</span></div>
@@ -144,6 +182,7 @@ function Result({ m }) {
             </div>
             <div className="note" style={{ margin: '12px 0 0' }}>Green border: won with it. Red: lost.</div>
           </div>
+          <HeadToHead m={m} />
         </div>
         <div>
           <div className="box">

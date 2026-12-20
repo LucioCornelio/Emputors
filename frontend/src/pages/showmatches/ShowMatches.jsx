@@ -1,17 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, titleHolder, playerRecords, fmtDate, fmtTime } from '../../content/showmatches';
+import { Link, useNavigate } from 'react-router-dom';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
 import { Countdown } from './parts';
 import './showmatches.css';
 
-const INTRO = 'One on one challenges between Emputors players, cast live on YouTube. The winner holds the title until the next challenge.';
+const INTRO = 'One on one show matches between Emputors players, cast live on YouTube. Every match played and every match announced is listed here.';
 
 function Overview({ now }) {
-  const holder = titleHolder();
   const upcoming = SHOW_MATCHES.filter((m) => statusOf(m, now) !== 'finished').sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
   const next = upcoming[0];
-  const past = SHOW_MATCHES.filter((m) => statusOf(m, now) === 'finished').sort((a, b) => new Date(b.startAt) - new Date(a.startAt));
 
   return (
     <>
@@ -28,47 +26,13 @@ function Overview({ now }) {
           </div>
         </div>
       ) : (
-        <div className="holder">
-          {holder ? (
-            <div className="hcard" style={{ backgroundImage: `url(${holder.match.banner})` }}>
-              <div className="pp" style={{ backgroundImage: `url(${holder.player.win})` }} />
-              <div className="tx">
-                <span className="badge b-gold">Title holder</span>
-                <div className="cz" style={{ fontWeight: 900, fontSize: 36, color: '#ffd700', marginTop: 8 }}>{holder.player.name.toUpperCase()}</div>
-                <div style={{ color: '#cdbb95', fontSize: 13 }}>Since {fmtDate(holder.since, { weekday: undefined })} · Defences: {holder.defences}</div>
-              </div>
-            </div>
-          ) : <div />}
-          <div className="next">
-            <div className="sec" style={{ marginBottom: 10 }}>Next show match</div>
-            <div className="q">{holder ? holder.player.name.toUpperCase() : '???'}<em>VS</em>???</div>
-            <div className="meta" style={{ marginTop: 10 }}>Challenger to be announced</div>
-          </div>
+        <div className="next" style={{ minHeight: 160, marginBottom: 34 }}>
+          <div className="sec" style={{ marginBottom: 8 }}>Next show match</div>
+          <div className="q" style={{ fontSize: 28 }}>No show match announced</div>
+          <div className="meta" style={{ marginTop: 8 }}>New matches are announced here with date, format and stream.</div>
         </div>
       )}
 
-      {past.length > 0 && <div className="sec">Latest results</div>}
-      <div className="grid">
-        {past.map((m) => {
-          const w = winnerOf(m);
-          const s = scoreOf(m);
-          return (
-            <Link className="card" key={m.id} to={`/show-matches/${m.id}`}>
-              <div className="mini" style={{ backgroundImage: `url(${m.banner})` }}>
-                <span className="badge b-gold">Bo{m.bestOf} · {m.maps.join(', ')}</span>
-                <div className={'p' + (w === 0 ? '' : ' lose')} style={{ backgroundImage: `url(${w === 0 ? m.players[0].win : m.players[0].lose})` }} />
-                <div className={'p' + (w === 1 ? '' : ' lose')} style={{ backgroundImage: `url(${w === 1 ? m.players[1].win : m.players[1].lose})` }} />
-                <div className="sc">{s[0]} : {s[1]}</div>
-              </div>
-              <div className="body">
-                <h3>{m.players[0].name} vs {m.players[1].name}</h3>
-                <p>{fmtDate(m.startAt, { weekday: undefined })} · Best of {m.bestOf} · {m.maps.join(', ')}</p>
-                <div className="res"><span>Winner: <b>{m.players[w].name}</b></span><span style={{ color: '#ffd700' }}>Result</span></div>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
     </>
   );
 }
@@ -88,7 +52,6 @@ function Register({ now }) {
     .filter((m) => !year || new Date(m.startAt).getFullYear() === Number(year))
     .sort((a, b) => new Date(b.startAt) - new Date(a.startAt));
   const records = playerRecords();
-  const holder = titleHolder();
 
   return (
     <>
@@ -106,7 +69,7 @@ function Register({ now }) {
       <div className="tw">
         <table className="reg">
           <thead>
-            <tr><th>#</th><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player 1</th><th style={{ textAlign: 'center' }}>Score</th><th>Player 2</th><th>Format</th><th>Map</th><th>Title</th><th>VOD</th></tr>
+            <tr><th>#</th><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player 1</th><th style={{ textAlign: 'center' }}>Score</th><th>Player 2</th><th>Format</th><th>Map</th><th>VOD</th></tr>
           </thead>
           <tbody>
             {rows.map((m) => {
@@ -123,26 +86,25 @@ function Register({ now }) {
                   <td className={'p' + (w === 0 ? ' l' : '')}>{m.players[1].name}</td>
                   <td>Bo{m.bestOf}</td>
                   <td>{m.maps.join(', ')}</td>
-                  <td style={{ color: m.title ? '#ffd700' : '#a0aab5' }}>{m.title ? (w === null ? 'At stake' : 'Won') : 'No'}</td>
                   <td>{m.vod ? <a className="lk" href={m.vod} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>YouTube</a> : <span style={{ color: '#a0aab5' }}>Pending</span>}</td>
                 </tr>
               );
             })}
-            {rows.length === 0 && <tr><td colSpan={10} style={{ color: '#a0aab5', textAlign: 'center' }}>No show matches with these filters.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={9} style={{ color: '#a0aab5', textAlign: 'center' }}>No show matches with these filters.</td></tr>}
           </tbody>
         </table>
       </div>
-      <div style={{ color: '#a0aab5', fontSize: 12.5, marginTop: 10 }}>Winner in white, loser in grey. Each row opens the preview before the match and the result after it.</div>
+      <div style={{ color: '#a0aab5', fontSize: 12.5, marginTop: 10 }}>Winner in white, loser in grey. Click a show match to open it: preview before it is played, result after it.</div>
 
       {records.length > 0 && (
         <>
-          <div className="sec" style={{ marginTop: 30 }}>Player record</div>
+          <div className="sec" style={{ marginTop: 30 }}>Player record (series won - lost)</div>
           <div className="h2h">
             {records.map((r) => (
               <div className="box" key={r.name}>
                 <div style={{ fontWeight: 700, color: '#fff', fontSize: 15 }}>{r.name}</div>
                 <div className="rec">{r.w} - {r.l}</div>
-                <small>Games {r.gw} - {r.gl}{holder?.player.name === r.name ? ' · Title holder' : ''}</small>
+                <small>Games {r.gw} - {r.gl}</small>
               </div>
             ))}
           </div>
@@ -155,17 +117,13 @@ function Register({ now }) {
 export default function ShowMatches() {
   useCinzel();
   const now = useNow();
-  const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'register' ? 'register' : 'overview';
   return (
     <div className="smx">
       <h1 className="pt">Show Matches</h1>
       <p className="sub">{INTRO}</p>
-      <div className="tabs">
-        <button type="button" className={tab === 'overview' ? 'on' : ''} onClick={() => setParams({})}>Overview</button>
-        <button type="button" className={tab === 'register' ? 'on' : ''} onClick={() => setParams({ tab: 'register' })}>Register</button>
-      </div>
-      {tab === 'overview' ? <Overview now={now} /> : <Register now={now} />}
+      <Overview now={now} />
+      <div className="sec">All show matches</div>
+      <Register now={now} />
     </div>
   );
 }

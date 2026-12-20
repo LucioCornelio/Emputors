@@ -177,3 +177,10 @@
 }
 .smx .cols > div { min-width:0; }
 .smx .tscroll { overflow-x:auto; }
+.smx .h2hsum { display:flex; align-items:center; justify-content:space-between; padding:6px 0 12px; }
+.smx .h2hsum > div { display:flex; align-items:center; gap:10px; font-weight:700; color:#fff; }
+.smx .h2hsum b { font-family:Cinzel, serif; font-weight:900; font-size:30px; }
+.smx .h2hsum .mid2 { flex-direction:column; gap:0; text-align:center; }
+.smx .h2hsum small { color:var(--dim); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+.smx .h2hrow { display:grid; grid-template-columns:100px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-top:1px solid #23262e; font-size:13.5px; }
+.smx a.h2hrow:hover { background:#1f2129; }

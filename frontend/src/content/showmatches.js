@@ -4,7 +4,7 @@
 //   number      running number of the show match
 //   startAt     ISO date and time with the Madrid offset
 //   players     [p1, p2]: { name, handle, elo, odds (AoE Buddy % before the match), win, lose (portraits) }
-//   bestOf, maps, rules, title (true = the title holder is decided here), casters, vod (YouTube url, '' = pending)
+//   bestOf, maps, rules, casters, vod (YouTube url, '' = pending)
 //   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value]
 //   stickers    sticker shown for each player after losing (index = player)
 //   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or '') }
@@ -22,8 +22,7 @@ export const SHOW_MATCHES = [
     ],
     bestOf: 5,
     maps: ['Arabia'],
-    rules: ['Best of 5: first to 3 wins takes the match.', 'Arabia on every game.', 'No repeat civs: each player can use a civ only once.', 'The winner holds the title until the next challenge.'],
-    title: true,
+    rules: ['Best of 5: first to 3 wins takes the match.', 'Arabia on every game.', 'No repeat civs: each player can use a civ only once.'],
     casters: ['LucioCornelio'],
     vod: '',
     banner: IMG + 'bg.webp',
@@ -71,16 +70,23 @@ export function statusOf(m, now = Date.now()) {
   return now >= new Date(m.startAt).getTime() ? 'live' : 'upcoming';
 }
 
-// Current title holder: walk the finished title matches in order. A holder who wins again counts a defence.
-export function titleHolder(list = SHOW_MATCHES) {
-  const done = list.filter((m) => m.title && winnerOf(m) !== null).sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
-  let cur = null;
-  for (const m of done) {
-    const p = m.players[winnerOf(m)];
-    if (cur && cur.player.name === p.name) cur.defences += 1;
-    else cur = { player: p, since: m.startAt, defences: 0, match: m };
+// Finished show matches between the same two players (either order), oldest first.
+// Record and games are counted from the point of view of m.players.
+export function headToHead(m, list = SHOW_MATCHES) {
+  const names = m.players.map((p) => p.name);
+  const same = (x) => x.players.every((p) => names.includes(p.name));
+  const matches = list.filter((x) => same(x) && winnerOf(x) !== null).sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
+  const rec = { series: [0, 0], games: [0, 0] };
+  for (const x of matches) {
+    const flip = x.players[0].name !== names[0];
+    const s = scoreOf(x);
+    const w = winnerOf(x);
+    const side = (i) => (flip ? 1 - i : i);
+    rec.series[side(w)] += 1;
+    rec.games[side(0)] += s[0];
+    rec.games[side(1)] += s[1];
   }
-  return cur;
+  return { matches, ...rec };
 }
 
 // Series and games won and lost per player
