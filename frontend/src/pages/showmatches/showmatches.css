@@ -120,9 +120,8 @@
 .smx .rhero { position:relative; border-radius:12px; overflow:hidden; border:1px solid #6b5420; min-height:460px; background:#0c0d10 center 55%/cover; display:flex; }
 .smx .rhero::before { content:''; position:absolute; inset:0; background:linear-gradient(105deg, rgba(212,169,74,.22) 0%, rgba(8,8,12,.75) 50%, rgba(120,20,15,.35) 100%); }
 .smx .rhero .win { position:absolute; left:0; bottom:0; top:0; width:360px; background-size:cover; background-position:center top; z-index:1; -webkit-mask-image:linear-gradient(90deg, #000 70%, transparent); mask-image:linear-gradient(90deg, #000 70%, transparent); }
-.smx .rhero .lose { position:absolute; right:20px; bottom:0; width:270px; height:360px; background-size:cover; background-position:center top; z-index:1; opacity:.92;
-  -webkit-mask-image:linear-gradient(270deg, #000 60%, transparent), linear-gradient(0deg, #000 75%, transparent); -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(270deg, #000 60%, transparent), linear-gradient(0deg, #000 75%, transparent); mask-composite:intersect; }
+.smx .rhero .lose { position:absolute; right:0; top:0; bottom:0; width:330px; background-size:cover; background-position:center top; z-index:1; opacity:.85; filter:saturate(.85);
+  -webkit-mask-image:linear-gradient(270deg, #000 55%, transparent); mask-image:linear-gradient(270deg, #000 55%, transparent); }
 .smx .rhero .mid { padding:24px 290px 24px 340px; }
 .smx .champ { font-family:Cinzel, serif; font-weight:900; font-size:58px; color:var(--gold); text-shadow:0 3px 18px rgba(0,0,0,.9); line-height:1; text-transform:uppercase; }
 .smx .final { font-family:Cinzel, serif; font-weight:900; font-size:76px; color:#fff; margin:10px 0 0; line-height:1.1; text-shadow:0 3px 14px #000; }
@@ -165,7 +164,7 @@
   .smx .strip div { border-right:0; border-bottom:1px solid var(--border); }
   .smx .tape-row { grid-template-columns:44px 1fr 100px 1fr 44px; gap:6px; font-size:13px; }
   .smx .rhero .win { width:55%; opacity:.4; }
-  .smx .rhero .lose { width:45%; height:60%; opacity:.4; }
+  .smx .rhero .lose { width:45%; opacity:.4; }
   .smx .champ { font-size:38px; }
   .smx .final { font-size:56px; }
   .smx .stk { right:10px; bottom:8px; }
