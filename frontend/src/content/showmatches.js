@@ -4,7 +4,7 @@
 //   startAt     ISO date and time with the Madrid offset, or only the date ('YYYY-MM-DD') when the time is unknown
 //   players     [p1, p2]: p1 is home (left), p2 is away (right). { name, handle, elo, odds (AoE Buddy % before the match, optional),
 //               win, lose (portraits), facing ('left' | 'right': where the portrait looks; it is mirrored when it would look outwards) }
-//   bestOf, maps, rules, casters, vod (YouTube url, '' = pending)
+//   bestOf, maps, rules, casters, vod (YouTube url, '' = pending), vodNote (optional note under the VOD, e.g. games missing from it)
 //   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value] (optional)
 //   stickers    sticker shown for each player after losing (index = player)
 //   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or ''), vodAt (start of the game in the VOD, 'h:mm:ss' or 'mm:ss') }
@@ -71,6 +71,28 @@ export const SHOW_MATCHES = [
       { map: 'Skukuza', civs: ['Mongols', 'Malay'], winner: 0, duration: '', vodAt: '33:50' },
       { map: 'Thames', civs: ['Japanese', 'Khitans'], winner: 1, duration: '', vodAt: '1:01:19' },
       { map: 'Coast to Mountain', civs: ['Huns', 'Magyars'], winner: 1, duration: '', vodAt: '1:34:07' },
+    ],
+  },
+  {
+    id: 'ruizk-vs-caronte-2026-03-10',
+    startAt: '2026-03-10T22:08:00+01:00',
+    players: [
+      { name: 'Ruizk', handle: 'ruizcanela', win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+    ],
+    bestOf: 5,
+    maps: ['Stranded', 'Thames', 'Coast to Mountain'],
+    rules: ['Best of 5: first to 3 wins takes the match.'],
+    casters: [],
+    vod: '',
+    vodNote: 'Only game 1 was cast: games 2 to 4 are not on YouTube.',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Stranded', civs: ['Italians', 'Vikings'], winner: 1, duration: '', vodAt: '' },
+      { map: 'Thames', civs: ['Vietnamese', 'Japanese'], winner: 0, duration: '', vodAt: '' },
+      { map: 'Thames', civs: ['Vietnamese', 'Bohemians'], winner: 1, duration: '', vodAt: '' },
+      { map: 'Coast to Mountain', civs: ['Mongols', 'Berbers'], winner: 1, duration: '', vodAt: '' },
     ],
   },
   {

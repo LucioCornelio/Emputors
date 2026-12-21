@@ -185,6 +185,7 @@ function Result({ m }) {
                 ? <iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={`${m.players[0].name} vs ${m.players[1].name}`} allow="encrypted-media; picture-in-picture" allowFullScreen />
                 : <div className="pending">VOD coming soon</div>}
             </div>
+            {m.vodNote && <div className="note" style={{ margin: '10px 0 0' }}>{m.vodNote}</div>}
           </div>
           {m.players.every((p) => p.elo) && (
             <div className="box">
