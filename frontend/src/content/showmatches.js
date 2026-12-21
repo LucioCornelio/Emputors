@@ -34,7 +34,7 @@ export const SHOW_MATCHES = [
       { label: 'Day 2', url: 'https://youtube.com/live/IndzleLzXK0', date: '2023-06-23' },
       { label: 'Day 3', url: 'https://youtube.com/live/mfYyn1YacfE', date: '2023-06-29' },
     ],
-    banner: IMG + 'bg.webp',
+    banner: IMG + 'bg_cave.webp',
     stickers: [],
     games: [
       { map: '', civs: ['Bohemians', 'Japanese'], winner: 1, duration: '', day: 0, vodAt: '0:52' },
