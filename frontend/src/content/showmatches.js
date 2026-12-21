@@ -14,8 +14,29 @@ const IMG = '/stream/showmatch/';
 
 export const SHOW_MATCHES = [
   {
-    id: 'caronte-vs-ruizk-2025',
+    id: 'caronte-vs-ruizk-2024',
     number: 1,
+    startAt: '2024-05-25',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'Ruizk', handle: 'ruizcanela', win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/c1vfjxv5Tqs',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Persians', 'Khmer'], winner: 0, duration: '', vodAt: '9:03' },
+      { map: 'Arabia', civs: ['Hindustanis', 'Portuguese'], winner: 1, duration: '', vodAt: '47:28' },
+      { map: 'Arabia', civs: ['Japanese', 'Ethiopians'], winner: 1, duration: '', vodAt: '1:10:51' },
+    ],
+  },
+  {
+    id: 'caronte-vs-ruizk-2025',
+    number: 2,
     startAt: '2025-02-09',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
@@ -36,7 +57,7 @@ export const SHOW_MATCHES = [
   },
   {
     id: 'caronte-vs-ryzenvelos-2026',
-    number: 2,
+    number: 3,
     startAt: '2026-03-07',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
@@ -58,7 +79,7 @@ export const SHOW_MATCHES = [
   },
   {
     id: 'ruizk-vs-caronte-2026',
-    number: 3,
+    number: 4,
     startAt: '2026-12-19T21:30:00+01:00',
     players: [
       { name: 'Ruizk', handle: 'ruizcanela', elo: 1367, odds: 65, win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
