@@ -53,6 +53,29 @@ export const SHOW_MATCHES = [
     ],
   },
   {
+    id: 'ruizk-vs-caronte-2025-07-13',
+    startAt: '2025-07-13T15:30:00+02:00',
+    players: [
+      { name: 'Ruizk', handle: 'ruizcanela', win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+    ],
+    bestOf: 7,
+    maps: ['Claro', 'Arabia', 'Pilgrims', 'Outcrop', 'Guaridas'],
+    rules: ['Best of 7: first to 4 wins takes the match.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/7W61t3Fp5SA',
+    vodNote: 'Only games 1 and 2 were cast: games 3 to 5 are not on YouTube.',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Claro', civs: ['Malians', 'Aztecs'], winner: 0, duration: '', vodAt: '0:00' },
+      { map: 'Arabia', civs: ['Mongols', 'Persians'], winner: 1, duration: '', vodAt: '26:49' },
+      { map: 'Pilgrims', civs: ['Malay', 'Saracens'], winner: 1, duration: '', vodAt: '' },
+      { map: 'Outcrop', civs: ['Berbers', 'Byzantines'], winner: 1, duration: '', vodAt: '' },
+      { map: 'Guaridas', civs: ['Portuguese', 'Bohemians'], winner: 1, duration: '', vodAt: '' },
+    ],
+  },
+  {
     id: 'caronte-vs-ryzenvelos-2026',
     startAt: '2026-03-07',
     players: [
