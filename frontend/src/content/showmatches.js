@@ -14,12 +14,12 @@ const IMG = '/stream/showmatch/';
 
 export const SHOW_MATCHES = [
   {
-    id: 'caronte-vs-ryzenvelos-2025',
+    id: 'caronte-vs-ruizk-2025',
     number: 1,
     startAt: '2025-02-09',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
-      { name: 'Ryzenvelos', handle: 'Ryzenvelos', win: IMG + 'ryzenvelos_win.webp', lose: IMG + 'ryzenvelos_lose.webp', facing: 'left' },
+      { name: 'Ruizk', handle: 'ruizcanela', win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },
     ],
     bestOf: 3,
     maps: ['Arabia'],
