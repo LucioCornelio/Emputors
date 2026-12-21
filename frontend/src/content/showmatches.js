@@ -1,7 +1,6 @@
 // Register of Emputors show matches (past and upcoming). Every show match page reads from here.
 // To add a show match: append an entry (newest last). Fields:
 //   id          url slug (/show-matches/<id>)
-//   number      running number of the show match
 //   startAt     ISO date and time with the Madrid offset, or only the date ('YYYY-MM-DD') when the time is unknown
 //   players     [p1, p2]: p1 is home (left), p2 is away (right). { name, handle, elo, odds (AoE Buddy % before the match, optional),
 //               win, lose (portraits), facing ('left' | 'right': where the portrait looks; it is mirrored when it would look outwards) }
@@ -15,7 +14,6 @@ const IMG = '/stream/showmatch/';
 export const SHOW_MATCHES = [
   {
     id: 'caronte-vs-ruizk-2024',
-    number: 1,
     startAt: '2024-05-25',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
@@ -36,7 +34,6 @@ export const SHOW_MATCHES = [
   },
   {
     id: 'caronte-vs-ruizk-2025',
-    number: 2,
     startAt: '2025-02-09',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
@@ -57,7 +54,6 @@ export const SHOW_MATCHES = [
   },
   {
     id: 'caronte-vs-ryzenvelos-2026',
-    number: 3,
     startAt: '2026-03-07',
     players: [
       { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
@@ -79,7 +75,6 @@ export const SHOW_MATCHES = [
   },
   {
     id: 'ruizk-vs-caronte-2026',
-    number: 4,
     startAt: '2026-12-19T21:30:00+01:00',
     players: [
       { name: 'Ruizk', handle: 'ruizcanela', elo: 1367, odds: 65, win: IMG + 'ruizk_win.webp', lose: IMG + 'ruizk_lose.webp', facing: 'right' },

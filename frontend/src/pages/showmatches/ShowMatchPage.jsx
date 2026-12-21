@@ -133,7 +133,6 @@ function Result({ m }) {
   const s = scoreOf(m);
   const yt = youtubeId(m.vod);
   const upset = m.players[w].odds < m.players[l].odds;
-  const civsOf = (i) => m.games.map((g) => ({ civ: g.civs[i], won: g.winner === i }));
   const hasTime = m.games.some((g) => g.duration);
   const hasVodAt = yt && m.games.some((g) => g.vodAt);
   const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
@@ -174,18 +173,6 @@ function Result({ m }) {
                 ))}
               </tbody>
             </table></div>
-          </div>
-          <div className="box">
-            <h2>Civs played</h2>
-            <div className="civsum">
-              {[w, l].map((i) => (
-                <div key={i}>
-                  <h4>{m.players[i].name}</h4>
-                  <div className="row">{civsOf(i).map(({ civ, won }) => <img key={civ} className={won ? '' : 'lost'} src={civIcon(civ)} alt={civ} title={civ} />)}</div>
-                </div>
-              ))}
-            </div>
-            <div className="note" style={{ margin: '12px 0 0' }}>Green border: won with it. Red: lost.</div>
           </div>
           <HeadToHead m={m} />
         </div>

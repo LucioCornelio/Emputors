@@ -69,7 +69,7 @@ function Register({ now }) {
       <div className="tw">
         <table className="reg">
           <thead>
-            <tr><th>#</th><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player 1</th><th style={{ textAlign: 'center' }}>Score</th><th>Player 2</th><th>Format</th><th>Map</th><th>VOD</th></tr>
+            <tr><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player 1</th><th style={{ textAlign: 'center' }}>Score</th><th>Player 2</th><th>Format</th><th>Map</th><th>VOD</th></tr>
           </thead>
           <tbody>
             {rows.map((m) => {
@@ -78,7 +78,6 @@ function Register({ now }) {
               const s = scoreOf(m);
               return (
                 <tr key={m.id} className="rowlink" onClick={() => navigate(`/show-matches/${m.id}`)}>
-                  <td>{m.number}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(m.startAt)}</td>
                   <td><span className={'badge ' + (st === 'finished' ? 'b-done' : st === 'live' ? 'b-live' : 'b-gold')}>{STATUS_LABEL[st]}</span></td>
                   <td className={'p' + (w === 1 ? ' l' : '')} style={{ textAlign: 'right' }}>{m.players[0].name}</td>
@@ -90,7 +89,7 @@ function Register({ now }) {
                 </tr>
               );
             })}
-            {rows.length === 0 && <tr><td colSpan={9} style={{ color: '#a0aab5', textAlign: 'center' }}>No show matches with these filters.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={8} style={{ color: '#a0aab5', textAlign: 'center' }}>No show matches with these filters.</td></tr>}
           </tbody>
         </table>
       </div>
