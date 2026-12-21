@@ -13,7 +13,7 @@ function Tape({ m }) {
       <h2>Tale of the Tape</h2>
       <div className="note">{m.tapeSource}</div>
       <div className="tape-row" style={{ borderTop: 0, fontSize: 12, color: '#a0aab5', fontWeight: 700, letterSpacing: '.12em' }}>
-        <span>{m.players[0].name.toUpperCase()}</span><span /><span /><span /><span style={{ textAlign: 'right' }}>{m.players[1].name.toUpperCase()}</span>
+        <span>{m.players[0].name}</span><span /><span /><span /><span style={{ textAlign: 'right' }}>{m.players[1].name}</span>
       </div>
       {m.tape.map(([k, a, b]) => (
         <div className="tape-row" key={k}>
@@ -161,7 +161,7 @@ function Result({ m }) {
             <h2>Games</h2>
             <div className="note">Winner in bold</div>
             <div className="tscroll"><table className="games">
-              <thead><tr><th>#</th>{hasMap && <th>Map</th>}<th>{m.players[0].name}</th><th>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}{hasVodAt && <th>Watch</th>}</tr></thead>
+              <thead><tr><th>#</th>{hasMap && <th>Map</th>}<th style={{ textTransform: 'none' }}>{m.players[0].name}</th><th style={{ textTransform: 'none' }}>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}{hasVodAt && <th>Watch</th>}</tr></thead>
               <tbody>
                 {m.games.map((g, i) => (
                   <tr key={i}>

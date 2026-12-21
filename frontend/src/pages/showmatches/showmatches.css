@@ -73,7 +73,7 @@
 .smx table.reg tr:last-child td { border-bottom:0; }
 .smx table.reg tr.rowlink { cursor:pointer; }
 .smx table.reg tr.rowlink:hover td { background:#1f2129; }
-.smx td.p { font-weight:700; color:#fff; text-transform:uppercase; }
+.smx td.p { font-weight:700; color:#fff; }
 .smx td.p.l { color:#7d8794; font-weight:500; }
 .smx td.scr { font-family:Cinzel, serif; font-weight:900; font-size:18px; text-align:center; color:#fff; white-space:nowrap; }
 .smx .lk { color:var(--gold); font-size:13px; }
@@ -89,7 +89,7 @@
 .smx .hero .logo { width:90px; margin-bottom:6px; }
 .smx .tag { font-size:12px; letter-spacing:.3em; color:var(--gold2); font-weight:700; }
 .smx .names { display:flex; align-items:flex-end; gap:26px; margin-top:6px; }
-.smx .nm .n { font-family:Cinzel, serif; font-weight:900; font-size:50px; color:#fff; text-shadow:0 3px 14px #000; line-height:1; text-transform:uppercase; }
+.smx .nm .n { font-family:Cinzel, serif; font-weight:900; font-size:50px; color:#fff; text-shadow:0 3px 14px #000; line-height:1; }
 .smx .nm .h { color:#cdbb95; font-size:13px; margin-top:6px; }
 .smx .vsb { font-family:Cinzel, serif; font-weight:900; color:var(--gold); font-size:30px; padding-bottom:18px; }
 .smx .strip { display:grid; grid-template-columns:repeat(5, 1fr); background:var(--card); border:1px solid var(--border); border-radius:10px; margin:20px 0 26px; }
@@ -112,7 +112,7 @@
 .smx .cast { display:flex; gap:12px; align-items:center; padding:8px 0; border-top:1px solid #23262e; font-size:14px; }
 .smx .cast .av { width:36px; height:36px; border-radius:50%; background:#2a2d36; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--gold); }
 .smx .livebar { display:flex; align-items:center; gap:18px; background:linear-gradient(90deg, #2a0f0d, #1a1c23 40%, #1a1c23 60%, #2a0f0d); border:1px solid #7a2a22; border-radius:10px; padding:14px 20px; margin-top:18px; flex-wrap:wrap; }
-.smx .livebar .sc { font-family:Cinzel, serif; font-weight:900; font-size:30px; color:#fff; flex:1; text-align:center; text-transform:uppercase; }
+.smx .livebar .sc { font-family:Cinzel, serif; font-weight:900; font-size:30px; color:#fff; flex:1; text-align:center; }
 .smx .livebar .sc em { font-style:normal; color:var(--gold); margin:0 14px; }
 .smx .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#fff; margin-right:6px; vertical-align:1px; }
 
@@ -123,10 +123,10 @@
 .smx .rhero .lose { position:absolute; right:0; top:0; bottom:0; width:330px; background-size:cover; background-position:center top; z-index:1; opacity:.85; filter:saturate(.85);
   -webkit-mask-image:linear-gradient(270deg, #000 55%, transparent); mask-image:linear-gradient(270deg, #000 55%, transparent); }
 .smx .rhero .mid { padding:24px 290px 24px 340px; }
-.smx .champ { font-family:Cinzel, serif; font-weight:900; font-size:58px; color:var(--gold); text-shadow:0 3px 18px rgba(0,0,0,.9); line-height:1; text-transform:uppercase; }
+.smx .champ { font-family:Cinzel, serif; font-weight:900; font-size:58px; color:var(--gold); text-shadow:0 3px 18px rgba(0,0,0,.9); line-height:1; }
 .smx .final { font-family:Cinzel, serif; font-weight:900; font-size:76px; color:#fff; margin:10px 0 0; line-height:1.1; text-shadow:0 3px 14px #000; }
 .smx .final em { font-style:normal; color:var(--gold2); font-size:44px; margin:0 16px; vertical-align:middle; }
-.smx .fnames { display:flex; justify-content:space-between; width:300px; max-width:100%; color:#cdbb95; font-size:13px; letter-spacing:.18em; font-weight:700; text-transform:uppercase; }
+.smx .fnames { display:flex; justify-content:space-between; width:300px; max-width:100%; color:#cdbb95; font-size:13px; letter-spacing:.04em; font-weight:700; }
 .smx .stk { position:absolute; z-index:3; right:16px; bottom:14px; display:flex; align-items:center; gap:10px; opacity:.9; background:rgba(0,0,0,.6); padding:6px 12px 6px 6px; border-radius:8px; }
 .smx .stk img { width:84px; filter:saturate(.7); }
 .smx .stk small { font-size:10px; letter-spacing:.15em; color:var(--dim); font-weight:700; max-width:90px; line-height:1.3; }
@@ -137,7 +137,7 @@
 .smx .civ img { width:30px; height:30px; border-radius:4px; }
 .smx .civ.w { color:#fff; font-weight:700; }
 .smx .civ.l { color:#7d8794; }
-.smx .wtag { font-weight:800; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+.smx .wtag { font-weight:800; font-size:12px; letter-spacing:.02em; }
 .smx .mapc { display:inline-flex; align-items:center; gap:8px; }
 .smx .mapc img { width:46px; height:23px; object-fit:cover; border-radius:3px; }
 .smx .vod { aspect-ratio:16/9; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#0c0d10 center/cover; position:relative; }

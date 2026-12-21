@@ -19,7 +19,7 @@ function Overview({ now }) {
           <Portrait className="por r" player={next.players[1]} side={1} />
           <div className="mid">
             <span className={'badge ' + (statusOf(next, now) === 'live' ? 'b-live' : 'b-gold')}>{statusOf(next, now) === 'live' ? 'Live now' : 'Next show match'}</span>
-            <div className="vs" style={{ marginTop: 12 }}>{next.players[0].name.toUpperCase()}<em>VS</em>{next.players[1].name.toUpperCase()}</div>
+            <div className="vs" style={{ marginTop: 12 }}>{next.players[0].name}<em>VS</em>{next.players[1].name}</div>
             <div className="meta">{fmtDate(next.startAt, { weekday: 'long', month: 'long' })}{fmtTime(next.startAt) && ` · ${fmtTime(next.startAt)} (Madrid)`} · Best of {next.bestOf} · {next.maps.join(', ')}</div>
             {statusOf(next, now) === 'upcoming' && <Countdown to={next.startAt} now={now} />}
             <div className="btns" style={{ marginTop: 6 }}><Link className="btn gold" to={`/show-matches/${next.id}`}>Match preview</Link></div>
