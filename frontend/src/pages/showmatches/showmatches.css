@@ -158,9 +158,10 @@
   .smx .strip { grid-template-columns:1fr 1fr; }
   .smx .strip div { border-right:0; border-bottom:1px solid var(--border); }
   .smx .tape-row { grid-template-columns:44px 1fr 100px 1fr 44px; gap:6px; font-size:13px; }
-  .smx .rhero .win { width:55%; opacity:.4; }
-  .smx .rhero .lose { width:45%; opacity:.4; }
-  .smx .champ { font-size:38px; }
+  .smx .rhero .win { width:55%; opacity:.85; }
+  .smx .rhero .lose { width:45%; opacity:.7; }
+  .smx .champ { font-size:min(38px, 9vw); }
+  .smx .rhero .mid { width:100%; box-sizing:border-box; min-width:0; }
   .smx .final { font-size:56px; }
   .smx .stk { right:10px; bottom:8px; }
   .smx .stk img { width:60px; }
