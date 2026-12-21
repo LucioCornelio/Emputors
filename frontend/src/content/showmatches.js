@@ -220,3 +220,16 @@ export const fmtDateTime = (iso) => [fmtDate(iso), fmtTime(iso)].filter(Boolean)
 
 // Portraits look towards the centre: mirror one when its side would make it look outwards
 export const mirrored = (player, side) => (side === 0 ? player.facing === 'left' : player.facing === 'right');
+
+// Every pair of players that has met in a finished show match, names in alphabetical order:
+// { names: [a, b], series: [a, b], games: [a, b], matches (oldest first) }
+export function pairRecords(list = SHOW_MATCHES) {
+  const out = {};
+  for (const m of list) {
+    if (winnerOf(m) === null) continue;
+    const names = m.players.map((p) => p.name).sort();
+    const key = names.join('|');
+    if (!out[key]) out[key] = { names, ...headToHead({ players: names.map((name) => ({ name })) }, list) };
+  }
+  return Object.values(out).sort((a, b) => b.matches.length - a.matches.length || a.names[0].localeCompare(b.names[0]));
+}

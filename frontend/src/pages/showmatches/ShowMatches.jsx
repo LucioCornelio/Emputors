@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, fmtDate, fmtTime, fmtDateTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, pairRecords, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
 import { Countdown, Portrait } from './parts';
 import './showmatches.css';
@@ -44,17 +44,50 @@ function Register({ now }) {
   const [player, setPlayer] = useState('');
   const [status, setStatus] = useState('');
   const [year, setYear] = useState('');
+  const [pair, setPair] = useState('');
   const players = useMemo(() => [...new Set(SHOW_MATCHES.flatMap((m) => m.players.map((p) => p.name)))].sort(), []);
   const years = useMemo(() => [...new Set(SHOW_MATCHES.map((m) => new Date(m.startAt).getFullYear()))].sort((a, b) => b - a), []);
   const rows = SHOW_MATCHES
     .filter((m) => !player || m.players.some((p) => p.name === player))
     .filter((m) => !status || statusOf(m, now) === status)
+    .filter((m) => !pair || m.players.map((p) => p.name).sort().join('|') === pair)
     .filter((m) => !year || new Date(m.startAt).getFullYear() === Number(year))
     .sort((a, b) => new Date(b.startAt) - new Date(a.startAt));
   const records = playerRecords();
+  const pairs = pairRecords();
 
   return (
     <>
+      {pairs.length > 0 && (
+        <>
+          <div className="sec">Head to head</div>
+          <div className="pairs">
+            {pairs.map((h) => {
+              const key = h.names.join('|');
+              const lead = h.series[0] === h.series[1] ? null : h.series[0] > h.series[1] ? 0 : 1;
+              return (
+                <button type="button" key={key} className={'pair' + (pair === key ? ' on' : '')} onClick={() => setPair(pair === key ? '' : key)}>
+                  <div className="pr">
+                    <span className={lead === 1 ? 'l' : ''}>{h.names[0]}</span>
+                    <b>{h.series[0]} : {h.series[1]}</b>
+                    <span className={lead === 0 ? 'l' : ''}>{h.names[1]}</span>
+                  </div>
+                  <div className="hist">
+                    {h.matches.map((x) => {
+                      const flip = x.players[0].name !== h.names[0];
+                      const sc = scoreOf(x);
+                      return <span key={x.id} title={fmtDate(x.startAt)}>{flip ? `${sc[1]}:${sc[0]}` : `${sc[0]}:${sc[1]}`}</span>;
+                    })}
+                  </div>
+                  <small>{h.matches.length} {h.matches.length === 1 ? 'show match' : 'show matches'} · games {h.games[0]} - {h.games[1]}</small>
+                </button>
+              );
+            })}
+          </div>
+          <div style={{ color: '#a0aab5', fontSize: 12.5, margin: '8px 0 26px' }}>Series won by each player, then every result between them, oldest first. Click a pair to list only their show matches.</div>
+        </>
+      )}
+      <div className="sec">All show matches</div>
       <div className="reg-top">
         <select value={player} onChange={(e) => setPlayer(e.target.value)} aria-label="Player">
           <option value="">Player: All</option>{players.map((p) => <option key={p} value={p}>{p}</option>)}
@@ -62,6 +95,7 @@ function Register({ now }) {
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
           <option value="">Status: All</option>{Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        {pair && <button type="button" className="clr" onClick={() => setPair('')}>{pair.replace('|', ' vs ')} ×</button>}
         <select value={year} onChange={(e) => setYear(e.target.value)} aria-label="Year">
           <option value="">Year: All</option>{years.map((y) => <option key={y} value={y}>{y}</option>)}
         </select>
@@ -69,20 +103,24 @@ function Register({ now }) {
       <div className="tw">
         <table className="reg">
           <thead>
-            <tr><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player 1</th><th style={{ textAlign: 'center' }}>Score</th><th>Player 2</th><th>Format</th><th>Map</th><th>VOD</th></tr>
+            <tr><th>Date</th><th>Status</th><th style={{ textAlign: 'right' }}>Player</th><th style={{ textAlign: 'center' }}>Score</th><th>Player</th><th>Format</th><th>Map</th><th>VOD</th></tr>
           </thead>
           <tbody>
             {rows.map((m) => {
               const st = statusOf(m, now);
-              const w = winnerOf(m);
-              const s = scoreOf(m);
+              // players in alphabetical order, so the winner is not always on the same side
+              const o = m.players[0].name.localeCompare(m.players[1].name) <= 0 ? [0, 1] : [1, 0];
+              const w0 = winnerOf(m);
+              const w = w0 === null ? null : o.indexOf(w0);
+              const s0 = scoreOf(m);
+              const s = [s0[o[0]], s0[o[1]]];
               return (
                 <tr key={m.id} className="rowlink" onClick={() => navigate(`/show-matches/${m.id}`)}>
-                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(m.startAt)}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(m.startAt)}</td>
                   <td><span className={'badge ' + (st === 'finished' ? 'b-done' : st === 'live' ? 'b-live' : 'b-gold')}>{STATUS_LABEL[st]}</span></td>
-                  <td className={'p' + (w === 1 ? ' l' : '')} style={{ textAlign: 'right' }}>{m.players[0].name}</td>
+                  <td className={'p' + (w === 1 ? ' l' : '')} style={{ textAlign: 'right' }}>{m.players[o[0]].name}</td>
                   <td className="scr" style={w === null ? { color: '#a0aab5' } : undefined}>{w === null ? 'vs' : `${s[0]} : ${s[1]}`}</td>
-                  <td className={'p' + (w === 0 ? ' l' : '')}>{m.players[1].name}</td>
+                  <td className={'p' + (w === 0 ? ' l' : '')}>{m.players[o[1]].name}</td>
                   <td>Bo{m.bestOf}</td>
                   <td>{m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ')}</td>
                   <td>{m.vod ? <a className="lk" href={m.vod} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>YouTube</a> : <span style={{ color: '#a0aab5' }}>Pending</span>}</td>
@@ -121,7 +159,6 @@ export default function ShowMatches() {
       <h1 className="pt">Show Matches</h1>
       <p className="sub">{INTRO}</p>
       <Overview now={now} />
-      <div className="sec">All show matches</div>
       <Register now={now} />
     </div>
   );

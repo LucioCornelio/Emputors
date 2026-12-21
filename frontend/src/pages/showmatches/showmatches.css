@@ -179,3 +179,15 @@
 .smx .h2hrow { display:grid; grid-template-columns:100px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-top:1px solid #23262e; font-size:13.5px; }
 .smx a.h2hrow:hover { background:#1f2129; }
 .smx .pimg { position:absolute; inset:0; background-size:cover; background-position:inherit; }
+
+.smx .pairs { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px; }
+.smx .pair { all:unset; box-sizing:border-box; cursor:pointer; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+.smx .pair:hover, .smx .pair.on { border-color:var(--gold); }
+.smx .pair .pr { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; font-weight:700; color:#fff; font-size:15px; }
+.smx .pair .pr span:last-child { text-align:right; }
+.smx .pair .pr span.l { color:var(--dim); }
+.smx .pair .pr b { font-family:Cinzel, serif; font-weight:900; font-size:26px; color:var(--gold); }
+.smx .pair .hist { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+.smx .pair .hist span { font-size:12px; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:2px 7px; }
+.smx .pair small { color:var(--dim); font-size:12px; text-align:center; }
+.smx .reg-top .clr { all:unset; cursor:pointer; border:1px solid var(--gold); color:var(--gold); border-radius:8px; padding:6px 12px; font-size:13px; }
