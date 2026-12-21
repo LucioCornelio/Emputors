@@ -4,6 +4,9 @@
 //   startAt     ISO date and time with the Madrid offset, or only the date ('YYYY-MM-DD') when the time is unknown
 //   players     [p1, p2]: p1 is home (left), p2 is away (right). { name, handle, elo, odds (AoE Buddy % before the match, optional),
 //               win, lose (portraits), facing ('left' | 'right': where the portrait looks; it is mirrored when it would look outwards) }
+//   label       optional name shown with the match (e.g. 'Cave Cup')
+//   endAt       optional last day ('YYYY-MM-DD') when the match was played over several days
+//   vods        optional, several videos: [{ label, url, date }]; each game then says which one with day (index)
 //   bestOf, maps, rules, casters, vod (YouTube url, '' = pending), vodNote (optional note under the VOD, e.g. games missing from it)
 //   tape        pre-match AoE Buddy comparison frozen on the day: [label, p1 value, p2 value] (optional)
 //   stickers    sticker shown for each player after losing (index = player)
@@ -12,6 +15,36 @@
 const IMG = '/stream/showmatch/';
 
 export const SHOW_MATCHES = [
+  {
+    id: 'cave-cup-2023',
+    label: 'Cave Cup',
+    startAt: '2023-06-21',
+    endAt: '2023-06-29',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'LucioCornelio', handle: 'LucioCornelio', win: IMG + 'luciocornelio_win.webp', lose: IMG + 'luciocornelio_lose.webp', facing: 'left' },
+    ],
+    bestOf: 11,
+    maps: [],
+    rules: ['Best of 11: first to 6 wins takes the match.', 'Played over three streams.'],
+    casters: [],
+    vod: 'https://youtube.com/live/sihy8sgs23k',
+    vods: [
+      { label: 'Day 1', url: 'https://youtube.com/live/sihy8sgs23k', date: '2023-06-21' },
+      { label: 'Day 2', url: 'https://youtube.com/live/IndzleLzXK0', date: '2023-06-23' },
+      { label: 'Day 3', url: 'https://youtube.com/live/mfYyn1YacfE', date: '2023-06-29' },
+    ],
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: '', civs: ['Bohemians', 'Japanese'], winner: 1, duration: '', day: 0, vodAt: '0:52' },
+      { map: '', civs: ['Turks', 'Berbers'], winner: 1, duration: '', day: 0, vodAt: '20:06' },
+      { map: '', civs: ['Celts', 'Malians'], winner: 1, duration: '', day: 1, vodAt: '4:37' },
+      { map: '', civs: ['Mongols', 'Magyars'], winner: 1, duration: '', day: 1, vodAt: '9:59' },
+      { map: '', civs: ['Incas', 'Huns'], winner: 1, duration: '', day: 2, vodAt: '7:01' },
+      { map: '', civs: ['Franks', 'Burgundians'], winner: 1, duration: '', day: 2, vodAt: '28:23' },
+    ],
+  },
   {
     id: 'caronte-vs-ruizk-2024',
     startAt: '2024-05-25',
@@ -232,4 +265,10 @@ export function pairRecords(list = SHOW_MATCHES) {
     if (!out[key]) out[key] = { names, ...headToHead({ players: names.map((name) => ({ name })) }, list) };
   }
   return Object.values(out).sort((a, b) => b.matches.length - a.matches.length || a.names[0].localeCompare(b.names[0]));
+}
+
+// Videos of a show match: the vods list when it was played over several streams, else the single vod
+export function vodList(m) {
+  if (m.vods?.length) return m.vods;
+  return [{ label: '', url: m.vod }];
 }

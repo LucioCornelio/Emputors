@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, pairRecords, fmtDate, fmtTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, playerRecords, pairRecords, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
 import { Countdown, Portrait } from './parts';
 import './showmatches.css';
@@ -116,14 +116,16 @@ function Register({ now }) {
               const s = [s0[o[0]], s0[o[1]]];
               return (
                 <tr key={m.id} className="rowlink" onClick={() => navigate(`/show-matches/${m.id}`)}>
-                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(m.startAt)}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(m.startAt)}{m.label && <div style={{ color: '#d4a94a', fontSize: 12 }}>{m.label}</div>}</td>
                   <td><span className={'badge ' + (st === 'finished' ? 'b-done' : st === 'live' ? 'b-live' : 'b-gold')}>{STATUS_LABEL[st]}</span></td>
                   <td className={'p' + (w === 1 ? ' l' : '')} style={{ textAlign: 'right' }}>{m.players[o[0]].name}</td>
                   <td className="scr" style={w === null ? { color: '#a0aab5' } : undefined}>{w === null ? 'vs' : `${s[0]} : ${s[1]}`}</td>
                   <td className={'p' + (w === 0 ? ' l' : '')}>{m.players[o[1]].name}</td>
                   <td>Bo{m.bestOf}</td>
-                  <td>{m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ')}</td>
-                  <td>{m.vod ? <a className="lk" href={m.vod} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>YouTube</a> : <span style={{ color: '#a0aab5' }}>Pending</span>}</td>
+                  <td>{m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ') || '-'}</td>
+                  <td>{vodList(m).some((v) => v.url)
+                    ? vodList(m).filter((v) => v.url).map((v, i, arr) => <span key={i}>{i > 0 && ' · '}<a className="lk" href={v.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{arr.length > 1 ? v.label : 'YouTube'}</a></span>)
+                    : <span style={{ color: '#a0aab5' }}>Pending</span>}</td>
                 </tr>
               );
             })}

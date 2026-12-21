@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, fmtDate, fmtTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow, useLiveGames, civIcon, youtubeId } from './common';
 import { Countdown, Crown, Portrait } from './parts';
 import './showmatches.css';
@@ -131,10 +131,12 @@ function Result({ m }) {
   const w = winnerOf(m);
   const l = 1 - w;
   const s = scoreOf(m);
-  const yt = youtubeId(m.vod);
+  const vods = vodList(m);
   const upset = m.players[w].odds < m.players[l].odds;
   const hasTime = m.games.some((g) => g.duration);
-  const hasVodAt = yt && m.games.some((g) => g.vodAt);
+  const gameVod = (g) => youtubeId(vods[g.day || 0]?.url);
+  const hasMap = m.games.some((g) => g.map);
+  const hasVodAt = m.games.some((g) => g.vodAt && gameVod(g));
   const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
   return (
     <>
@@ -148,7 +150,7 @@ function Result({ m }) {
           <div className="final">{s[w]}<em>:</em>{s[l]}</div>
           <div className="fnames"><span>{m.players[w].name}</span><span>{m.players[l].name}</span></div>
           <div className="meta" style={{ marginTop: 14 }}>
-            {fmtDate(m.startAt, { weekday: undefined })} · Best of {m.bestOf} · {m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ')}{upset ? ` · Upset (${m.players[w].odds}% odds)` : ''}
+            {m.label ? `${m.label} · ` : ''}{fmtDate(m.startAt, { weekday: undefined })}{m.endAt ? ` to ${fmtDate(m.endAt, { weekday: undefined })}` : ''} · Best of {m.bestOf} · {m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ') || 'Maps not recorded'}{upset ? ` · Upset (${m.players[w].odds}% odds)` : ''}
           </div>
         </div>
         {m.stickers?.[l] && <div className="stk"><img src={m.stickers[l]} alt="" /><small>NEW STICKER UNLOCKED</small></div>}
@@ -159,16 +161,16 @@ function Result({ m }) {
             <h2>Games</h2>
             <div className="note">Winner in bold</div>
             <div className="tscroll"><table className="games">
-              <thead><tr><th>#</th><th>Map</th><th>{m.players[0].name}</th><th>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}{hasVodAt && <th>Watch</th>}</tr></thead>
+              <thead><tr><th>#</th>{hasMap && <th>Map</th>}<th>{m.players[0].name}</th><th>{m.players[1].name}</th><th>Winner</th>{hasTime && <th>Time</th>}{hasVodAt && <th>Watch</th>}</tr></thead>
               <tbody>
                 {m.games.map((g, i) => (
                   <tr key={i}>
                     <td>{i + 1}</td>
-                    <td>{g.map}</td>
+                    {hasMap && <td>{g.map || '-'}</td>}
                     {[0, 1].map((k) => <td key={k}><span className={'civ ' + (g.winner === k ? 'w' : 'l')}><img src={civIcon(g.civs[k])} alt="" />{g.civs[k]}</span></td>)}
                     <td><span className="wtag" style={{ color: P_COLORS[g.winner] }}>{m.players[g.winner].name}</span></td>
                     {hasTime && <td>{g.duration || '-'}</td>}
-                    {hasVodAt && <td>{g.vodAt ? <a className="lk" href={`https://www.youtube.com/watch?v=${yt}&t=${secs(g.vodAt)}s`} target="_blank" rel="noreferrer" style={{ whiteSpace: 'nowrap' }} title="Watch this game on YouTube">{g.vodAt}</a> : '-'}</td>}
+                    {hasVodAt && <td>{g.vodAt && gameVod(g) ? <a className="lk" href={`https://www.youtube.com/watch?v=${gameVod(g)}&t=${secs(g.vodAt)}s`} target="_blank" rel="noreferrer" style={{ whiteSpace: 'nowrap' }} title="Watch this game on YouTube">{vods.length > 1 && <small style={{ display: 'block', color: '#a0aab5' }}>{vods[g.day || 0].label}</small>}{g.vodAt}</a> : '-'}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -178,13 +180,21 @@ function Result({ m }) {
         </div>
         <div>
           <div className="box">
-            <h2>Full VOD</h2>
+            <h2>{vods.length > 1 ? 'Full VODs' : 'Full VOD'}</h2>
             {m.casters?.length > 0 && <div className="note">Cast by {m.casters.join(' and ')}</div>}
-            <div className="vod" style={{ backgroundImage: `url(${m.banner})` }}>
-              {yt
-                ? <iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={`${m.players[0].name} vs ${m.players[1].name}`} allow="encrypted-media; picture-in-picture" allowFullScreen />
-                : <div className="pending">VOD coming soon</div>}
-            </div>
+            {vods.map((v, i) => {
+              const id = youtubeId(v.url);
+              return (
+                <div key={i} style={{ marginTop: i ? 16 : 0 }}>
+                  {v.label && <div className="note" style={{ margin: '0 0 6px' }}>{v.label}{v.date ? ` · ${fmtDate(v.date, { weekday: undefined })}` : ''}</div>}
+                  <div className="vod" style={{ backgroundImage: `url(${m.banner})` }}>
+                    {id
+                      ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${m.players[0].name} vs ${m.players[1].name}${v.label ? ` (${v.label})` : ''}`} allow="encrypted-media; picture-in-picture" allowFullScreen />
+                      : <div className="pending">VOD coming soon</div>}
+                  </div>
+                </div>
+              );
+            })}
             {m.vodNote && <div className="note" style={{ margin: '10px 0 0' }}>{m.vodNote}</div>}
           </div>
           {m.players.every((p) => p.elo) && (
@@ -216,7 +226,7 @@ export default function ShowMatchPage() {
   const liveDone = status === 'live' && liveGames && winnerOf(m, liveGames) !== null && liveGames.length >= winsNeeded(m);
   return (
     <div className="smx">
-      <div className="crumb"><Link to="/show-matches">Show Matches</Link> / <b>{m.players[0].name} vs {m.players[1].name}</b></div>
+      <div className="crumb"><Link to="/show-matches">Show Matches</Link> / <b>{m.label ? `${m.label}: ` : ''}{m.players[0].name} vs {m.players[1].name}</b></div>
       {status === 'finished' || liveDone
         ? <Result m={liveDone ? { ...m, games: liveGames } : m} />
         : <Preview m={m} now={now} live={status === 'live'} liveGames={liveGames} />}
