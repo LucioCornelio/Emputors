@@ -45,7 +45,7 @@ export const ROSTER = [
     opening: 'Milicias into Men-at-Arms.',
   },
   {
-    id: 'luciocornelio', name: 'LucioCornelio', aka: ['Sila "Felix"'], title: 'El Emperador sin Ejército', active: true,
+    id: 'luciocornelio', name: 'LucioCornelio', aka: ['Sila "Felix"'], title: 'El Dictador', active: true,
     quote: '¿Dónde está tu ejército?',
     bio: 'Llega a caballo, con pose de emperador y una economía diseñada para ganar dentro de cuarenta minutos. El pequeño detalle es que las partidas duran veinte.',
     move: { name: 'Allied Proscription', text: 'Olfato infalible para el aliado sin ejército o sin mejoras, que pasa directo a la lista con un "¿Dónde está tu ejército?". Siempre justo después de perder el suyo.' },
