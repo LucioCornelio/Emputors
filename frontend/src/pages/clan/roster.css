@@ -35,3 +35,4 @@
 .roster .lore-in p { font-size:16.5px; line-height:1.65; color:#e6dcc4; margin:0 0 16px; }
 .roster .lore-in .motto { font-size:28px; margin-top:22px; }
 @media (max-width:600px) { .roster .lore-in { padding:26px 20px; } .roster .lore-band { padding:22px 18px; } .roster .lore-band::before, .roster .lore-hero::before { width:100%; opacity:.35; } }
+.roster .rfact b.mv { color:#fff; font-weight:800; }
