@@ -53,7 +53,7 @@ Last update: 9 Dec 2026 (Team Games manual audit, Step 4).
 3. **Hybrid build:** assumptions from his Excel confirmed by Javier on 12 Nov 2026.
 4. **More visual adjustments to build order rows:** Javier announced more; wait for his list.
 5. Start villager count is fixed at 3; civs that start with more villagers would need a field in the build.
-6. Placeholders without content: Past Events, Hall of Fame, Roster, About.
+6. Placeholders without content: Past Events, Hall of Fame, About.
 7. `TODO.md`: tag cloud in Advanced Search, clean old icons, bold numbers and keywords (done for build orders).
 
 ## Ideas para más adelante
