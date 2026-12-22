@@ -1,17 +1,14 @@
-import { useState } from 'react';
 import { ROSTER } from '../../content/roster';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './roster.css';
 
-// Clan Roster: one card per player. Hover (or tap) shows the defeat portrait.
+// Clan Roster: one card per player with the victory portrait.
 function Card({ p }) {
-  const [lose, setLose] = useState(false);
   return (
     <article className={'rcard' + (p.active ? '' : ' off')}>
-      <div className={'rpic' + (lose ? ' lose' : '')} onClick={() => setLose(!lose)} title="Tap to switch portrait">
-        <i className="w" style={{ backgroundImage: `url(${p.win})` }} />
-        <i className="l" style={{ backgroundImage: `url(${p.lose})` }} />
+      <div className="rpic">
+        <i style={{ backgroundImage: `url(${p.win})` }} />
         {p.role && <span className="badge b-gold rrole">{p.role}</span>}
         {!p.active && <span className="badge b-done rrole">Inactive</span>}
         <div className="rname">
@@ -37,7 +34,7 @@ export default function Roster() {
   return (
     <div className="smx roster">
       <h1 className="pt">Clan Roster</h1>
-      <p className="sub">The players of Emputors, their signature moves and their favourite openings. Hover over a portrait to see how the game usually ends.</p>
+      <p className="sub">The players of Emputors, their signature moves and their favourite openings.</p>
       <div className="sec">Active players · {active.length}</div>
       <div className="rgrid">{active.map((p) => <Card key={p.id} p={p} />)}</div>
       <div className="sec" style={{ marginTop: 40 }}>Inactive · {inactive.length}</div>
