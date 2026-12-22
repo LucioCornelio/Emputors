@@ -18,7 +18,7 @@ function Card({ p }) {
       </div>
       <div className="rbody">
         {p.aka?.length > 0 && <div className="raka">aka {p.aka.join(' · ')}</div>}
-        {p.quote && <blockquote>"{p.quote}"</blockquote>}
+        {p.quote && <blockquote>{[].concat(p.quote).map((q) => <div key={q}>"{q}"</div>)}</blockquote>}
         <p>{p.bio}</p>
         {p.move && <div className="rfact"><small>Signature move</small>{p.move}</div>}
         {p.opening && <div className="rfact"><small>Favourite opening</small>{p.opening}</div>}
