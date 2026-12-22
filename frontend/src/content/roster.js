@@ -40,7 +40,7 @@ export const ROSTER = [
   {
     id: 'ersabo', name: 'ErSabo', title: 'El Alquimista Blanco', active: true,
     quote: ['Por aquí todo bien.', 'Me han follao.'],
-    bio: 'Alquimista, filósofo y optimista profesional. Tuvo al clan entero esperando un TG por no rendirse en una ranked perdida: "Quiero ver hasta dónde soy capaz de llegar". Spoiler: no muy lejos.',
+    bio: 'Alquimista, filósofo y optimista profesional. Su ejército huyó, su castillo cayó y su rey murió. Él siguió: "Quiero ver hasta dónde soy capaz de llegar". La historia no recoge la respuesta.',
     move: { name: 'War Report', text: 'Primera consulta sobre su estado: "Por aquí todo bien". Segunda consulta, dos minutos después: "Me han follao".' },
     opening: 'Milicias into Men-at-Arms.',
   },
