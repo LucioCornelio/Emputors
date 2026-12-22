@@ -16,7 +16,7 @@ const pics = (id) => ({ win: `${IMG}${id}_win.webp` });
 
 export const ROSTER = [
   {
-    id: 'ruizk', name: 'Ruizk', aka: ['ruizcanela'], role: 'Team Captain',
+    id: 'ruizk', name: 'Ruizk', role: 'Team Captain',
     title: 'Presidente del Club del Llanto', active: true,
     quote: 'Aquí me han follao.',
     bio: 'Capitán del equipo, presidente del Club del Llanto y fiel a una sola apertura, con la lealtad de quien sigue a un equipo que baja todos los años. El rival sabe lo que viene; Ruizk sabe que el rival lo sabe. Y aun así, ahí van las dos galerías. Lo que le mata no es el rival: es su propio muro.',
@@ -45,14 +45,14 @@ export const ROSTER = [
     opening: 'Milicias into Men-at-Arms.',
   },
   {
-    id: 'luciocornelio', name: 'LucioCornelio', aka: ['Sila "Felix"'], title: 'El Dictador', active: true,
+    id: 'luciocornelio', name: 'LucioCornelio', title: 'El Dictador', active: true,
     quote: '¿Dónde está tu ejército?',
     bio: 'Llega a caballo, con pose de emperador y una economía diseñada para ganar dentro de cuarenta minutos. El pequeño detalle es que las partidas duran veinte.',
-    move: { name: 'Allied Proscription', text: 'Olfato infalible para el aliado sin ejército o sin mejoras, que pasa directo a la lista con un "¿Dónde está tu ejército?". Siempre justo después de perder el suyo.' },
+    move: { name: 'Allied Proscription', text: 'Olfato infalible para el aliado sin mejoras: en cuanto ese aliado pierde su ejército, pasa directo a la lista con un "¿Dónde está tu ejército?".' },
     opening: 'Scouts y boom into death.',
   },
   {
-    id: 'ryzenvelos', name: 'Ryzenvelos', aka: ['Ryzen'], title: 'El Scout Kamikaze', active: true,
+    id: 'ryzenvelos', name: 'Ryzenvelos', title: 'El Scout Kamikaze', active: true,
     quote: 'Perdí el scout contra el TC.',
     bio: 'Juega con el aplomo de un caballero y explora con la prudencia de un kamikaze. Su scout no explora el mapa: va directo a presentar sus respetos al TC enemigo, y de esa visita no vuelve nadie.',
     move: { name: 'Scout Express', text: 'Envío urgente del scout al TC rival, sin acuse de recibo. Llega siempre a su destino; la vuelta no entra en el servicio.' },
@@ -66,7 +66,7 @@ export const ROSTER = [
     opening: 'Ninguna. Ni la ha tenido ni se la espera.',
   },
   {
-    id: 'squadrano', name: 'Squadrano', aka: ['pacoseno'], title: 'El Estratega del Cartabón', active: true,
+    id: 'squadrano', name: 'Squadrano', title: 'El Estratega del Cartabón', active: true,
     bio: 'Líder de la squadra, armado con escuadra, cartabón y ondas de seno y coseno. Fuera del juego cambia de opinión cada cinco minutos; dentro, jamás: muros largos, un solo TC y una bola de arqueros que le dura toda la partida.',
     move: { name: 'Shotelai', text: 'Cuadre o no cuadre, venga a cuento o no, acaba haciendo shotelai.' },
     opening: 'Etíopes, muros largos, un TC y bola de arqueros.',

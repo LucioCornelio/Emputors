@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { LORE } from '../../content/lore';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
@@ -14,6 +15,7 @@ export default function About() {
           <h2 className="cz">{LORE.title}</h2>
           {LORE.paragraphs.map((t) => <p key={t}>{t}</p>)}
           <div className="motto cz">{LORE.motto}</div>
+          <Link className="lk" to="/clan/roster">Meet the Clan Roster</Link>
         </div>
       </div>
     </div>
