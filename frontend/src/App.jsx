@@ -14,7 +14,7 @@ import Showmatch from './pages/stream/Showmatch';
 import ShowmatchControl from './pages/stream/ShowmatchControl';
 import ShowMatches from './pages/showmatches/ShowMatches';
 import ShowMatchPage from './pages/showmatches/ShowMatchPage';
-import { EmputorsCups, ClanParticipations, HallOfFame } from './pages/showmatches/TournamentPages';
+import { EmputorsTournaments, ClanParticipations, HallOfFame } from './pages/showmatches/TournamentPages';
 
 // F5 keeps the scroll position (see scrollMemory.js); needs the router, so it lives inside it
 const ScrollMemory = () => { useScrollMemory(); return null; };
@@ -61,7 +61,8 @@ function App() {
           
           {/* Tournament routes */}
           <Route path="/tournaments/current" element={<CurrentEvent />} />
-          <Route path="/tournaments/cups" element={<EmputorsCups />} />
+          <Route path="/tournaments/internal" element={<EmputorsTournaments />} />
+          <Route path="/tournaments/cups" element={<Navigate to="/tournaments/internal" replace />} />
           <Route path="/tournaments/participations" element={<ClanParticipations />} />
           <Route path="/tournaments/past-events" element={<Navigate to="/tournaments/participations" replace />} />
           <Route path="/tournaments/hall-of-fame" element={<HallOfFame />} />
