@@ -22,8 +22,8 @@ const ScrollMemory = () => { useScrollMemory(); return null; };
 // 1. Clan Wars VII import
 import ClanWarsVII from './pages/ClanWarsVII'; 
 import Roster from './pages/clan/Roster';
+import About from './pages/clan/About';
 
-const About = () => <div style={{ padding: '3rem', color: '#fff', textAlign: 'center' }}><h2>🛡️ About</h2><p>Philosophy and Rules...</p></div>;
 
 // Stream overlays (/stream/...) render alone: no navbar, transparent background for Streamlabs
 function StreamOrSite({ children }) {

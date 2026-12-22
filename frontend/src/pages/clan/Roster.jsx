@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { ROSTER } from '../../content/roster';
+import { LORE } from '../../content/lore';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './roster.css';
@@ -35,6 +37,11 @@ export default function Roster() {
     <div className="smx roster">
       <h1 className="pt">Clan Roster</h1>
       <p className="sub">The players of Emputors, their signature moves and their favourite openings.</p>
+      <div className="lore-band">
+        <p>{LORE.short}</p>
+        <div className="motto cz">{LORE.motto}</div>
+        <Link className="lk" to="/clan/about">Read the lore</Link>
+      </div>
       <div className="sec">Active players · {active.length}</div>
       <div className="rgrid">{active.map((p) => <Card key={p.id} p={p} />)}</div>
       <div className="sec" style={{ marginTop: 40 }}>Inactive · {inactive.length}</div>
