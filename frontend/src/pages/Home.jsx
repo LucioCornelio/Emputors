@@ -145,7 +145,7 @@ const Home = () => {
         <img src="/logo_emputors.png" alt="Emputors Logo" style={s.heroLogo} />
         <p style={s.heroSubtitle}>Age of Empires II Official Clan Portal</p>
         <div style={s.buttonContainer}>
-          <Link to="/tournaments/current" style={s.btnGold}>CURRENT EVENT</Link>
+          <Link to="/tournaments/master-of-puppets" style={s.btnGold}>CURRENT EVENT</Link>
           <Link to="/academy/build-orders" style={s.btnGhost}>BUILD ACADEMY</Link>
         </div>
       </div>
@@ -190,10 +190,10 @@ const Home = () => {
         <div style={s.card}>
           <h2 style={s.cardTitle}>🏆 Active Tournament</h2>
           <div style={{ backgroundColor: '#161920', border: `1px solid ${C.border}`, borderRadius: '6px', padding: '20px', textAlign: 'center' }}>
-            <h3 style={{ color: '#fff', margin: '0 0 5px 0', fontSize: '18px' }}>LEAT 11</h3>
-            <p style={{ color: C.textDim, fontSize: '13px', margin: '0 0 15px 0' }}>Group Stage in progress</p>
-            <Link to="/tournaments/current" style={{ color: C.cyan, textDecoration: 'none', fontSize: '13px', fontWeight: 'bold', borderBottom: `1px dashed ${C.cyan}`, paddingBottom: '2px' }}>
-              View Bracket & Results →
+            <h3 style={{ color: '#fff', margin: '0 0 5px 0', fontSize: '18px' }}>Master of Puppets</h3>
+            <p style={{ color: C.textDim, fontSize: '13px', margin: '0 0 15px 0' }}>Internal tournament · To be confirmed</p>
+            <Link to="/tournaments/master-of-puppets" style={{ color: C.cyan, textDecoration: 'none', fontSize: '13px', fontWeight: 'bold', borderBottom: `1px dashed ${C.cyan}`, paddingBottom: '2px' }}>
+              View groups and rules →
             </Link>
           </div>
         </div>

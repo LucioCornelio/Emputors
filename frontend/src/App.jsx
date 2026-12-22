@@ -60,7 +60,8 @@ function App() {
           <Route path="/academy/guides/:guideId" element={<GuidePage />} />
           
           {/* Tournament routes */}
-          <Route path="/tournaments/current" element={<CurrentEvent />} />
+          <Route path="/tournaments/master-of-puppets" element={<CurrentEvent />} />
+          <Route path="/tournaments/current" element={<Navigate to="/tournaments/master-of-puppets" replace />} />
           <Route path="/tournaments/internal" element={<EmputorsTournaments />} />
           <Route path="/tournaments/cups" element={<Navigate to="/tournaments/internal" replace />} />
           <Route path="/tournaments/participations" element={<ClanParticipations />} />

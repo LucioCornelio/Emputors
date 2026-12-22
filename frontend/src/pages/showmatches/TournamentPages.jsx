@@ -5,7 +5,7 @@ import './showmatches.css';
 // Tournaments menu: Emputors Tournaments (internal), Clan Participations (external), Hall of Fame (internal champions).
 
 const INTERNAL = [
-  { name: 'Master of Puppets', text: 'Internal tournament · Planned, to be confirmed', img: '/fondo_torneo.png', status: 'Coming soon' },
+  { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.png', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches' },
 ];
 
 export function EmputorsTournaments() {
@@ -16,13 +16,13 @@ export function EmputorsTournaments() {
       <p className="sub">Internal tournaments of the clan.</p>
       <div className="grid">
         {INTERNAL.map((t) => (
-          <div className="card" key={t.name}>
+          <Link className="card" key={t.name} to={t.to}>
             <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className="badge b-gold">Planned</span></div>
             <div className="body">
               <h3>{t.name}</h3><p>{t.text}</p>
-              <div className="res"><span /><span style={{ color: '#ffd700' }}>{t.status}</span></div>
+              <div className="res"><span /><span style={{ color: '#ffd700' }}>{t.link}</span></div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
@@ -30,7 +30,6 @@ export function EmputorsTournaments() {
 }
 
 const PARTICIPATIONS = [
-  { name: 'LEAT 11', text: '2v2 league · Arabia and Arena', img: '/maps/Arena.png', to: '/tournaments/current', link: 'Standings and matches' },
   { name: 'Clan Wars VII', text: '3v3 clan wars · Emputors team', img: '/maps/Arabia.png', to: '/tools/clan-wars-vii', link: 'Draft tool archive' },
 ];
 
