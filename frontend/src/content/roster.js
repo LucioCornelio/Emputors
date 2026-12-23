@@ -67,7 +67,7 @@ export const ROSTER = [
   },
   {
     id: 'squadrano', name: 'Squadrano', title: 'El Estratega del Cartabón', active: true,
-    bio: 'Líder de la squadra, armado con escuadra, cartabón y ondas de seno y coseno. Fuera del juego cambia de opinión cada cinco minutos; dentro, jamás: muros largos, un solo TC y una bola de arqueros que le dura toda la partida.',
+    bio: 'Líder de la squadra, armado con escuadra, cartabón y ondas de seno y coseno. Fuera del juego cambia de opinión cada cinco minutos; dentro, jamás: muros largos, un solo TC y una bola de arqueros. Cuando se acaba la bola, se acaba la partida.',
     move: { name: 'Shotelai', text: 'Cuadre o no cuadre, venga a cuento o no, acaba haciendo shotelai.' },
     opening: 'Etíopes, muros largos, un TC y bola de arqueros.',
   },
