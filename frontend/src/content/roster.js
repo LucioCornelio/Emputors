@@ -62,7 +62,7 @@ export const ROSTER = [
     id: 'sarmadillo', name: 'Sarmadillo', aka: ['antoniosar69', 'Panete'], title: 'El Almirante Armadillo', active: true,
     quote: 'Pelitos para adentro.',
     bio: 'No tiene apertura, no tiene plan y en la early no le queda ni dignidad: se come todos los palos y todas las humillaciones del mapa. Pero el armadillo no muere. Se enrosca y espera.',
-    move: { name: 'Prolapse', text: 'Tras una early de castigo y humillación, y corto de aldeanos hasta el final, reaparece en el late con un ejército de 140 unidades. Solo hay un problema: para entonces sus compañeros suelen estar ya muertos.' },
+    move: { name: 'Prolapse', text: 'Tras una early de castigo y humillación, y corto de aldeanos hasta el final, reaparece en el late con un ejército de 140 unidades. Solo hay un problema: para entonces sus compañeros suelen estar ya muertos. Aun así, firma algunas de las remontadas más épicas del clan, en TG y en 1v1.' },
     opening: 'Ninguna. Ni la ha tenido ni se la espera.',
   },
   {
