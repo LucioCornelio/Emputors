@@ -217,3 +217,16 @@
   .trn-duel .du-mid { padding:20px 10px; }
   .du-s { font-size:44px; } .du-row { gap:12px; } .du-n .plk b { font-size:16px; }
 }
+
+/* Double elimination in one grid: winners final (M3) and losers final (M5) both join into the grand final */
+.trk2 { --mh:112px; display:grid; grid-template-columns:250px 40px 250px 40px 270px; grid-template-rows:var(--mh) var(--mh) var(--mh) 56px var(--mh); row-gap:14px; align-items:center; min-width:880px; }
+.trk2 .mt { height:var(--mh); box-sizing:border-box; }
+.trk2 .ln { height:2px; background:#4a4d56; }
+.trk2 .lsec { align-self:end; margin:0 0 -4px; }
+.trk2 .join { position:relative; align-self:stretch; }
+.trk2 .join b { position:absolute; left:0; width:30px; top:calc(var(--mh) / 2); bottom:calc(var(--mh) / 2); border:2px solid #4a4d56; border-left:0; }
+.trk2 .join i { position:absolute; left:30px; right:0; top:50%; height:2px; background:#4a4d56; }
+.trk2 .join.gf b { border-color:#6b5420; }
+.trk2 .join.gf i { background:#6b5420; left:30px; }
+.trk2 .gfbox { position:relative; align-self:center; }
+.trk2 .gfbox .sec { position:absolute; bottom:100%; left:0; margin:0 0 8px; }
