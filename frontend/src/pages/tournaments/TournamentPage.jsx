@@ -77,62 +77,104 @@ function Bracket({ t }) {
   );
 }
 
-// 1v1 league: group table, the seven matchdays, then semi-finals, 3rd place match and grand final
-function League({ t }) {
+// 1v1 league tournaments: tab Play-offs (semi-finals, final, 3rd place, final standings) and tab Group stage (table and crosstable)
+function Face({ t, id, size }) {
+  const team = teamOf(t, id);
+  return <img className="face" src={team.logo} alt="" style={size ? { width: size, height: size } : undefined} />;
+}
+
+function PoBox({ t, m, final }) {
+  const s = scoreOf(m), w = winnerOf(m);
+  const row = (id, sc) => (
+    <div className={'po-r' + (w === id ? '' : ' l')}>
+      <Face t={t} id={id} />
+      <span className="n">{teamOf(t, id).name}</span>
+      <span className="s cz">{sc}</span>
+    </div>
+  );
+  return (
+    <Link to={`/tournaments/${t.id}/${m.id}`} className={'po-box' + (final ? ' hl' : '')}>
+      <div className="hd"><span>{m.round} · Bo{m.bo}</span>{m.vod ? <i className="v">▶ VOD</i> : <i>No video</i>}</div>
+      {row(m.a, s.a)}
+      {row(m.b, s.b)}
+    </Link>
+  );
+}
+
+function Playoffs({ t }) {
   const by = (slot) => t.matches.find((m) => m.slot === slot);
   const table = leagueTable(t);
-  const days = [...new Set(t.matches.filter((m) => m.matchday).map((m) => m.matchday))];
-  const rest = (d) => t.teams.find((x) => !t.matches.some((m) => m.matchday === d && (m.a === x.id || m.b === x.id)));
+  const seed = (id) => table.findIndex((r) => r.id === id) + 1;
   return (
     <>
-      <div className="sec">Group stage</div>
+      <div className="po-grid">
+        <div className="po-col">
+          <small>Semi-finals</small>
+          <PoBox t={t} m={by('SF1')} />
+          <PoBox t={t} m={by('SF2')} />
+        </div>
+        <div className="po-col">
+          <small className="gold">Grand final</small>
+          <PoBox t={t} m={by('GF')} final />
+          <small style={{ marginTop: 18 }}>3rd place match</small>
+          <PoBox t={t} m={by('3RD')} />
+        </div>
+      </div>
+      <div className="sec" style={{ marginTop: 30 }}>Final standings</div>
+      <div className="po-stand">
+        {t.standings.map((id, i) => (
+          <TeamLink key={id} t={t} id={id} className={'box po-st' + (i === 0 ? ' win' : '')}>
+            <b className="cz">{i + 1}</b>
+            <Face t={t} id={id} />
+            <span>{teamOf(t, id).name}{i >= 4 && <small>Group stage, {seed(id)}th</small>}</span>
+          </TeamLink>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function GroupStage({ t }) {
+  const table = leagueTable(t);
+  const ids = table.map((r) => r.id);
+  const group = t.matches.filter((m) => m.matchday);
+  const find = (x, y) => group.find((m) => (m.a === x && m.b === y) || (m.a === y && m.b === x));
+  return (
+    <>
       <div className="box lg-wrap">
-        <table className="lg-tab">
-          <thead><tr><th>#</th><th>Player</th><th>Matches</th><th>Games</th></tr></thead>
+        <table className="lg-tab xt">
+          <thead>
+            <tr>
+              <th>#</th><th>Player</th><th>W-L</th><th>Games</th>
+              {ids.map((id) => <th key={id} className="c" title={teamOf(t, id).name}><Face t={t} id={id} size={30} /></th>)}
+            </tr>
+          </thead>
           <tbody>
-            {table.map((r, i) => {
-              const team = teamOf(t, r.id);
-              return (
-                <tr key={r.id} className={i < 4 ? 'q' : ''}>
-                  <td className="cz">{i + 1}</td>
-                  <td><TeamLink t={t} id={r.id} className="lg-pl"><img src={team.logo} alt="" /><b>{team.name}</b></TeamLink></td>
-                  <td><b>{r.w}</b> W · {r.l} L</td>
-                  <td>{r.gw}-{r.gl}</td>
-                </tr>
-              );
-            })}
+            {table.map((r, i) => (
+              <tr key={r.id} className={i < 4 ? 'q' : ''}>
+                <td className="cz">{i + 1}</td>
+                <td><TeamLink t={t} id={r.id} className="lg-pl"><Face t={t} id={r.id} /><b>{teamOf(t, r.id).name}</b></TeamLink></td>
+                <td><b>{r.w}-{r.l}</b></td>
+                <td>{r.gw}-{r.gl}</td>
+                {ids.map((o) => {
+                  if (o === r.id) return <td key={o} className="c self" />;
+                  const m = find(r.id, o);
+                  const s = scoreOf(m);
+                  const mine = m.a === r.id ? s.a : s.b, theirs = m.a === r.id ? s.b : s.a;
+                  return (
+                    <td key={o} className="c">
+                      <Link to={`/tournaments/${t.id}/${m.id}`} className={'xc ' + (mine > theirs ? 'w' : 'l')} title={`Matchday ${m.matchday}${m.vod ? ' · video' : ' · no video'}`}>
+                        {mine}-{theirs}{m.vod && <i>▶</i>}
+                      </Link>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
           </tbody>
         </table>
-        <p className="note" style={{ margin: '10px 0 0' }}>The top four go to the semi-finals.</p>
       </div>
-      <div className="lg-days">
-        {days.map((d) => (
-          <div key={d}>
-            <div className="sec sm">Matchday {d}{rest(d) && <small> · {teamOf(t, rest(d).id).name} rests</small>}</div>
-            {t.matches.filter((m) => m.matchday === d).map((m) => <MatchBox key={m.id} t={t} m={m} />)}
-          </div>
-        ))}
-      </div>
-      <div className="sec" style={{ marginTop: 30 }}>Play-offs</div>
-      <div className="trk-scroll">
-        <div className="trk">
-          <div style={{ gridArea: '1/1' }}><MatchBox t={t} m={by('SF1')} /></div>
-          <div className="join" style={{ gridArea: '1/2/4/3' }}><b /><i /></div>
-          <div style={{ gridArea: '2/3' }}><MatchBox t={t} m={by('GF')} final /></div>
-          <div className="ln" style={{ gridArea: '2/4' }} />
-          <div className="lab" style={{ gridArea: '2/5' }}>Champion</div>
-          <div style={{ gridArea: '3/1' }}><MatchBox t={t} m={by('SF2')} /></div>
-        </div>
-        <div className="sec" style={{ marginTop: 22 }}>3rd place match</div>
-        <div style={{ width: 250 }}><MatchBox t={t} m={by('3RD')} /></div>
-      </div>
-      <p className="note" style={{ marginTop: 14 }}>Click a match to see its games and the video.</p>
-      <div className="sec" style={{ marginTop: 26 }}>Final standings</div>
-      <div className="box trk-stand">
-        {t.standings.map((id, i) => (
-          <span key={id}><b className={i === 0 ? 'gold' : ''}>{i + 1}.</b> <TeamLink t={t} id={id}>{teamOf(t, id).name}</TeamLink></span>
-        ))}
-      </div>
+      <p className="note" style={{ marginTop: 10 }}>Each row is the player's result against the player of each column (green = won). Click a score to open the match; ▶ = with video. The top four go to the semi-finals.</p>
     </>
   );
 }
@@ -156,7 +198,7 @@ function Teams({ t }) {
       {t.teams.map((team) => (
         <div key={team.id} id={team.id} className={'box tteam' + (team.id === t.champion ? ' wteam' : '')}>
           {team.id === t.champion && <span className="badge b-gold">Champion</span>}
-          <img src={team.logo} alt={team.name} />
+          <img src={team.portrait || team.logo} alt={team.name} />
           {!t.solo && <h2 className="cz">{team.name}</h2>}
           <div className="tpl">
             {team.players.map((p) => <PlayerLink key={p.name} p={p} />)}
@@ -208,7 +250,13 @@ export default function TournamentPage() {
   const setTab = (k) => setParams(k === 'bracket' ? {} : { tab: k }, { replace: true });
   if (!t) return <Navigate to="/tournaments/internal" replace />;
   const champ = teamOf(t, t.champion);
-  const TABS = [['bracket', t.format === 'league-7-playoffs' ? 'Results' : 'Bracket'], ['teams', t.solo ? 'Players' : 'Teams'], ['rules', 'Rules'], ['videos', 'Videos']];
+  const league = t.format === 'league-7-playoffs';
+  // Videos tab only when the tournament has videos that are not one match (draw): match videos live on each match page
+  const TABS = [
+    ...(league ? [['bracket', 'Play-offs'], ['group', 'Group stage']] : [['bracket', 'Bracket']]),
+    ['teams', t.solo ? 'Players' : 'Teams'], ['rules', 'Rules'],
+    ...(t.videos.length ? [['videos', 'Videos']] : []),
+  ];
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb"><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name} {t.edition}</b></div>
@@ -232,7 +280,8 @@ export default function TournamentPage() {
       <div className="tabs">
         {TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
       </div>
-      {tab === 'bracket' && (t.format === 'league-7-playoffs' ? <League t={t} /> : <Bracket t={t} />)}
+      {tab === 'bracket' && (league ? <Playoffs t={t} /> : <Bracket t={t} />)}
+      {tab === 'group' && <GroupStage t={t} />}
       {tab === 'teams' && <Teams t={t} />}
       {tab === 'rules' && <Rules t={t} />}
       {tab === 'videos' && <Videos t={t} />}

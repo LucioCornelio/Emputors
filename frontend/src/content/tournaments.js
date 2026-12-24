@@ -16,7 +16,8 @@
 const IMG = '/tournaments/thd2020/';
 
 const KOTD3 = '/tournaments/kotd3/';
-const kp = (roster, name, now) => ({ id: roster, name, logo: `/clan/roster/${roster}_win.webp`, players: [{ name, roster, ...(now ? { now } : {}) }] });
+// 1v1 player as a one-man team: logo = face crop (small places), portrait = full victory portrait
+const kp = (roster, name, now) => ({ id: roster, name, logo: `/clan/roster/faces/${roster}.webp`, portrait: `/clan/roster/${roster}_win.webp`, players: [{ name, roster, ...(now ? { now } : {}) }] });
 // Group stage match: date unknown inside the group stage week. Scores 2-0 list both games, 2-1 only the score (order not recorded).
 const GROUP_NOTE = 'Group stage, 5 to 11 Oct 2020, exact day not recorded';
 const gm = (md, n, a, b, sa, sb, vod) => ({

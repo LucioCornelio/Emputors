@@ -14,7 +14,7 @@ import './tournaments.css';
 function Side({ t, team, lost, home }) {
   return (
     <div className={'side' + (lost ? ' lo' : '') + (home ? ' home' : '')}>
-      <TeamLink t={t} id={team.id}><img src={team.logo} alt={team.name} /></TeamLink>
+      <TeamLink t={t} id={team.id}><img src={team.portrait || team.logo} alt={team.name} /></TeamLink>
       {t.solo
         ? <div className="pls">{team.players.map((p) => <PlayerLink key={p.name} p={p} />)}</div>
         : <>
