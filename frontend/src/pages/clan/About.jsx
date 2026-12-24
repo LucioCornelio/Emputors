@@ -27,7 +27,7 @@ export default function About() {
           {LORE.es.paragraphs.map((t) => <p key={t}>{t}</p>)}
         </div>
       </div>
-      <Link className="lk" to="/clan/roster">Meet the Clan Roster</Link>
+      <Link className="lk" style={{ display: 'inline-block', marginTop: 18 }} to="/clan/roster">Meet the Clan Roster</Link>
     </div>
   );
 }
