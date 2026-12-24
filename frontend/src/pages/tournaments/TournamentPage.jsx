@@ -41,26 +41,18 @@ function Bracket({ t }) {
     <>
       <div className="trk-scroll">
         <div className="sec">Winners bracket</div>
-        <div className="trk">
+        {/* One grid for the whole double elimination: both finals of each bracket feed the grand final */}
+        <div className="trk2">
           <div style={{ gridArea: '1/1' }}><MatchBox t={t} m={by('WB1')} /></div>
           <div className="join" style={{ gridArea: '1/2/4/3' }}><b /><i /></div>
           <div style={{ gridArea: '2/3' }}><MatchBox t={t} m={by('WBF')} /></div>
-          <div className="ln" style={{ gridArea: '2/4' }} />
-          <div className="lab" style={{ gridArea: '2/5' }}>To the grand final</div>
           <div style={{ gridArea: '3/1' }}><MatchBox t={t} m={by('WB2')} /></div>
-        </div>
-        <div className="trk-low">
-          <div>
-            <div className="sec">Losers bracket</div>
-            <div className="trk one">
-              <MatchBox t={t} m={by('LB1')} />
-              <div className="ln" />
-              <MatchBox t={t} m={by('LBF')} />
-              <div className="ln" />
-              <div className="lab">To the grand final</div>
-            </div>
-          </div>
-          <div>
+          <div className="sec lsec" style={{ gridArea: '4/1/5/4' }}>Losers bracket</div>
+          <div style={{ gridArea: '5/1' }}><MatchBox t={t} m={by('LB1')} /></div>
+          <div className="ln" style={{ gridArea: '5/2' }} />
+          <div style={{ gridArea: '5/3' }}><MatchBox t={t} m={by('LBF')} /></div>
+          <div className="join gf" style={{ gridArea: '2/4/6/5' }}><b /><i /></div>
+          <div className="gfbox" style={{ gridArea: '2/5/6/6' }}>
             <div className="sec gold">Grand final</div>
             <MatchBox t={t} m={by('GF')} final />
           </div>
