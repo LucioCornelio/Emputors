@@ -42,6 +42,13 @@ function Civs({ team, g, right }) {
   );
 }
 
+// Figure of a 1v1 player on the match hero: victory or defeat cut-out, framed with its zoom
+const duelStyle = (p, won) => ({
+  backgroundImage: `url(${won ? p.cutWin : p.cutLose})`,
+  backgroundSize: `auto ${p.duel.zoom}%`,
+  backgroundPosition: `center ${p.duel.y}%`,
+});
+
 // Path of a team to this match: its earlier matches in the tournament
 function path(t, m, id) {
   const before = orderOf(t, m);
@@ -76,8 +83,8 @@ export default function MatchPage() {
       {t.solo ? (
         // 1v1: figures without background standing on the tournament background, defeat figure for the loser
         <div className="trn-duel" style={{ backgroundImage: `url(${t.banner})` }}>
-          <div className="por l"><i style={{ backgroundImage: `url(${w === m.a ? A.cutWin : A.cutLose})` }} /></div>
-          <div className="por r"><i style={{ backgroundImage: `url(${w === m.b ? B.cutWin : B.cutLose})` }} /></div>
+          <div className="por l"><i style={duelStyle(A, w === m.a)} /></div>
+          <div className="por r"><i style={duelStyle(B, w === m.b)} /></div>
           <div className="du-mid">
             <small>{m.round} · Bo{bestOf}</small>
             <div className="du-row">
