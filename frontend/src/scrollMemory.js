@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 // F5 keeps the reading position. Pages load their content after the first paint (guides, build orders),
 // so the browser's own restore lands too early. The position is kept per page (path + query) in
@@ -30,7 +30,9 @@ const initialHash = typeof window === 'undefined' ? '' : window.location.hash;
 export const reloadKeepsPosition = () => !!initial && window.location.hash === initialHash;
 
 export const useScrollMemory = () => {
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const navType = useNavigationType();
+  const firstPath = useRef(pathname);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
@@ -46,6 +48,24 @@ export const useScrollMemory = () => {
     window.addEventListener('pagehide', save);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('pagehide', save); };
   }, [pathname, search]);
+
+  // Moving to another page: a link opens it at the top (or at its #section, which the page handles);
+  // Back/Forward returns to where the reader was on that page
+  useEffect(() => {
+    if (firstPath.current === pathname) { firstPath.current = null; return undefined; }
+    firstPath.current = null;
+    if (navType !== 'POP') {
+      if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
+      return undefined;
+    }
+    const y = Number(sessionStorage.getItem(`${KEY}${pathname}${search}`)) || 0;
+    const go = () => { if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' }); };
+    go();
+    const timers = [50, 200, 500].map(ms => setTimeout(go, ms));
+    return () => timers.forEach(clearTimeout);
+    // Only a change of page counts, not a change of tab (?tab=) or section (#)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   // After a reload, go back to the saved position while the content loads
   useEffect(() => {
