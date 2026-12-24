@@ -73,15 +73,32 @@ export default function MatchPage() {
       <div className="crumb">
         <Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b>
       </div>
-      <div className="trn-vsb" style={{ backgroundImage: `url(${t.banner})` }}>
-        <Side t={t} team={A} lost={w !== m.a} home />
-        <div className="scb">
-          <small>{m.round} · Bo{bestOf}</small>
-          <div className="cz">{s.a} – {s.b}</div>
-          <div className="dt">{fmtDate(m)}</div>
+      {t.solo ? (
+        // 1v1: full portraits blended into the background, defeat portrait for the loser
+        <div className="trn-duel" style={{ backgroundImage: `url(${t.banner})` }}>
+          <div className="por l"><i style={{ backgroundImage: `url(${w === m.a ? A.portrait : A.lose})` }} /></div>
+          <div className="por r"><i style={{ backgroundImage: `url(${w === m.b ? B.portrait : B.lose})` }} /></div>
+          <div className="du-mid">
+            <small>{m.round} · Bo{bestOf}</small>
+            <div className="du-row">
+              <div className={'du-n' + (w === m.a ? '' : ' lo')}><PlayerLink p={A.players[0]} /></div>
+              <div className="cz du-s">{s.a} – {s.b}</div>
+              <div className={'du-n' + (w === m.b ? '' : ' lo')}><PlayerLink p={B.players[0]} /></div>
+            </div>
+            <div className="dt">{fmtDate(m)}</div>
+          </div>
         </div>
-        <Side t={t} team={B} lost={w !== m.b} />
-      </div>
+      ) : (
+        <div className="trn-vsb" style={{ backgroundImage: `url(${t.banner})` }}>
+          <Side t={t} team={A} lost={w !== m.a} home />
+          <div className="scb">
+            <small>{m.round} · Bo{bestOf}</small>
+            <div className="cz">{s.a} – {s.b}</div>
+            <div className="dt">{fmtDate(m)}</div>
+          </div>
+          <Side t={t} team={B} lost={w !== m.b} />
+        </div>
+      )}
 
       <div className="ghead">
         <div className="sec" style={{ margin: 0 }}>Games</div>
