@@ -182,3 +182,8 @@
 @media (max-width: 760px) {
   .po-grid { grid-template-columns:1fr; }
 }
+
+/* rules with poster */
+.trk-rules-wrap { display:grid; grid-template-columns:1fr 360px; gap:22px; align-items:start; }
+.trk-poster img { width:100%; display:block; border-radius:10px; border:1px solid #6b5420; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+@media (max-width: 760px) { .trk-rules-wrap { grid-template-columns:1fr; } }

@@ -210,11 +210,18 @@ function Teams({ t }) {
 }
 
 function Rules({ t }) {
-  return (
-    <div className="box">
+  const box = (
+    <div className="box" style={{ margin: 0 }}>
       {t.intro && <p style={{ marginTop: 0 }}>{t.intro}</p>}
       <h2>Rules</h2>
       <ul className="trk-rules">{t.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+    </div>
+  );
+  if (!t.poster) return box;
+  return (
+    <div className="trk-rules-wrap">
+      {box}
+      <a href={t.poster} target="_blank" rel="noreferrer" className="trk-poster" title="Open the poster"><img src={t.poster} alt={`${t.name} poster`} /></a>
     </div>
   );
 }

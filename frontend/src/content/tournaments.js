@@ -9,6 +9,7 @@
 //               civs { player name: civ } (empty = not recorded), insights (AoE2 Insights match id) }]
 //               score { a, b } when the score is known but not the order of the games (games left empty)
 //               matchday (league), tag (short label on the match card, default the id)
+//   poster      optional tournament poster, shown in the Rules tab
 //   dateNote    optional note when the date is approximate; dateShort: how that date is shown on cards
 //   Matches are listed in the order they were played when the dates are the same.
 // Only facts given by Javier. Civ names as they were called when the games were played (Indians).
@@ -44,7 +45,8 @@ export const TOURNAMENTS = [
     summary: '1v1 · Round robin and play-offs · Arabia',
     dates: '5 to 17 Oct 2020',
     cup: `${KOTD3}cup.webp`,
-    banner: '/maps/Arabia.png',
+    banner: `${KOTD3}bg.webp`,
+    poster: `${KOTD3}poster.webp`,
     champion: 'luciocornelio',
     standings: ['luciocornelio', 'caronte', 'lezus', 'ersabo', 'gatherchaos', 'sarmadillo', 'costalceleste'],
     intro: 'The first Emputors tournament. It is called King of the Desert 3 because it was played at the same time as the King of the Desert 3 organised by MembTV.',
