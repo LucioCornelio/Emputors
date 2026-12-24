@@ -17,7 +17,7 @@ function historyOf(id) {
   });
 }
 
-// Profile of one player: same facts as the roster card, plus the palmarès.
+// Profile of one player: same facts as the roster card, plus their honours.
 export default function PlayerPage() {
   useCinzel();
   const { playerId } = useParams();
@@ -55,7 +55,7 @@ export default function PlayerPage() {
         </div>
       </div>
 
-      <div className="sec" style={{ marginTop: 34 }}>Palmarès</div>
+      <div className="sec" style={{ marginTop: 34 }}>Honours</div>
       {history.length === 0 ? (
         <div className="box" style={{ color: 'var(--dim)' }}>No Emputors Tournaments played yet.</div>
       ) : (
