@@ -27,7 +27,7 @@ function Side({ t, team, lost, home }) {
 
 function Civs({ team, g, right }) {
   return (
-    <div className={'pc' + (right ? ' r' : '')}>
+    <div className={'pc' + (right ? ' r' : '') + (g.winner === team.id ? '' : ' lo')}>
       {team.players.map((p) => {
         const civ = g.civs[p.name];
         return (
@@ -125,7 +125,7 @@ export default function MatchPage() {
           {Object.keys(g.civs).length ? (
             <>
               <Civs team={A} g={g} />
-              <div className="win">Winner<div className="cz"><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink></div></div>
+              <div className="win">Winner<div className="cz"><i className={'ar' + (g.winner === m.a ? '' : ' off')}>◀</i><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink><i className={'ar' + (g.winner === m.b ? '' : ' off')}>▶</i></div></div>
               <Civs team={B} g={g} right />
             </>
           ) : (
