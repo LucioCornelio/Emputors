@@ -121,3 +121,33 @@
 .trn .tteam { scroll-margin:90px; transition:box-shadow .4s, transform .4s; }
 .trn .tteam.pick { box-shadow:0 0 0 2px #ffd700, 0 0 34px rgba(255,215,0,.55); animation:tteam-glow 1.3s ease-in-out 2; }
 @keyframes tteam-glow { 50% { box-shadow:0 0 0 3px #ffd700, 0 0 54px rgba(255,170,40,.8); transform:scale(1.02); } }
+
+/* 1v1 tournaments (.solo): player portraits instead of team crests */
+.trn.solo .mt .tm img { object-fit:cover; object-position:50% 15%; padding:0; background:#222; }
+.trn.solo .tteam img { object-fit:cover; object-position:50% 12%; padding:0; background:#222; height:220px; }
+.trn.solo .trn-champ img { width:46px; object-fit:cover; object-position:50% 15%; padding:0; }
+.trn.solo .trn-vsb .side img { width:120px; height:160px; object-fit:cover; object-position:50% 15%; padding:0; }
+.trn.solo .trn-vsb .side.home img { transform:scaleX(-1); }
+.trn.solo .trn-vsb .side .plk b { font-size:24px; font-weight:900; }
+.trn.solo .trn-vsb .side .plk small { font-size:13px; }
+.smx .nogames { color:var(--dim); text-align:center; }
+
+/* league table and matchdays */
+.lg-wrap { overflow-x:auto; }
+.lg-tab { width:100%; border-collapse:collapse; font-size:15px; }
+.lg-tab th { text-align:left; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:6px 10px; border-bottom:1px solid #333; }
+.lg-tab td { padding:7px 10px; border-bottom:1px solid #23262e; color:#ddd; white-space:nowrap; }
+.lg-tab tr.q td:first-child { color:var(--gold); font-weight:900; }
+.lg-tab tr:not(.q) { opacity:.75; }
+.trn .lg-pl { display:inline-flex !important; align-items:center; gap:10px; }
+.trn .lg-pl img { width:34px; height:34px; object-fit:cover; object-position:50% 15%; border-radius:5px; }
+.lg-pl b { color:#fff; }
+.lg-days { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:18px 20px; margin-top:22px; }
+.lg-days .mt { margin-bottom:8px; }
+.smx .sec.sm { font-size:12px; margin:0 0 8px; }
+.smx .sec.sm small { color:var(--dim); letter-spacing:.05em; text-transform:none; font-weight:500; }
+@media (max-width: 760px) {
+  .lg-tab { font-size:13px; }
+  .lg-tab th, .lg-tab td { padding:6px 5px; }
+  .trn .lg-pl img { width:26px; height:26px; }
+}

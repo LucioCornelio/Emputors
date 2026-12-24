@@ -1,16 +1,99 @@
 // Emputors Tournaments (internal tournaments of the clan): one entry per edition, historical data kept in this file.
 //   id          URL slug: /tournaments/<id>
 //   format      'double-elim-4' (4 teams, winners and losers bracket, grand final)
+//               'league-7-playoffs' (1v1 round robin of 7 players, top 4 to semi-finals, 3rd place match and final)
+//   solo        true for 1v1 tournaments: every "team" is one player and its logo is the player portrait
 //   teams       id, name, logo, players [{ name as played, roster id in content/roster.js, now: current nick }]
-//   matches     id (URL /tournaments/<id>/<match id>), slot, round label, date, a/b team ids, vod (YouTube id),
-//               games [{ map, winner (team id), t (seconds in the VOD, null = not in the video),
+//   matches     id (URL /tournaments/<id>/<match id>), slot, round label, bo (Best of, default 3), date, a/b team ids,
+//               vod (YouTube id), games [{ map, winner (team id), t (seconds in the VOD, null = not in the video),
 //               civs { player name: civ } (empty = not recorded), insights (AoE2 Insights match id) }]
-//   dateNote    optional note when the date is approximate
+//               score { a, b } when the score is known but not the order of the games (games left empty)
+//               matchday (league), tag (short label on the match card, default the id)
+//   dateNote    optional note when the date is approximate; dateShort: how that date is shown on cards
+//   Matches are listed in the order they were played when the dates are the same.
 // Only facts given by Javier. Civ names as they were called when the games were played (Indians).
 
 const IMG = '/tournaments/thd2020/';
 
+const KOTD3 = '/tournaments/kotd3/';
+const kp = (roster, name, now) => ({ id: roster, name, logo: `/clan/roster/${roster}_win.webp`, players: [{ name, roster, ...(now ? { now } : {}) }] });
+// Group stage match: date unknown inside the group stage week. Scores 2-0 list both games, 2-1 only the score (order not recorded).
+const GROUP_NOTE = 'Group stage, 5 to 11 Oct 2020, exact day not recorded';
+const gm = (md, n, a, b, sa, sb, vod) => ({
+  id: `md${md}-${n}`, tag: `MD${md}`, matchday: md, round: `Group stage, matchday ${md}`, bo: 3,
+  date: '2020-10-05', dateNote: GROUP_NOTE, dateShort: 'Oct 2020', a, b, vod: vod || null,
+  ...(sa + sb === 2
+    ? { games: [0, 1].map(() => ({ map: 'Arabia', winner: sa > sb ? a : b, t: null, civs: {} })) }
+    : { score: { a: sa, b: sb }, games: [] }),
+});
+// Play-off match: winner of each game known (W/L per game in the results sheet), all on Arabia
+const po = (id, tag, slot, round, bo, date, dateNote, a, b, wins, vod) => ({
+  id, tag, slot, round, bo, date, dateNote, dateShort: 'Oct 2020', a, b, vod,
+  games: wins.map((w) => ({ map: 'Arabia', winner: w === 'a' ? a : b, t: null, civs: {} })),
+});
+
 export const TOURNAMENTS = [
+  {
+    id: 'king-of-the-desert-3',
+    name: 'King of the Desert 3',
+    edition: '2020',
+    format: 'league-7-playoffs',
+    solo: true,
+    timesPending: true, // VODs exist but the minute of each game is still to be filled in
+    summary: '1v1 · Round robin and play-offs · Arabia',
+    dates: '5 to 17 Oct 2020',
+    cup: `${KOTD3}cup.webp`,
+    banner: '/maps/Arabia.png',
+    champion: 'luciocornelio',
+    standings: ['luciocornelio', 'caronte', 'lezus', 'ersabo', 'gatherchaos', 'sarmadillo', 'costalceleste'],
+    intro: 'The first Emputors tournament. It is called King of the Desert 3 because it was played at the same time as the King of the Desert 3 organised by MembTV.',
+    rules: [
+      'Seven players, 1v1, every game on Arabia.',
+      'Group stage: a round robin in seven matchdays (each player rests on one of them). Every match is a Best of 3.',
+      'The top four of the group go to the semi-finals: 1st vs 4th and 2nd vs 3rd, Best of 5.',
+      'The losers of the semi-finals play for 3rd place, Best of 5.',
+      'Grand final: Best of 7.',
+      'Civs are drafted on aoe2cm.net, with one draft preset for each stage.',
+      'Planned dates: group stage 5 to 11 Oct 2020, semi-finals 15 and 16 Oct, grand final 17 Oct.',
+    ],
+    videos: [],
+    teams: [
+      kp('luciocornelio', 'LucioCornelio'),
+      kp('lezus', 'Lezus'),
+      kp('caronte', 'Caronte'),
+      kp('ersabo', 'ErSabo'),
+      kp('gatherchaos', 'Gatherchaos'),
+      kp('sarmadillo', 'antoniosar69', 'Sarmadillo'),
+      kp('costalceleste', 'CoSTaLCeLeSTe'),
+    ],
+    matches: [
+      gm(1, 1, 'costalceleste', 'lezus', 0, 2),
+      gm(1, 2, 'gatherchaos', 'sarmadillo', 2, 0, 'uhEAclyM_eE'),
+      gm(1, 3, 'caronte', 'ersabo', 2, 1, '22XJQjRkUhg'),
+      gm(2, 1, 'sarmadillo', 'caronte', 0, 2, '05FXupB4ft0'),
+      gm(2, 2, 'lezus', 'gatherchaos', 2, 0),
+      gm(2, 3, 'luciocornelio', 'costalceleste', 2, 0, 'M2jH9z8QNMc'),
+      gm(3, 1, 'gatherchaos', 'luciocornelio', 0, 2, '1bX_1RvzfGM'),
+      gm(3, 2, 'caronte', 'lezus', 0, 2, 'LkOK51ogA3E'),
+      gm(3, 3, 'ersabo', 'sarmadillo', 2, 0, 'lWnipPZ1d44'),
+      gm(4, 1, 'lezus', 'ersabo', 2, 0, 'MoREqUBM_l0'),
+      gm(4, 2, 'luciocornelio', 'caronte', 2, 0, 'J7xYBpDDPJg'),
+      gm(4, 3, 'costalceleste', 'gatherchaos', 0, 2, 'vd3IOHfWOWs'),
+      gm(5, 1, 'caronte', 'costalceleste', 2, 0, 'e0QAAji89TE'),
+      gm(5, 2, 'ersabo', 'luciocornelio', 0, 2, 'kt7Tuousr1w'),
+      gm(5, 3, 'sarmadillo', 'lezus', 0, 2, 'kSsCHuK7YeA'),
+      gm(6, 1, 'luciocornelio', 'sarmadillo', 2, 0, 'w4pPqJG56ws'),
+      gm(6, 2, 'costalceleste', 'ersabo', 0, 2),
+      gm(6, 3, 'gatherchaos', 'caronte', 0, 2, '1SjTFF9em4A'),
+      gm(7, 1, 'ersabo', 'gatherchaos', 2, 0),
+      gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8'),
+      gm(7, 3, 'lezus', 'luciocornelio', 0, 2, '7Xocd7jb8QA'),
+      po('sf1', 'SF1', 'SF1', 'Semi-final 1', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'lezus', 'caronte', ['b', 'a', 'b', 'b'], 'PVRt8MKfv0E'),
+      po('sf2', 'SF2', 'SF2', 'Semi-final 2', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'luciocornelio', 'ersabo', ['a', 'a', 'a'], 'RLfLWgalBtE'),
+      po('third', '3RD', '3RD', '3rd place match', 5, '2020-10-16', 'October 2020, exact day not recorded', 'lezus', 'ersabo', ['a', 'a', 'a'], '3-TQ-A5yIF8'),
+      po('final', 'FINAL', 'GF', 'Grand final', 7, '2020-10-17', 'Grand final planned for 17 Oct 2020', 'luciocornelio', 'caronte', ['a', 'a', 'a', 'a'], 'NeharEKtlSA'),
+    ],
+  },
   {
     id: 'two-headed-dragon-cup-2020',
     name: 'Two-Headed Dragon Cup',
@@ -71,7 +154,7 @@ export const TOURNAMENTS = [
         ],
       },
       {
-        id: 'm5', slot: 'LBF', round: 'Losers bracket final', date: '2021-01-17', dateNote: 'January 2021, exact day unknown', a: 'lechazoceleste', b: 'cayonte', vod: null,
+        id: 'm5', slot: 'LBF', round: 'Losers bracket final', date: '2021-01-17', dateNote: 'January 2021, exact day unknown', dateShort: 'Jan 2021', a: 'lechazoceleste', b: 'cayonte', vod: null,
         games: [
           { map: 'Arabia', winner: 'cayonte', t: null, civs: {}, insights: '62588202' },
           { map: 'Arena', winner: 'cayonte', t: null, civs: {}, insights: '62598022' },
@@ -90,10 +173,25 @@ export const TOURNAMENTS = [
 ];
 
 export const getTournament = (id) => TOURNAMENTS.find((t) => t.id === id);
+// Matches in the order they were played: by date, then by their place in the list
+export const orderOf = (t, m) => `${m.date}#${String(t.matches.indexOf(m)).padStart(3, '0')}`;
+
+// League table of a round robin: wins, losses and games won and lost, sorted by wins then game difference
+export function leagueTable(t) {
+  const rows = Object.fromEntries(t.teams.map((x) => [x.id, { id: x.id, w: 0, l: 0, gw: 0, gl: 0 }]));
+  t.matches.filter((m) => m.matchday).forEach((m) => {
+    const s = scoreOf(m);
+    const win = s.a > s.b ? m.a : m.b, lose = win === m.a ? m.b : m.a;
+    rows[win].w += 1; rows[lose].l += 1;
+    rows[m.a].gw += s.a; rows[m.a].gl += s.b; rows[m.b].gw += s.b; rows[m.b].gl += s.a;
+  });
+  return Object.values(rows).sort((x, y) => y.w - x.w || (y.gw - y.gl) - (x.gw - x.gl));
+}
+
 export const teamOf = (t, id) => t.teams.find((x) => x.id === id);
 
 // Score of a match from its games: { a, b }
-export const scoreOf = (m) => ({
+export const scoreOf = (m) => m.score || ({
   a: m.games.filter((g) => g.winner === m.a).length,
   b: m.games.filter((g) => g.winner === m.b).length,
 });
@@ -101,7 +199,7 @@ export const winnerOf = (m) => { const s = scoreOf(m); return s.a > s.b ? m.a : 
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtDate = (m) => {
-  if (m.dateNote) return m.dateNote.startsWith('January 2021') ? 'Jan 2021' : m.dateNote;
+  if (m.dateShort) return m.dateShort;
   const [y, mo, d] = m.date.split('-').map(Number);
   return `${d} ${MONTHS[mo - 1]} ${y}`;
 };

@@ -9,9 +9,9 @@ import './roster.css';
 
 const PLACES = ['Champion', 'Runner-up', '3rd place', '4th place'];
 
-// Internal tournaments a player took part in, with the team and the final place.
+// Internal tournaments a player took part in (newest first), with the team and the final place.
 function historyOf(id) {
-  return TOURNAMENTS.flatMap((t) => {
+  return [...TOURNAMENTS].reverse().flatMap((t) => {
     const team = t.teams.find((x) => x.players.some((p) => p.roster === id));
     if (!team) return [];
     const place = t.standings ? t.standings.indexOf(team.id) : -1;
@@ -70,7 +70,7 @@ export default function PlayerPage() {
               <div>
                 <div className="pp-place">{h.place >= 0 ? PLACES[h.place] || `${h.place + 1}th place` : 'Played'}</div>
                 <h3 className="cz">{h.t.name} {h.t.edition}</h3>
-                <small>Team {h.team.name} · {h.t.summary} · {h.t.dates}</small>
+                <small>{h.t.solo ? '' : `Team ${h.team.name} · `}{h.t.summary} · {h.t.dates}</small>
               </div>
             </Link>
           ))}
