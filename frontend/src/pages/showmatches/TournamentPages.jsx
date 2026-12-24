@@ -7,7 +7,7 @@ import './showmatches.css';
 
 // Played tournaments come from content/tournaments.js (newest first); planned ones are listed here
 const PLANNED = [
-  { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.png', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches', badge: 'Planned' },
+  { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.webp', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches', badge: 'Planned' },
 ];
 const champName = (t) => t.teams.find((x) => x.id === t.champion)?.name;
 const INTERNAL = [

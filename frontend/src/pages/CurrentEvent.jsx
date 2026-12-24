@@ -295,7 +295,7 @@ const CurrentEvent = () => {
 
   // COMPACT STYLES
   const containerStyle = { backgroundColor: '#161920', color: '#e0e0e0', minHeight: '100vh', padding: '0', fontFamily: 'Segoe UI, sans-serif', position: 'relative' };
-  const heroStyle = { backgroundImage: `linear-gradient(to bottom, rgba(22, 25, 32, 0.4), rgba(22, 25, 32, 1)), url('/fondo_torneo.png')`, backgroundSize: 'cover', backgroundPosition: 'center 15%', height: '180px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '15px' };
+  const heroStyle = { backgroundImage: `linear-gradient(to bottom, rgba(22, 25, 32, 0.4), rgba(22, 25, 32, 1)), url('/fondo_torneo.webp')`, backgroundSize: 'cover', backgroundPosition: 'center 15%', height: '180px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '15px' };
   const getTabStyle = (tabName) => ({ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === tabName ? '#ffd700' : '#888', borderBottom: activeTab === tabName ? '3px solid #ffd700' : '3px solid transparent', transition: 'all 0.2s ease-in-out' });
   const cardStyle = { backgroundColor: '#1a1c23', borderRadius: '6px', border: '1px solid #333', overflow: 'hidden' };
   const cardHeaderStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#1e212b', borderBottom: '1px solid #444', padding: '8px 12px' };
@@ -391,7 +391,7 @@ const CurrentEvent = () => {
                       <tr key={index} style={{ borderBottom: '1px solid #2a2d36', backgroundColor: index % 2 === 0 ? '#161920' : '#1a1c23', height: '54px' }}>
                         <td style={{ ...tdStyle, color: '#ffd700', fontWeight: 'bold', fontSize: '14px' }}>{team.pos}</td>
                         <td style={{ ...tdStyle, textAlign: 'left', display: 'flex', alignItems: 'center', gap: '15px', height: '54px' }}>
-                          <img src={`/teams/${team.id}.png`} alt={team.name} className="clickable-logo" onClick={() => setExpandedImage(`/teams/${team.id}.png`)} style={{ width: '48px', height: '48px', objectFit: 'contain' }} onError={(e) => { e.target.style.display='none'; }} />
+                          <img src={`/teams/${team.id}.webp`} alt={team.name} className="clickable-logo" onClick={() => setExpandedImage(`/teams/${team.id}.webp`)} style={{ width: '48px', height: '48px', objectFit: 'contain' }} onError={(e) => { e.target.style.display='none'; }} />
                           <span className="clickable-name" onClick={() => handleTeamClick(team.id)} style={{ fontWeight: 'bold', color: '#e0e0e0', fontSize: '15px', cursor: 'pointer', transition: 'color 0.2s' }}>{team.name}</span>
                         </td>
                         <td style={{ ...tdStyle, fontWeight: 'bold' }}>{team.seriesW} - {team.seriesL}</td>
@@ -465,7 +465,7 @@ const CurrentEvent = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
             {teamsRoster.map((team, index) => (
               <div key={index} className={highlightTeam === team.id ? 'highlight-card' : ''} style={{ ...cardStyle, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '25px 20px', position: 'relative', borderTop: '3px solid #ffd700', transition: 'all 0.3s' }}>
-                <img src={`/teams/${team.id}.png`} alt={team.name} className="clickable-logo" onClick={() => setExpandedImage(`/teams/${team.id}.png`)} style={{ width: '180px', height: '180px', objectFit: 'contain', marginBottom: '15px' }} onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }} />
+                <img src={`/teams/${team.id}.webp`} alt={team.name} className="clickable-logo" onClick={() => setExpandedImage(`/teams/${team.id}.webp`)} style={{ width: '180px', height: '180px', objectFit: 'contain', marginBottom: '15px' }} onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }} />
                 <div style={{ display: 'none', width: '180px', height: '180px', backgroundColor: '#2a2d36', borderRadius: '50%', marginBottom: '15px' }}></div>
                 <h2 style={{ color: '#e0e0e0', margin: '0 0 15px 0', fontSize: '18px', letterSpacing: '1px' }}>{team.name}</h2>
                 <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', backgroundColor: '#1e212b', padding: '10px', borderRadius: '4px', border: '1px solid #2a2d36' }}>

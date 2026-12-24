@@ -188,7 +188,7 @@ const Navbar = () => {
       {/* Logo and name */}
       <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: '150px' }}>
         <img 
-          src="/logo_emputors.png" 
+          src="/logo_emputors.webp" 
           alt="Emputors" 
           style={{ height: '70px', objectFit: 'contain' }} 
         />
@@ -325,7 +325,7 @@ const MobileNav = ({ user, onLogin, onLogout, open, setOpen, barRef, barStyle })
     <nav ref={barRef} style={{ backgroundColor: '#161920', borderBottom: '1px solid #2a2d36', ...barStyle }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '56px', padding: '0 12px' }}>
         <Link to="/" onClick={() => setOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
-          <img src="/logo_emputors.png" alt="Emputors" style={{ height: '52px', objectFit: 'contain' }} />
+          <img src="/logo_emputors.webp" alt="Emputors" style={{ height: '52px', objectFit: 'contain' }} />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           {!user ? (

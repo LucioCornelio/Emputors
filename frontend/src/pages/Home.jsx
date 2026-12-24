@@ -142,7 +142,7 @@ const Home = () => {
       
       {/* 1. HERO SECTION */}
       <div style={s.hero}>
-        <img src="/logo_emputors.png" alt="Emputors Logo" style={s.heroLogo} />
+        <img src="/logo_emputors.webp" alt="Emputors Logo" style={s.heroLogo} />
         <p style={s.heroSubtitle}>Age of Empires II Official Clan Portal</p>
         <div style={s.buttonContainer}>
           <Link to="/tournaments/master-of-puppets" style={s.btnGold}>CURRENT EVENT</Link>
