@@ -107,16 +107,17 @@ function Playoffs({ t }) {
   const seed = (id) => table.findIndex((r) => r.id === id) + 1;
   return (
     <>
-      <div className="po-grid">
-        <div className="po-col">
-          <small>Semi-finals</small>
-          <PoBox t={t} m={by('SF1')} />
-          <PoBox t={t} m={by('SF2')} />
+      <div className="po-br">
+        <small className="h1">Semi-finals</small>
+        <small className="h3 gold">Grand final</small>
+        <div className="sf">
+          <div><PoBox t={t} m={by('SF1')} /></div>
+          <div><PoBox t={t} m={by('SF2')} /></div>
         </div>
-        <div className="po-col">
-          <small className="gold">Grand final</small>
-          <PoBox t={t} m={by('GF')} final />
-          <small style={{ marginTop: 18 }}>3rd place match</small>
+        <div className="jn" aria-hidden="true"><i /></div>
+        <div className="gf"><PoBox t={t} m={by('GF')} final /></div>
+        <div className="th">
+          <small>3rd place match · semi-final losers</small>
           <PoBox t={t} m={by('3RD')} />
         </div>
       </div>

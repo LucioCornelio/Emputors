@@ -154,9 +154,16 @@
 /* 1v1 faces, play-offs and crosstable */
 .trn img.face { width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #6b5420; padding:0; background:#222; flex:none; }
 .trn.solo .trn-champ img { width:56px; height:56px; border-radius:50%; }
-.po-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 380px)); gap:28px; }
-.po-col { display:flex; flex-direction:column; gap:12px; }
-.po-col small { font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--dim); }
+.po-br { display:grid; grid-template-columns:minmax(0, 360px) 56px minmax(0, 360px); grid-template-rows:auto auto auto; row-gap:10px; }
+.po-br .h1 { grid-column:1; } .po-br .h3 { grid-column:3; }
+.po-br .sf { grid-column:1; grid-row:2; display:flex; flex-direction:column; gap:28px; }
+.po-br .sf > div { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.po-br .jn { grid-column:2; grid-row:2; position:relative; }
+.po-br .jn::before { content:''; position:absolute; left:0; width:50%; top:25%; bottom:25%; border:2px solid #6b5420; border-left:0; border-radius:0 6px 6px 0; }
+.po-br .jn i { position:absolute; left:50%; right:0; top:50%; border-top:2px solid #6b5420; }
+.po-br .gf { grid-column:3; grid-row:2; display:flex; flex-direction:column; justify-content:center; }
+.po-br .th { grid-column:3; grid-row:3; display:flex; flex-direction:column; gap:8px; margin-top:22px; }
+.po-br small { font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--dim); }
 .smx .po-box { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
 .smx .po-box:hover { border-color:#6b5420; }
 .smx .po-box.hl { border-color:var(--gold2); box-shadow:0 0 0 1px var(--gold2), 0 0 24px rgba(255,215,0,.15); }
@@ -180,7 +187,7 @@
 .trn .xc i { font-style:normal; font-size:9px; margin-left:3px; color:#e0443a; vertical-align:2px; }
 .trn .xc:hover { outline:1px solid var(--gold); }
 @media (max-width: 760px) {
-  .po-grid { grid-template-columns:1fr; }
+  .po-br { grid-template-columns:1fr; } .po-br .jn, .po-br .h3 { display:none; } .po-br > * { grid-column:1 !important; grid-row:auto !important; } .po-br .gf::before { content:'Grand final'; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--gold); margin:12px 0 8px; }
 }
 
 /* rules with poster */
