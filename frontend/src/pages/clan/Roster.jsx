@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ROSTER } from '../../content/roster';
 import { LORE } from '../../content/lore';
 import { TOURNAMENTS } from '../../content/tournaments';
@@ -12,13 +12,16 @@ import './roster.css';
 
 // Clan Roster: one card per player with the victory portrait.
 function Card({ p }) {
+  const navigate = useNavigate();
+  // the card is already a link: the cup opens its tournament without nesting links
+  const openCup = (e, t) => { e.preventDefault(); e.stopPropagation(); navigate(`/tournaments/${t.id}`); };
   return (
     <Link to={`/clan/roster/${p.id}`} id={p.id} className={'rcard' + (p.active ? '' : ' off')}>
       <div className="rpic">
         <i style={{ backgroundImage: `url(${p.win})` }} />
         {p.role && <span className="badge b-gold rrole">{p.role}</span>}
         {!p.active && <span className="badge b-done rrole">Inactive</span>}
-        <div className="rcups">{titlesOf(p.id).map((t) => <img key={t.id} src={t.cup} alt={`${t.name} ${t.edition}`} title={`${t.name} ${t.edition}`} />)}</div>
+        <div className="rcups">{titlesOf(p.id).map((t) => <img key={t.id} src={t.cup} alt={`${t.name} ${t.edition}`} title={`${t.name} ${t.edition}`} role="link" style={{ cursor: 'pointer' }} onClick={(e) => openCup(e, t)} />)}</div>
         <div className="rname">
           <h3 className="cz">{p.name}</h3>
           <div className="rtitle">{p.title}</div>

@@ -43,7 +43,7 @@ export default function PlayerPage() {
           {p.aka?.length > 0 && <div className="raka" style={{ marginTop: 6 }}>aka {p.aka.join(' · ')}</div>}
           {titles.length > 0 && (
             <div className="pp-trophies" title="Tournaments won">
-              {titles.map((h) => <img key={h.t.id} src={h.t.cup} alt={`${h.t.name} ${h.t.edition}`} />)}
+              {titles.map((h) => <Link key={h.t.id} to={`/tournaments/${h.t.id}`} title={`${h.t.name} ${h.t.edition}`}><img src={h.t.cup} alt={`${h.t.name} ${h.t.edition}`} /></Link>)}
             </div>
           )}
           <div className="rbody" style={{ padding: '16px 0 0', fontSize: 15.5 }}>
