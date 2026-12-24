@@ -86,7 +86,7 @@ export const TOURNAMENTS = [
       gm(2, 1, 'sarmadillo', 'caronte', 0, 2, '05FXupB4ft0', { games: [[240, 'Byzantines', 'Britons'], [4823, 'Lithuanians', 'Chinese']] }),
       gm(2, 2, 'lezus', 'gatherchaos', 2, 0),
       gm(2, 3, 'luciocornelio', 'costalceleste', 2, 0, 'M2jH9z8QNMc', { games: [[116, 'Ethiopians', 'Mongols'], [631, 'Vikings', 'Lithuanians']] }),
-      gm(3, 1, 'gatherchaos', 'luciocornelio', 0, 2, '1bX_1RvzfGM', { date: '2020-10-10', games: [[61, 'Britons', 'Franks'], [null, 'Mayans', 'Ethiopians']] }),
+      gm(3, 1, 'gatherchaos', 'luciocornelio', 0, 2, '1bX_1RvzfGM', { date: '2020-10-10', games: [[61, 'Britons', 'Franks'], [675, 'Mayans', 'Ethiopians']] }),
       gm(3, 2, 'caronte', 'lezus', 0, 2, 'LkOK51ogA3E'),
       gm(3, 3, 'ersabo', 'sarmadillo', 2, 0, 'lWnipPZ1d44'),
       gm(4, 1, 'lezus', 'ersabo', 2, 0, 'MoREqUBM_l0'),
