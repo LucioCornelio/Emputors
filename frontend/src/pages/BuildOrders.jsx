@@ -43,7 +43,6 @@ const renderPremiumStratIcons = (data) => {
 const BuildOrders = () => {
   const [builds, setBuilds] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
@@ -73,18 +72,7 @@ const BuildOrders = () => {
       setLoading(false);
     };
 
-    const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        const rawNick = session.user.user_metadata.preferred_username || session.user.user_metadata.name || '';
-        const cleanNick = rawNick.split('#')[0].toLowerCase(); 
-        const { data } = await supabase.from('clan_roles').select('role').ilike('discord_username', cleanNick).single();
-        if (data) setUserRole(data.role);
-      }
-    };
-
     fetchBuilds();
-    checkUser();
   }, []);
   
   const civFilter = searchParams.get('civ') || 'All';
@@ -169,11 +157,6 @@ const BuildOrders = () => {
       <div style={{ textAlign: 'center', marginBottom: '24px' }}>
         <h1 style={{ color: '#ffd700', fontSize: '20px', fontWeight: 'bold', margin: '0 0 4px 0', letterSpacing: '2px', textTransform: 'uppercase' }}>Build Orders</h1>
         <p style={{ color: '#888', fontSize: '12px', margin: '0 0 10px 0' }}>Curated build order library for Age of Emputors clan members</p>
-        {userRole === 'admin' && (
-          <Link to="/admin/creator" style={{ display: 'inline-block', backgroundColor: C.gold, color: '#161920', border: 'none', padding: '6px 16px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '1px' }}>
-            🛠️ Create New Build
-          </Link>
-        )}
       </div>
 
       <div style={{ backgroundColor: '#1a1c23', borderRadius: '6px', border: '1px solid #333', padding: '16px', marginBottom: '24px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>

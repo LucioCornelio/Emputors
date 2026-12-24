@@ -104,31 +104,21 @@ const s = {
 
 const Home = () => {
   const [user, setUser] = useState(null);
-  const [role, setRole] = useState(null);
 
   useEffect(() => {
     const fetchSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       setUser(session?.user ?? null);
-      if (session?.user) checkRole(session.user);
     };
 
     fetchSession();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) checkRole(session.user);
     });
 
     return () => subscription.unsubscribe();
   }, []);
-
-  const checkRole = async (u) => {
-    const rawNick = u.user_metadata.preferred_username || u.user_metadata.name || '';
-    const cleanNick = rawNick.split('#')[0].toLowerCase(); 
-    const { data } = await supabase.from('clan_roles').select('role').ilike('discord_username', cleanNick).single();
-    if (data) setRole(data.role);
-  };
 
   const handleLogin = async () => {
     await supabase.auth.signInWithOAuth({ 
@@ -176,11 +166,6 @@ const Home = () => {
               </p>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <Link to="/clan/roster" style={{ ...s.btnGhost, padding: '8px 12px', fontSize: '12px' }}>MY ROSTER</Link>
-                {role === 'admin' && (
-                  <Link to="/admin/creator" style={{ backgroundColor: '#2a2d36', color: '#fff', border: `1px solid ${C.border}`, padding: '8px 12px', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold', fontSize: '12px' }}>
-                    ADMIN PANEL
-                  </Link>
-                )}
               </div>
             </div>
           )}

@@ -5,7 +5,6 @@ import AdvancedSearch from './pages/AdvancedSearch';
 import BuildOrders from './pages/BuildOrders';
 import BuildOrderDetail from './pages/BuildOrderDetail';
 import Home from './pages/Home';
-import BuildOrderCreator from './pages/admin/BuildOrderCreator';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import CurrentEvent from './pages/CurrentEvent'; 
 import GuidePage from './pages/academy/GuidePage';
@@ -81,7 +80,6 @@ function App() {
           <Route path="/clan/roster" element={<Roster />} />
           <Route path="/clan/roster/:playerId" element={<PlayerPage />} />
           <Route path="/clan/about" element={<About />} />
-          <Route path="/admin/creator" element={<BuildOrderCreator />} />
           <Route path="/admin/draft-plan-creator" element={<DraftPlanCreator />} />
         </Routes>
       </div>
