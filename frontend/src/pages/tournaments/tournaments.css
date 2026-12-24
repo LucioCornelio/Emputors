@@ -191,11 +191,11 @@
 /* 1v1 match hero: transparent figures standing on the tournament background (left one mirrored so both face the centre) */
 .trn-duel { position:relative; border:1px solid #6b5420; border-radius:12px; overflow:hidden; min-height:400px; background:#0c0d10 center 55%/cover; display:flex; }
 .trn-duel::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(8,8,12,.7) 0, rgba(8,8,12,.45) 40%, rgba(8,8,12,.1) 75%); }
-.trn-duel .por { position:absolute; bottom:0; height:100%; width:340px; z-index:1; overflow:hidden; }
+.trn-duel .por { position:absolute; bottom:0; height:100%; width:42%; z-index:1; overflow:hidden; }
 .trn-duel .por i { position:absolute; inset:0; background-repeat:no-repeat; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
-.trn-duel .por.l { left:10px; }
+.trn-duel .por.l { left:0; -webkit-mask-image:linear-gradient(to right, #000 72%, transparent); mask-image:linear-gradient(to right, #000 72%, transparent); }
 .trn-duel .por.l i { transform:scaleX(-1); }
-.trn-duel .por.r { right:10px; }
+.trn-duel .por.r { right:0; -webkit-mask-image:linear-gradient(to left, #000 72%, transparent); mask-image:linear-gradient(to left, #000 72%, transparent); }
 .trn-duel .du-mid { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 320px; }
 .trn-duel small { font-size:12px; letter-spacing:.16em; color:var(--gold); font-weight:800; text-transform:uppercase; text-shadow:0 1px 4px #000; }
 .du-row { display:flex; align-items:center; gap:22px; margin:6px 0; }

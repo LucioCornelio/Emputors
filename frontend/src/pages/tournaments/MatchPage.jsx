@@ -46,7 +46,7 @@ function Civs({ team, g, right }) {
 const duelStyle = (p, won) => ({
   backgroundImage: `url(${won ? p.cutWin : p.cutLose})`,
   backgroundSize: `auto ${p.duel.zoom}%`,
-  backgroundPosition: `center ${p.duel.y}%`,
+  backgroundPosition: `right ${p.duel.y}%`,
 });
 
 // Path of a team to this match: its earlier matches in the tournament
