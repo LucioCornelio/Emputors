@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { reloadKeepsPosition } from '../../scrollMemory';
 import { ROSTER } from '../../content/roster';
 import { TOURNAMENTS } from '../../content/tournaments';
 import { useCinzel } from '../showmatches/common';
@@ -21,6 +23,8 @@ function historyOf(id) {
 export default function PlayerPage() {
   useCinzel();
   const { playerId } = useParams();
+  // Open at the top (links come from the middle of other pages), except after F5
+  useEffect(() => { if (!reloadKeepsPosition()) window.scrollTo(0, 0); }, [playerId]);
   const p = ROSTER.find((x) => x.id === playerId);
   if (!p) return <Navigate to="/clan/roster" replace />;
   const history = historyOf(p.id);
