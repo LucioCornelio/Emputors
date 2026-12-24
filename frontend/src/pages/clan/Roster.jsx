@@ -2,6 +2,10 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ROSTER } from '../../content/roster';
 import { LORE } from '../../content/lore';
+import { TOURNAMENTS } from '../../content/tournaments';
+
+// Tournaments won by a player (cup images shown on the card)
+const titlesOf = (id) => TOURNAMENTS.filter((t) => t.teams.find((x) => x.id === t.champion)?.players.some((p) => p.roster === id));
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './roster.css';
@@ -9,11 +13,12 @@ import './roster.css';
 // Clan Roster: one card per player with the victory portrait.
 function Card({ p }) {
   return (
-    <article id={p.id} className={'rcard' + (p.active ? '' : ' off')}>
+    <Link to={`/clan/roster/${p.id}`} id={p.id} className={'rcard' + (p.active ? '' : ' off')}>
       <div className="rpic">
         <i style={{ backgroundImage: `url(${p.win})` }} />
         {p.role && <span className="badge b-gold rrole">{p.role}</span>}
         {!p.active && <span className="badge b-done rrole">Inactive</span>}
+        <div className="rcups">{titlesOf(p.id).map((t) => <img key={t.id} src={t.cup} alt={`${t.name} ${t.edition}`} title={`${t.name} ${t.edition}`} />)}</div>
         <div className="rname">
           <h3 className="cz">{p.name}</h3>
           <div className="rtitle">{p.title}</div>
@@ -26,7 +31,7 @@ function Card({ p }) {
         {p.move && <div className="rfact"><small>Signature move</small><b className="mv">{p.move.name}.</b> {p.move.text}</div>}
         {p.opening && <div className="rfact"><small>Favourite opening</small>{p.opening}</div>}
       </div>
-    </article>
+    </Link>
   );
 }
 

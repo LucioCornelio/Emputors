@@ -25,6 +25,7 @@ const ScrollMemory = () => { useScrollMemory(); return null; };
 import ClanWarsVII from './pages/ClanWarsVII'; 
 import Roster from './pages/clan/Roster';
 import About from './pages/clan/About';
+import PlayerPage from './pages/clan/PlayerPage';
 
 
 // Stream overlays (/stream/...) render alone: no navbar, transparent background for Streamlabs
@@ -78,6 +79,7 @@ function App() {
           
           {/* Clan routes */}
           <Route path="/clan/roster" element={<Roster />} />
+          <Route path="/clan/roster/:playerId" element={<PlayerPage />} />
           <Route path="/clan/about" element={<About />} />
           <Route path="/admin/creator" element={<BuildOrderCreator />} />
           <Route path="/admin/draft-plan-creator" element={<DraftPlanCreator />} />
