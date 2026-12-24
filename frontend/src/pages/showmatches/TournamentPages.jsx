@@ -1,11 +1,21 @@
 import { Link } from 'react-router-dom';
 import { useCinzel } from './common';
+import { TOURNAMENTS } from '../../content/tournaments';
 import './showmatches.css';
 
 // Tournaments menu: Emputors Tournaments (internal), Clan Participations (external), Hall of Fame (internal champions).
 
+// Played tournaments come from content/tournaments.js (newest first); planned ones are listed here
+const PLANNED = [
+  { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.png', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches', badge: 'Planned' },
+];
+const champName = (t) => t.teams.find((x) => x.id === t.champion)?.name;
 const INTERNAL = [
-  { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.png', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches' },
+  ...PLANNED,
+  ...[...TOURNAMENTS].reverse().map((t) => ({
+    name: `${t.name} ${t.edition}`, text: `${t.summary} · ${t.dates}`, img: t.banner, to: `/tournaments/${t.id}`,
+    link: 'Bracket, teams and videos', badge: 'Finished', champion: champName(t),
+  })),
 ];
 
 export function EmputorsTournaments() {
@@ -17,10 +27,10 @@ export function EmputorsTournaments() {
       <div className="grid">
         {INTERNAL.map((t) => (
           <Link className="card" key={t.name} to={t.to}>
-            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className="badge b-gold">Planned</span></div>
+            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className={'badge ' + (t.badge === 'Planned' ? 'b-gold' : 'b-done')}>{t.badge}</span></div>
             <div className="body">
               <h3>{t.name}</h3><p>{t.text}</p>
-              <div className="res"><span /><span style={{ color: '#ffd700' }}>{t.link}</span></div>
+              <div className="res">{t.champion ? <span>Champion: <b>{t.champion}</b></span> : <span />}<span style={{ color: '#ffd700' }}>{t.link}</span></div>
             </div>
           </Link>
         ))}
@@ -60,10 +70,23 @@ export function HallOfFame() {
     <div className="smx">
       <h1 className="pt">Hall of Fame</h1>
       <p className="sub">Champions of the Emputors Tournaments.</p>
-      <div className="next" style={{ minHeight: 220 }}>
-        <div className="sec" style={{ marginBottom: 10 }}>Champions</div>
-        <div className="q" style={{ fontSize: 30 }}>No tournament played yet</div>
-        <div className="meta" style={{ marginTop: 10 }}>The first champion will be listed here.</div>
+      <div className="grid">
+        {[...TOURNAMENTS].reverse().map((t) => {
+          const team = t.teams.find((x) => x.id === t.champion);
+          return (
+            <Link className="card" key={t.id} to={`/tournaments/${t.id}`}>
+              <div className="mini hof" style={{ backgroundImage: `url(${t.banner})` }}>
+                <img src={t.cup} alt="" />
+                <img className="logo" src={team.logo} alt={team.name} />
+              </div>
+              <div className="body">
+                <h3>{team.name}</h3>
+                <p>{team.players.map((p) => p.name).join(' and ')}</p>
+                <div className="res"><span>{t.name} {t.edition}</span><span style={{ color: '#ffd700' }}>See the tournament</span></div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

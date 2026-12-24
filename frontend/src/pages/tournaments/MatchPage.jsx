@@ -1,0 +1,119 @@
+import { useEffect } from 'react';
+import { Link, useParams, Navigate } from 'react-router-dom';
+import { reloadKeepsPosition } from '../../scrollMemory';
+import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
+import { useCinzel } from '../showmatches/common';
+import PlayerLink from './PlayerLink';
+import '../showmatches/showmatches.css';
+import './tournaments.css';
+
+// One match of an internal tournament: score, one row per game (map, civ of each player, winner, video at the minute).
+
+function Side({ team, lost }) {
+  return (
+    <div className={'side' + (lost ? ' lo' : '')}>
+      <img src={team.logo} alt={team.name} />
+      <div className="t cz">{team.name}</div>
+      <div className="pls">{team.players.map((p) => <PlayerLink key={p.name} p={p} />)}</div>
+    </div>
+  );
+}
+
+function Civs({ team, g, right }) {
+  return (
+    <div className={'pc' + (right ? ' r' : '')}>
+      {team.players.map((p) => {
+        const civ = g.civs[p.name];
+        return (
+          <div key={p.name}>
+            {civ && <img src={civIcon(civ)} alt="" />}
+            <b>{p.name}</b>
+            <em>{civ || 'Civ not recorded'}</em>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// Path of a team to this match: its earlier matches in the tournament
+function path(t, m, id) {
+  return t.matches
+    .filter((x) => x.id !== m.id && x.date <= m.date && (x.a === id || x.b === id))
+    .sort((x, y) => x.date.localeCompare(y.date))
+    .map((x) => {
+      const s = scoreOf(x);
+      const mine = x.a === id ? s.a : s.b;
+      const theirs = x.a === id ? s.b : s.a;
+      return `${winnerOf(x) === id ? 'won' : 'lost'} ${x.id.toUpperCase()} (${mine}-${theirs})`;
+    });
+}
+
+export default function MatchPage() {
+  useCinzel();
+  const { tournamentId, matchId } = useParams();
+  // Open at the top (links come from the middle of other pages), except after F5
+  useEffect(() => { if (!reloadKeepsPosition()) window.scrollTo(0, 0); }, [matchId]);
+  const t = getTournament(tournamentId);
+  const m = t?.matches.find((x) => x.id === matchId);
+  if (!t) return <Navigate to="/tournaments/internal" replace />;
+  if (!m) return <Navigate to={`/tournaments/${t.id}`} replace />;
+  const A = teamOf(t, m.a), B = teamOf(t, m.b);
+  const s = scoreOf(m), w = winnerOf(m);
+  const bestOf = 3;
+  return (
+    <div className="smx trn">
+      <div className="crumb">
+        <Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b>
+      </div>
+      <div className="trn-vsb" style={{ backgroundImage: `url(${t.banner})` }}>
+        <Side team={A} lost={w !== m.a} />
+        <div className="scb">
+          <small>{m.round} · Bo{bestOf}</small>
+          <div className="cz">{s.a} – {s.b}</div>
+          <div className="dt">{fmtDate(m)}</div>
+        </div>
+        <Side team={B} lost={w !== m.b} />
+      </div>
+
+      <div className="ghead">
+        <div className="sec" style={{ margin: 0 }}>Games</div>
+        {m.vod
+          ? <a className="btn ytb" href={ytUrl(m.vod)} target="_blank" rel="noreferrer">▶ Watch the full video on YouTube</a>
+          : <span className="note" style={{ margin: 0 }}>No video of this match</span>}
+      </div>
+      {m.extras?.map((x) => (
+        <a key={x.label} className="box gx" href={ytUrl(m.vod, x.t)} target="_blank" rel="noreferrer">▶ {x.label} <small>from {fmtTime(x.t)}</small></a>
+      ))}
+      {m.games.map((g, i) => (
+        <div className="g" key={i}>
+          <div className="map" style={{ backgroundImage: `url(/maps/${g.map}.png)` }}><span>Game {i + 1} · {g.map}</span></div>
+          {Object.keys(g.civs).length ? (
+            <>
+              <Civs team={A} g={g} />
+              <div className="win">Winner<div className="cz">{teamOf(t, g.winner).name}</div></div>
+              <Civs team={B} g={g} right />
+            </>
+          ) : (
+            <div className="nociv">Civs not recorded · Winner<b className="cz">{teamOf(t, g.winner).name}</b></div>
+          )}
+          {m.vod && g.t !== null
+            ? <a className="yt" href={ytUrl(m.vod, g.t)} target="_blank" rel="noreferrer">▶ Watch game {i + 1}<small>from {fmtTime(g.t)}</small></a>
+            : g.insights
+              ? <a className="yt ins" href={`https://www.aoe2insights.com/match/${g.insights}/`} target="_blank" rel="noreferrer">AoE2 Insights<small>no video</small></a>
+              : <span className="yt off">Not in the video</span>}
+        </div>
+      ))}
+      {m.vodNote && <p className="note">{m.vodNote}</p>}
+      {m.dateNote && <p className="note">Date: {m.dateNote}.</p>}
+
+      <div className="sec" style={{ marginTop: 24 }}>Path to this match</div>
+      <div className="box trk-path">
+        {[A, B].map((team) => {
+          const p = path(t, m, team.id);
+          return <div key={team.id}><b>{team.name}:</b> {p.length ? p.join(', ') : 'first match of the tournament'}.</div>;
+        })}
+      </div>
+    </div>
+  );
+}

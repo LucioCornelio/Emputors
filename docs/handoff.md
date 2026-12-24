@@ -73,3 +73,10 @@ Ideas noted by Javier on 13 Nov 2026. Not started: do not implement until he ask
 2. **Eco Calculator.** Its own section of the website, equivalent to https://aoe2-de-tools.herokuapp.com/villagers-required/ (villagers required for constant production, with economy and civilization bonuses), with a better design and using the same calculation module. Data: costs and times from the aoe2techtree data we already use; gather rates measured by Survivalist (credit Survivalist on the page). To do first: find out exactly where that page gets its data.
 
    Gather rates (clarified by Javier on 13 Nov 2026): calculations use the effective rates (walking included) measured by Survivalist. The page shows a visible citation crediting Survivalist with a link to the tool (https://aoe2-de-tools.herokuapp.com/villagers-required/). Raw in-game rates (Age of Empires wiki on Fandom) are only a reference or fallback.
+
+
+## 2026-12-24: Two-Headed Dragon Cup 2020 on the web
+- Historical internal tournament rebuilt with Javier (data in `content/tournaments.js`, working notes in his Drive: 02_Tournaments/01_Internal_Tournaments/2020_Two_Headed_Dragon_Cup, doc THD_2020_Reconstruction).
+- Pages `/tournaments/two-headed-dragon-cup-2020` and `/tournaments/two-headed-dragon-cup-2020/m1..m6`; card in Emputors Tournaments and champion in Hall of Fame. Roster cards have `id` anchors (`/clan/roster#<id>`) with a highlight.
+- M5 has no video and no civs (AoE2 Insights only); its date is approximate (Jan 2021, stored as 17 Jan 2021).
+- Pending (other threads): clickable member profiles in the Roster and a palmarès linking to each tournament.

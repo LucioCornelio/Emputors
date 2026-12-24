@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ROSTER } from '../../content/roster';
 import { LORE } from '../../content/lore';
 import { useCinzel } from '../showmatches/common';
@@ -8,7 +9,7 @@ import './roster.css';
 // Clan Roster: one card per player with the victory portrait.
 function Card({ p }) {
   return (
-    <article className={'rcard' + (p.active ? '' : ' off')}>
+    <article id={p.id} className={'rcard' + (p.active ? '' : ' off')}>
       <div className="rpic">
         <i style={{ backgroundImage: `url(${p.win})` }} />
         {p.role && <span className="badge b-gold rrole">{p.role}</span>}
@@ -31,6 +32,16 @@ function Card({ p }) {
 
 export default function Roster() {
   useCinzel();
+  // Links from other pages (tournament teams) open a player's card: /clan/roster#<id>
+  const { hash } = useLocation();
+  useEffect(() => {
+    const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    el.classList.add('pick');
+    const t = setTimeout(() => el.classList.remove('pick'), 2600);
+    return () => clearTimeout(t);
+  }, [hash]);
   const active = ROSTER.filter((p) => p.active);
   const inactive = ROSTER.filter((p) => !p.active);
   return (

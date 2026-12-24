@@ -192,3 +192,9 @@
 .smx .pair .hist span { font-size:12px; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:2px 7px; }
 .smx .pair small { color:var(--dim); font-size:12px; text-align:center; }
 .smx .reg-top .clr { all:unset; cursor:pointer; border:1px solid var(--gold); color:var(--gold); border-radius:8px; padding:6px 12px; font-size:13px; }
+
+/* Hall of Fame card: cup and champion's crest over the tournament banner */
+.smx .mini.hof { align-items:center; justify-content:center; gap:22px; }
+.smx .mini.hof::before { content:''; position:absolute; inset:0; background:rgba(8,8,12,.55); }
+.smx .mini.hof img { position:relative; height:130px; }
+.smx .mini.hof img.logo { height:96px; background:#efe6d2; border-radius:8px; padding:3px; }
