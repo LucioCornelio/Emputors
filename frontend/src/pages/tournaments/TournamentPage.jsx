@@ -17,8 +17,8 @@ function MatchBox({ t, m, final }) {
     const team = teamOf(t, id);
     return (
       <div className={'tm' + (w === id ? '' : ' l')}>
-        <TeamLink t={t} id={id} inLink><img src={team.logo} alt="" /></TeamLink>
-        <span className="n"><TeamLink t={t} id={id} inLink>{team.name}</TeamLink></span>
+        <img src={team.logo} alt="" />
+        <span className="n">{team.name}</span>
         <span className="s cz">{sc}</span>
       </div>
     );
