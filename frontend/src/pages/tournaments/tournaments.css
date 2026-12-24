@@ -188,24 +188,25 @@
 .trk-poster img { width:100%; display:block; border-radius:10px; border:1px solid #6b5420; box-shadow:0 8px 30px rgba(0,0,0,.5); }
 @media (max-width: 760px) { .trk-rules-wrap { grid-template-columns:1fr; } }
 
-/* 1v1 match hero: portraits blended into the background (left one mirrored so both face the centre) */
-.trn-duel { position:relative; border:1px solid #6b5420; border-radius:12px; overflow:hidden; min-height:380px; background:#0c0d10 center 55%/cover; display:flex; }
-.trn-duel::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,8,12,.2), rgba(8,8,12,.72) 32%, rgba(8,8,12,.72) 68%, rgba(8,8,12,.2)); }
-.trn-duel .por { position:absolute; top:0; bottom:0; width:300px; z-index:1; }
-.trn-duel .por i { position:absolute; inset:0; background-size:cover; background-position:center top; }
-.trn-duel .por.l { left:0; -webkit-mask-image:linear-gradient(90deg, #000 55%, transparent); mask-image:linear-gradient(90deg, #000 55%, transparent); }
+/* 1v1 match hero: transparent figures standing on the tournament background (left one mirrored so both face the centre) */
+.trn-duel { position:relative; border:1px solid #6b5420; border-radius:12px; overflow:hidden; min-height:400px; background:#0c0d10 center 55%/cover; display:flex; }
+.trn-duel::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(8,8,12,.7) 0, rgba(8,8,12,.45) 40%, rgba(8,8,12,.1) 75%); }
+.trn-duel .por { position:absolute; bottom:0; height:100%; width:320px; z-index:1; }
+.trn-duel .por i { position:absolute; inset:0; background-size:contain; background-repeat:no-repeat; background-position:center bottom; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+.trn-duel .por.l { left:10px; }
 .trn-duel .por.l i { transform:scaleX(-1); }
-.trn-duel .por.r { right:0; -webkit-mask-image:linear-gradient(270deg, #000 55%, transparent); mask-image:linear-gradient(270deg, #000 55%, transparent); }
-.trn-duel .du-mid { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 270px; }
-.trn-duel small { font-size:12px; letter-spacing:.16em; color:var(--gold); font-weight:800; text-transform:uppercase; }
+.trn-duel .por.r { right:10px; }
+.trn-duel .du-mid { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 300px; }
+.trn-duel small { font-size:12px; letter-spacing:.16em; color:var(--gold); font-weight:800; text-transform:uppercase; text-shadow:0 1px 4px #000; }
 .du-row { display:flex; align-items:center; gap:22px; margin:6px 0; }
 .du-s { font-weight:900; font-size:64px; color:#fff; line-height:1.1; text-shadow:0 3px 12px #000; white-space:nowrap; }
 .du-n .plk b { font-size:22px; font-weight:900; text-shadow:0 2px 8px #000; }
-.du-n.lo .plk b { color:#9aa3ad; }
-.trn-duel .dt { color:#cdbb95; font-size:14px; }
+.du-n.lo .plk b { color:#c9ccd2; }
+.trn-duel .dt { color:#f1e2c0; font-size:14px; text-shadow:0 1px 4px #000; }
 @media (max-width: 760px) {
   .trn-duel { min-height:300px; }
-  .trn-duel .por { width:46%; opacity:.45; }
+  .trn-duel .por { width:48%; opacity:.5; }
+  .trn-duel .por.l { left:0; } .trn-duel .por.r { right:0; }
   .trn-duel .du-mid { padding:20px 10px; }
   .du-s { font-size:44px; } .du-row { gap:12px; } .du-n .plk b { font-size:16px; }
 }

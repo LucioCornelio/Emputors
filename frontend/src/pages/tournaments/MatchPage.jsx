@@ -74,10 +74,10 @@ export default function MatchPage() {
         <Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b>
       </div>
       {t.solo ? (
-        // 1v1: full portraits blended into the background, defeat portrait for the loser
+        // 1v1: figures without background standing on the tournament background, defeat figure for the loser
         <div className="trn-duel" style={{ backgroundImage: `url(${t.banner})` }}>
-          <div className="por l"><i style={{ backgroundImage: `url(${w === m.a ? A.portrait : A.lose})` }} /></div>
-          <div className="por r"><i style={{ backgroundImage: `url(${w === m.b ? B.portrait : B.lose})` }} /></div>
+          <div className="por l"><i style={{ backgroundImage: `url(${w === m.a ? A.cutWin : A.cutLose})` }} /></div>
+          <div className="por r"><i style={{ backgroundImage: `url(${w === m.b ? B.cutWin : B.cutLose})` }} /></div>
           <div className="du-mid">
             <small>{m.round} · Bo{bestOf}</small>
             <div className="du-row">
