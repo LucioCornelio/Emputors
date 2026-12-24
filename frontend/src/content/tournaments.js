@@ -25,14 +25,14 @@ const kp = (roster, name, now) => ({ duel: DUEL[roster] || { zoom: 120, y: 0 }, 
 // Group stage match: date unknown inside the group stage week. Scores 2-0 list both games, 2-1 only the score (order not recorded).
 const GROUP_NOTE = 'Group stage, 5 to 11 Oct 2020, exact day not recorded';
 const KN = { luciocornelio: 'LucioCornelio', lezus: 'Lezus', caronte: 'Caronte', ersabo: 'ErSabo', gatherchaos: 'Gatherchaos', sarmadillo: 'antoniosar69', costalceleste: 'CoSTaLCeLeSTe' };
-// x (optional, filled from the VOD): { date, games: [[seconds, civ of a, civ of b, winner 'a' or 'b' (only needed for 2-1)], ...] }
+// x (optional, filled from the VOD): { date, games: [[seconds, civ of a, civ of b, winner 'a' or 'b' (only needed for 2-1)], ...] }; a null or missing game = not in the video
 const gm = (md, n, a, b, sa, sb, vod, x = {}) => ({
   id: `md${md}-${n}`, tag: `MD${md}`, matchday: md, round: `Group stage, matchday ${md}`, bo: 3,
   date: x.date || '2020-10-05', dateNote: x.date ? 'taken from the publication date of the video' : GROUP_NOTE, dateShort: x.date ? null : 'Oct 2020', a, b, vod: vod || null,
   ...(sa + sb === 2
     ? { games: [0, 1].map((i) => {
       const g = (x.games || [])[i];
-      return { map: 'Arabia', winner: sa > sb ? a : b, t: g ? g[0] : null, civs: g ? { [KN[a]]: g[1], [KN[b]]: g[2] } : {} };
+      return { map: 'Arabia', winner: sa > sb ? a : b, t: g ? g[0] : null, civs: g ? { [KN[a]]: g[1], [KN[b]]: g[2] } : {}, ...(x.games && !g ? { novid: true } : {}) };
     }) }
     : x.games && x.games.length === 3
       ? { games: x.games.map((g) => ({ map: 'Arabia', winner: g[3] === 'a' ? a : b, t: g[0], civs: { [KN[a]]: g[1], [KN[b]]: g[2] } })) }
@@ -92,12 +92,12 @@ export const TOURNAMENTS = [
       gm(4, 1, 'lezus', 'ersabo', 2, 0, 'MoREqUBM_l0', { date: '2020-10-08', games: [[308, 'Mongols', 'Ethiopians'], [3266, 'Vikings', 'Franks']] }),
       gm(4, 2, 'luciocornelio', 'caronte', 2, 0, 'J7xYBpDDPJg', { games: [[44, 'Vikings', 'Aztecs'], [2017, 'Japanese', 'Huns']] }),
       gm(4, 3, 'costalceleste', 'gatherchaos', 0, 2, 'vd3IOHfWOWs', { games: [[0, 'Japanese', 'Britons']] }),
-      gm(5, 1, 'caronte', 'costalceleste', 2, 0, 'e0QAAji89TE'),
-      gm(5, 2, 'ersabo', 'luciocornelio', 0, 2, 'kt7Tuousr1w'),
-      gm(5, 3, 'sarmadillo', 'lezus', 0, 2, 'kSsCHuK7YeA'),
-      gm(6, 1, 'luciocornelio', 'sarmadillo', 2, 0, 'w4pPqJG56ws'),
+      gm(5, 1, 'caronte', 'costalceleste', 2, 0, 'e0QAAji89TE', { games: [null, [15, 'Mongols', 'Lithuanians']] }),
+      gm(5, 2, 'ersabo', 'luciocornelio', 0, 2, 'kt7Tuousr1w', { games: [[276, 'Incas', 'Vikings'], [1115, 'Goths', 'Ethiopians']] }),
+      gm(5, 3, 'sarmadillo', 'lezus', 0, 2, 'kSsCHuK7YeA', { games: [[279, 'Britons', 'Lithuanians'], [2435, 'Byzantines', 'Teutons']] }),
+      gm(6, 1, 'luciocornelio', 'sarmadillo', 2, 0, 'w4pPqJG56ws', { games: [[426, 'Franks', 'Magyars'], [1859, 'Vikings', 'Britons']] }),
       gm(6, 2, 'costalceleste', 'ersabo', 0, 2),
-      gm(6, 3, 'gatherchaos', 'caronte', 0, 2, '1SjTFF9em4A'),
+      gm(6, 3, 'gatherchaos', 'caronte', 0, 2, '1SjTFF9em4A', { games: [null, [0, 'Celts', 'Mongols']] }),
       gm(7, 1, 'ersabo', 'gatherchaos', 2, 0),
       gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8'),
       gm(7, 3, 'lezus', 'luciocornelio', 0, 2, '7Xocd7jb8QA'),

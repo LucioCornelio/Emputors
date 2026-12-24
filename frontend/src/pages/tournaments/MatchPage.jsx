@@ -135,7 +135,7 @@ export default function MatchPage() {
             ? <a className="yt" href={ytUrl(m.vod, g.t)} target="_blank" rel="noreferrer">▶ Watch game {i + 1}<small>from {fmtTime(g.t)}</small></a>
             : g.insights
               ? <a className="yt ins" href={`https://www.aoe2insights.com/match/${g.insights}/`} target="_blank" rel="noreferrer">AoE2 Insights<small>no video</small></a>
-              : <span className="yt off">{m.vod && t.timesPending ? 'Minute not set yet' : 'Not in the video'}</span>}
+              : <span className="yt off">{m.vod && t.timesPending && !g.novid ? 'Minute not set yet' : 'Not in the video'}</span>}
         </div>
       ))}
       {m.vodNote && <p className="note">{m.vodNote}</p>}
