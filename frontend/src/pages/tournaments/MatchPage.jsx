@@ -4,16 +4,17 @@ import { reloadKeepsPosition } from '../../scrollMemory';
 import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
 import { useCinzel } from '../showmatches/common';
 import PlayerLink from './PlayerLink';
+import TeamLink from './TeamLink';
 import '../showmatches/showmatches.css';
 import './tournaments.css';
 
 // One match of an internal tournament: score, one row per game (map, civ of each player, winner, video at the minute).
 
-function Side({ team, lost }) {
+function Side({ t, team, lost }) {
   return (
     <div className={'side' + (lost ? ' lo' : '')}>
-      <img src={team.logo} alt={team.name} />
-      <div className="t cz">{team.name}</div>
+      <TeamLink t={t} id={team.id}><img src={team.logo} alt={team.name} /></TeamLink>
+      <div className="t cz"><TeamLink t={t} id={team.id}>{team.name}</TeamLink></div>
       <div className="pls">{team.players.map((p) => <PlayerLink key={p.name} p={p} />)}</div>
     </div>
   );
@@ -67,13 +68,13 @@ export default function MatchPage() {
         <Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b>
       </div>
       <div className="trn-vsb" style={{ backgroundImage: `url(${t.banner})` }}>
-        <Side team={A} lost={w !== m.a} />
+        <Side t={t} team={A} lost={w !== m.a} />
         <div className="scb">
           <small>{m.round} · Bo{bestOf}</small>
           <div className="cz">{s.a} – {s.b}</div>
           <div className="dt">{fmtDate(m)}</div>
         </div>
-        <Side team={B} lost={w !== m.b} />
+        <Side t={t} team={B} lost={w !== m.b} />
       </div>
 
       <div className="ghead">
@@ -91,11 +92,11 @@ export default function MatchPage() {
           {Object.keys(g.civs).length ? (
             <>
               <Civs team={A} g={g} />
-              <div className="win">Winner<div className="cz">{teamOf(t, g.winner).name}</div></div>
+              <div className="win">Winner<div className="cz"><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink></div></div>
               <Civs team={B} g={g} right />
             </>
           ) : (
-            <div className="nociv">Civs not recorded · Winner<b className="cz">{teamOf(t, g.winner).name}</b></div>
+            <div className="nociv">Civs not recorded · Winner<b className="cz"><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink></b></div>
           )}
           {m.vod && g.t !== null
             ? <a className="yt" href={ytUrl(m.vod, g.t)} target="_blank" rel="noreferrer">▶ Watch game {i + 1}<small>from {fmtTime(g.t)}</small></a>
@@ -111,7 +112,7 @@ export default function MatchPage() {
       <div className="box trk-path">
         {[A, B].map((team) => {
           const p = path(t, m, team.id);
-          return <div key={team.id}><b>{team.name}:</b> {p.length ? p.join(', ') : 'first match of the tournament'}.</div>;
+          return <div key={team.id}><b><TeamLink t={t} id={team.id}>{team.name}</TeamLink>:</b> {p.length ? p.join(', ') : 'first match of the tournament'}.</div>;
         })}
       </div>
     </div>

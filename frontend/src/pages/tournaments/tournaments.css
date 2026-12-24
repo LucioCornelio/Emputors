@@ -113,3 +113,11 @@
   .g .pc.r div { flex-direction:row; justify-content:flex-start; }
   .g .win { text-align:left; }
 }
+
+/* Team links (open the Teams tab and highlight the team) */
+.trn .tlk { color:inherit; text-decoration:none; cursor:pointer; }
+.trn .tlk:hover { color:#ffd700; text-decoration:underline; text-underline-offset:3px; }
+.trn .tlk img { display:block; }
+.trn .tteam { scroll-margin:90px; transition:box-shadow .4s, transform .4s; }
+.trn .tteam.pick { box-shadow:0 0 0 2px #ffd700, 0 0 34px rgba(255,215,0,.55); animation:tteam-glow 1.3s ease-in-out 2; }
+@keyframes tteam-glow { 50% { box-shadow:0 0 0 3px #ffd700, 0 0 54px rgba(255,170,40,.8); transform:scale(1.02); } }
