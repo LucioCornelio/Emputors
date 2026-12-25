@@ -33,30 +33,29 @@ function Overview({ now }) {
 
 const face = (name) => `/clan/roster/faces/${name.toLowerCase()}.webp`;
 
-// Points list: a series win is worth the wins it needed, so a Bo7 counts more than a Bo3
+// Weighted win rate: share of series won, each series weighted by its format, so a Bo7 counts more than a Bo3
+// and the number of show matches played does not decide the order
 function Points() {
   const rows = playerRecords();
-  let rank = 0;
   return (
     <div className="pts">
       <div className="pts-hd">
-        <h2>Points</h2>
-        <span>Each series won scores the wins it needed: Bo1 1, Bo3 2, Bo5 3, Bo7 4, Bo11 6.</span>
+        <h2>Win rate</h2>
+        <span>Share of series won, each weighted by its format: Bo1 1, Bo3 2, Bo5 3, Bo7 4, Bo11 6.</span>
       </div>
-      <div className="pts-grid">
-        {rows.map((r, i) => {
-          if (i === 0 || r.pts !== rows[i - 1].pts) rank = i + 1;
-          return (
-            <div className={'pts-r' + (rank === 1 ? ' top' : '')} key={r.name}>
-              <span className="rk">{rank}</span>
-              <img src={face(r.name)} alt="" />
-              <span className="nm">{r.name}</span>
-              <span className="rec">{r.w}-{r.l} series<i> · {r.gw}-{r.gl} games</i></span>
-              <b className="pt">{r.pts}</b>
-            </div>
-          );
-        })}
-      </div>
+      {rows.map((r, i) => {
+        const pc = Math.round(r.rate * 100);
+        return (
+          <div className={'pts-r' + (i === 0 ? ' top' : '')} key={r.name}>
+            <span className="rk">{i + 1}</span>
+            <img src={face(r.name)} alt="" />
+            <span className="nm">{r.name}</span>
+            <span className="bar"><i style={{ width: `${pc}%` }} /></span>
+            <span className="rec">{r.w}-{r.l} series<i> · {r.gw}-{r.gl} games</i></span>
+            <b className="pt">{pc}%</b>
+          </div>
+        );
+      })}
     </div>
   );
 }

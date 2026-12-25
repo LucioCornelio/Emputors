@@ -218,18 +218,20 @@
 .smx .pts-hd { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:0 0 10px; }
 .smx .pts-hd h2 { margin:0; font-family:Cinzel, serif; font-size:20px; color:var(--gold); }
 .smx .pts-hd span { color:var(--dim); font-size:12px; }
-.smx .pts-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:6px 18px; }
-.smx .pts-r { display:grid; grid-template-columns:22px 30px minmax(0, 1fr) auto 34px; align-items:center; gap:10px; padding:4px 10px; border-radius:8px; background:#1a1c22; font-size:13px; }
+.smx .pts-r { display:grid; grid-template-columns:22px 28px 160px minmax(0, 1fr) 170px 52px; align-items:center; gap:12px; padding:3px 10px; border-radius:8px; font-size:13px; }
+.smx .pts-r + .pts-r { border-top:1px solid #23262e; border-radius:0; }
+.smx .pts-r .bar { height:6px; border-radius:3px; background:#262932; overflow:hidden; }
+.smx .pts-r .bar i { display:block; height:100%; background:linear-gradient(90deg, #8a6a1f, var(--gold)); }
 .smx .pts-r.top { background:linear-gradient(90deg, #2a2210, #1a1c22); }
 .smx .pts-r .rk { color:var(--dim); font-weight:700; text-align:center; }
 .smx .pts-r.top .rk { color:var(--gold); }
-.smx .pts-r img { width:30px; height:30px; border-radius:50%; object-fit:cover; }
+.smx .pts-r img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
 .smx .pts-r .nm { color:#fff; font-weight:700; }
-.smx .pts-r .rec { color:var(--dim); font-size:12px; white-space:nowrap; } .smx .pts-r .rec i { font-style:normal; }
-.smx .pts-r .pt { font-family:Cinzel, serif; font-weight:900; font-size:18px; color:var(--gold); text-align:right; }
+.smx .pts-r .rec { color:var(--dim); font-size:12px; white-space:nowrap; text-align:right; } .smx .pts-r .rec i { font-style:normal; }
+.smx .pts-r .pt { font-family:Cinzel, serif; font-weight:900; font-size:16px; color:var(--gold); text-align:right; }
 @media (max-width: 760px) {
-  .smx .pts-grid { grid-template-columns:1fr; }
-  .smx .pts-r { gap:8px; padding:4px 8px; }
+  .smx .pts-r { grid-template-columns:18px 26px minmax(0, 1fr) auto 44px; gap:8px; padding:4px 6px; }
+  .smx .pts-r .bar { display:none; }
   .smx .pts-r .rec i { display:none; }
 }
 
