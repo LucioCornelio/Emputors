@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow, useLiveGames, civIcon, youtubeId } from './common';
-import { Countdown, Crown, Portrait } from './parts';
+import { Countdown, Portrait } from './parts';
 import { DUEL } from '../../content/tournaments';
 import './showmatches.css';
 
@@ -16,7 +16,7 @@ function Figure({ player, won, side }) {
     backgroundSize: `auto ${d.zoom}%`,
     backgroundPosition: `${flip ? 'left' : 'right'} -${d.dx || 0}px top ${d.y}%`,
   };
-  return <div className={'fig ' + (side === 0 ? 'l' : 'r') + (flip ? ' nf' : '')}><i style={style} /></div>;
+  return <div className={'fig ' + (side === 0 ? 'l' : 'r') + (flip ? ' nf' : '') + (won && d.wide ? ' wide' : '')}><i style={style} /></div>;
 }
 
 const P_COLORS = ['#6f9bf0', '#e0675a'];
@@ -159,9 +159,6 @@ function Result({ m }) {
         <Figure player={m.players[w]} won side={0} />
         <Figure player={m.players[l]} side={1} />
         <div className="mid">
-          <Crown />
-          <div className="tag" style={{ margin: '8px 0 6px' }}>WINNER</div>
-          <div className="champ">{m.players[w].name}</div>
           <div className="frow">
             <span className="fn">{m.players[w].name}</span>
             <div className="final">{s[w]}<em>:</em>{s[l]}</div>

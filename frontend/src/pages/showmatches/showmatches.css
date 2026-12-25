@@ -124,9 +124,11 @@
   -webkit-mask-image:linear-gradient(270deg, #000 55%, transparent); mask-image:linear-gradient(270deg, #000 55%, transparent); }
 .smx .rhero .mid { padding:24px 340px; position:relative; z-index:2; }
 .smx .rhero.cut::before { background:radial-gradient(ellipse at center, rgba(8,8,12,.75) 0, rgba(8,8,12,.5) 40%, rgba(8,8,12,.15) 75%); }
-.smx .rhero .fig { position:absolute; bottom:0; top:0; width:42%; z-index:1; overflow:hidden; }
+.smx .rhero .fig { position:absolute; bottom:0; top:0; width:42%; pointer-events:none; z-index:1; overflow:hidden; }
 .smx .rhero .fig i { position:absolute; inset:0; background-repeat:no-repeat; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
 .smx .rhero .fig.l { left:0; -webkit-mask-image:linear-gradient(to right, #000 72%, transparent); mask-image:linear-gradient(to right, #000 72%, transparent); }
+/* a winner with a long reach (LucioCornelio's sword): wider frame so the blade is not cut */
+.smx .rhero .fig.l.wide { width:50%; -webkit-mask-image:linear-gradient(to right, #000 88%, transparent); mask-image:linear-gradient(to right, #000 88%, transparent); }
 .smx .rhero .fig.l i { transform:scaleX(-1); }
 .smx .rhero .fig.l.nf i { transform:none; } .smx .rhero .fig.r.nf i { transform:scaleX(-1); }
 .smx .rhero .fig.r { right:0; -webkit-mask-image:linear-gradient(to left, #000 72%, transparent); mask-image:linear-gradient(to left, #000 72%, transparent); }
