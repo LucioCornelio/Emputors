@@ -28,7 +28,7 @@ const KN = { luciocornelio: 'LucioCornelio', lezus: 'Lezus', caronte: 'Caronte',
 // x (optional, filled from the VOD): { date, games: [[seconds, civ of a, civ of b, winner 'a' or 'b' (only needed for 2-1)], ...] }; a null or missing game = not in the video
 const gm = (md, n, a, b, sa, sb, vod, x = {}) => ({
   id: `md${md}-${n}`, tag: `MD${md}`, matchday: md, round: `Group stage, matchday ${md}`, bo: 3,
-  date: x.date || '2020-10-05', dateNote: x.date ? 'taken from the publication date of the video' : GROUP_NOTE, dateShort: x.date ? null : 'Oct 2020', a, b, vod: vod || null,
+  date: x.date || '2020-10-05', dateNote: x.date ? 'taken from the date of the video' : GROUP_NOTE, dateShort: x.date ? null : 'Oct 2020', a, b, vod: vod || null,
   ...(sa + sb === 2
     ? { games: [0, 1].map((i) => {
       const g = (x.games || [])[i];
@@ -39,9 +39,13 @@ const gm = (md, n, a, b, sa, sb, vod, x = {}) => ({
       : { score: { a: sa, b: sb }, games: [] }),
 });
 // Play-off match: winner of each game known (W/L per game in the results sheet), all on Arabia
-const po = (id, tag, slot, round, bo, date, dateNote, a, b, wins, vod) => ({
-  id, tag, slot, round, bo, date, dateNote, dateShort: 'Oct 2020', a, b, vod,
-  games: wins.map((w) => ({ map: 'Arabia', winner: w === 'a' ? a : b, t: null, civs: {} })),
+// x (optional, from the VOD): { date, games: [[seconds, civ of a, civ of b], ...] }, null = not in the video
+const po = (id, tag, slot, round, bo, date, dateNote, a, b, wins, vod, x = {}) => ({
+  id, tag, slot, round, bo, date: x.date || date, dateNote: x.date ? null : dateNote, dateShort: x.date ? null : 'Oct 2020', a, b, vod,
+  games: wins.map((w, i) => {
+    const g = (x.games || [])[i];
+    return { map: 'Arabia', winner: w === 'a' ? a : b, t: g ? g[0] : null, civs: g ? { [KN[a]]: g[1], [KN[b]]: g[2] } : {}, ...(x.games && !g ? { novid: true } : {}) };
+  }),
 });
 
 export const TOURNAMENTS = [
@@ -99,9 +103,9 @@ export const TOURNAMENTS = [
       gm(6, 2, 'costalceleste', 'ersabo', 0, 2),
       gm(6, 3, 'gatherchaos', 'caronte', 0, 2, '1SjTFF9em4A', { games: [null, [0, 'Celts', 'Mongols']] }),
       gm(7, 1, 'ersabo', 'gatherchaos', 2, 0),
-      gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8'),
-      gm(7, 3, 'lezus', 'luciocornelio', 0, 2, '7Xocd7jb8QA'),
-      po('sf1', 'SF1', 'SF1', 'Semi-final 1', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'lezus', 'caronte', ['b', 'a', 'b', 'b'], 'PVRt8MKfv0E'),
+      gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8', { games: [[326, 'Lithuanians', 'Japanese', 'b'], [3001, 'Magyars', 'Mongols', 'a'], [5620, 'Persians', 'Britons', 'a']] }),
+      gm(7, 3, 'lezus', 'luciocornelio', 0, 2, '7Xocd7jb8QA', { games: [[431, 'Vikings', 'Japanese'], [2173, 'Aztecs', 'Franks']] }),
+      po('sf1', 'SF1', 'SF1', 'Semi-final 1', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'lezus', 'caronte', ['b', 'a', 'b', 'b'], 'PVRt8MKfv0E', { date: '2020-10-15', games: [[399, 'Vikings', 'Mongols'], [2892, 'Franks', 'Huns'], [4619, 'Khmer', 'Chinese'], [null, 'Ethiopians', 'Indians']] }),
       po('sf2', 'SF2', 'SF2', 'Semi-final 2', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'luciocornelio', 'ersabo', ['a', 'a', 'a'], 'RLfLWgalBtE'),
       po('third', '3RD', '3RD', '3rd place match', 5, '2020-10-16', 'October 2020, exact day not recorded', 'lezus', 'ersabo', ['a', 'a', 'a'], '3-TQ-A5yIF8'),
       po('final', 'FINAL', 'GF', 'Grand final', 7, '2020-10-17', 'Grand final planned for 17 Oct 2020', 'luciocornelio', 'caronte', ['a', 'a', 'a', 'a'], 'NeharEKtlSA'),
