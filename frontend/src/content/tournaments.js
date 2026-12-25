@@ -102,7 +102,7 @@ export const TOURNAMENTS = [
       gm(6, 2, 'costalceleste', 'ersabo', 0, 2),
       gm(6, 3, 'gatherchaos', 'caronte', 0, 2, '1SjTFF9em4A', { games: [null, [0, 'Celts', 'Mongols']] }),
       gm(7, 1, 'ersabo', 'gatherchaos', 2, 0),
-      gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8', { games: [[326, 'Lithuanians', 'Japanese', 'b'], [3001, 'Magyars', 'Mongols', 'a'], [5620, 'Persians', 'Britons', 'a']] }),
+      gm(7, 2, 'sarmadillo', 'costalceleste', 2, 1, '2OUlob1ys-8', { date: '2020-10-14', games: [[326, 'Lithuanians', 'Japanese', 'b'], [3001, 'Magyars', 'Mongols', 'a'], [5620, 'Persians', 'Britons', 'a']] }),
       gm(7, 3, 'lezus', 'luciocornelio', 0, 2, '7Xocd7jb8QA', { games: [[431, 'Vikings', 'Japanese'], [2173, 'Aztecs', 'Franks']] }),
       po('sf1', 'SF1', 'SF1', 'Semi-final 1', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'lezus', 'caronte', ['b', 'a', 'b', 'b'], 'PVRt8MKfv0E', { date: '2020-10-15', games: [[399, 'Vikings', 'Mongols'], [2892, 'Franks', 'Huns'], [4619, 'Khmer', 'Chinese'], [7818, 'Ethiopians', 'Indians']] }),
       po('sf2', 'SF2', 'SF2', 'Semi-final 2', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'luciocornelio', 'ersabo', ['a', 'a', 'a'], 'RLfLWgalBtE', { date: '2020-10-16', games: [[306, 'Ethiopians', 'Huns'], [2538, 'Vikings', 'Khmer'], [4027, 'Saracens', 'Vietnamese']] }),
