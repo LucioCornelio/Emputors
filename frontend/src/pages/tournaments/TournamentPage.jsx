@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate, useSearchParams, useLocation } from 'react-router-dom';
 import { reloadKeepsPosition } from '../../scrollMemory';
-import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, leagueTable } from '../../content/tournaments';
+import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, leagueTable } from '../../content/tournaments';
+import useTournament from './useTournament';
+import LogMatch from './LogMatch';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './tournaments.css';
@@ -75,10 +77,28 @@ function Bracket({ t }) {
 // 1v1 league tournaments: tab Play-offs (semi-finals, final, 3rd place, final standings) and tab Group stage (table and crosstable)
 function Face({ t, id, size }) {
   const team = teamOf(t, id);
-  return <img className="face" src={team.logo} alt="" style={size ? { width: size, height: size } : undefined} />;
+  // 1v1: round face; teams: the crest as it is
+  return <img className={t.solo ? 'face' : 'po-crest'} src={team.logo} alt="" style={size ? { width: size, height: size } : undefined} />;
 }
 
 function PoBox({ t, m, final }) {
+  // Not played yet: teams known (or "1st of the group" until the group stage ends), no score, no link
+  if (m.pending) {
+    const row = (id, ph) => (
+      <div className="po-r tbd">
+        {id ? <Face t={t} id={id} /> : <span className="po-crest ph" />}
+        <span className="n">{id ? teamOf(t, id).name : ph}</span>
+        <span className="s cz">–</span>
+      </div>
+    );
+    return (
+      <div className={'po-box' + (final ? ' hl' : '')}>
+        <div className="hd"><span>{m.round} · Bo{m.bo}</span><i>Not played yet</i></div>
+        {row(m.a, m.placeholder?.[0])}
+        {row(m.b, m.placeholder?.[1])}
+      </div>
+    );
+  }
   const s = scoreOf(m), w = winnerOf(m);
   const row = (id, sc) => (
     <div className={'po-r' + (w === id ? '' : ' l')}>
@@ -130,10 +150,44 @@ function Playoffs({ t }) {
   );
 }
 
+// Final standings box, shared by every format
+function Standings({ t, note }) {
+  return (
+    <>
+      <div className="sec" style={{ marginTop: 30 }}>Final standings</div>
+      <div className="po-stand">
+        {t.standings.map((id, i) => (
+          <TeamLink key={id} t={t} id={id} className={'box po-st' + (i === 0 ? ' win' : '')}>
+            <b className="cz">{i + 1}</b>
+            <Face t={t} id={id} />
+            <span>{teamOf(t, id).name}{note && note(id, i)}</span>
+          </TeamLink>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// Group stage of four, then 1st vs 2nd in the grand final and 3rd vs 4th for 3rd place (Master of Puppets)
+function Finals({ t }) {
+  const by = (slot) => t.matches.find((m) => m.slot === slot);
+  return (
+    <>
+      <div className="po-fin">
+        <div><small className="gold">Grand final · 1st vs 2nd of the group</small><PoBox t={t} m={by('GF')} final /></div>
+        <div><small>Duel of Dwarves · 3rd vs 4th of the group</small><PoBox t={t} m={by('3RD')} /></div>
+      </div>
+      {!t.groupDone && <p className="note" style={{ marginTop: 12 }}>The play-off teams are set when the group stage ends.</p>}
+      {t.finished && <Standings t={t} />}
+    </>
+  );
+}
+
 function GroupStage({ t }) {
-  const table = leagueTable(t);
+  const table = t.table || leagueTable(t);
   const ids = table.map((r) => r.id);
   const group = t.matches.filter((m) => m.matchday);
+  const qualify = t.format === 'groups-4-finals' ? ids.length : 4;
   const find = (x, y) => group.find((m) => (m.a === x && m.b === y) || (m.a === y && m.b === x));
   return (
     <>
@@ -141,20 +195,22 @@ function GroupStage({ t }) {
         <table className="lg-tab xt">
           <thead>
             <tr>
-              <th>#</th><th>Player</th><th>W-L</th><th>Games</th>
+              <th>#</th><th>{t.solo ? 'Player' : 'Team'}</th><th>W-L</th><th>Games</th>{t.points && <th title="1 point per map won, plus 1 per series won">Pts</th>}
               {ids.map((id) => <th key={id} className="c" title={teamOf(t, id).name}><Face t={t} id={id} size={30} /></th>)}
             </tr>
           </thead>
           <tbody>
             {table.map((r, i) => (
-              <tr key={r.id} className={i < 4 ? 'q' : ''}>
+              <tr key={r.id} className={i < qualify ? 'q' : ''}>
                 <td className="cz">{i + 1}</td>
                 <td><TeamLink t={t} id={r.id} className="lg-pl"><Face t={t} id={r.id} /><b>{teamOf(t, r.id).name}</b></TeamLink></td>
                 <td><b>{r.w}-{r.l}</b></td>
                 <td>{r.gw}-{r.gl}</td>
+                {t.points && <td className="gold"><b>{r.pts}</b></td>}
                 {ids.map((o) => {
                   if (o === r.id) return <td key={o} className="c self" />;
                   const m = find(r.id, o);
+                  if (!m || m.pending) return <td key={o} className="c"><span className="xc p" title="Not played yet">–</span></td>;
                   const s = scoreOf(m);
                   const mine = m.a === r.id ? s.a : s.b, theirs = m.a === r.id ? s.b : s.a;
                   return (
@@ -170,7 +226,11 @@ function GroupStage({ t }) {
           </tbody>
         </table>
       </div>
-      <p className="note" style={{ marginTop: 10 }}>Each row is the player's result against the player of each column (green = won). Click a score to open the match; ▶ = with video. The top four go to the semi-finals.</p>
+      <p className="note" style={{ marginTop: 10 }}>
+        {t.format === 'groups-4-finals'
+          ? 'Each row is the team\'s result against the team of each column (green = won, – = not played yet). Click a score to open the match; ▶ = with video. 1st and 2nd play the grand final, 3rd and 4th the Duel of Dwarves.'
+          : 'Each row is the player\'s result against the player of each column (green = won). Click a score to open the match; ▶ = with video. The top four go to the semi-finals.'}
+      </p>
     </>
   );
 }
@@ -197,7 +257,12 @@ function Teams({ t }) {
           <img src={team.portrait || team.logo} alt={team.name} />
           {!t.solo && <h2 className="cz">{team.name}</h2>}
           <div className="tpl">
-            {team.players.map((p) => <PlayerLink key={p.name} p={p} />)}
+            {team.players.map((p, i) => (
+              <div key={p.name} className="tpl-p">
+                {p.role && <small className={'role r' + i}>{p.role}</small>}
+                <PlayerLink p={p} />
+              </div>
+            ))}
           </div>
         </div>
       ))}
@@ -228,29 +293,36 @@ export default function TournamentPage() {
   // Open at the top (links come from the middle of other pages), except after F5
   const { hash } = useLocation();
   useEffect(() => { if (!hash && !reloadKeepsPosition()) window.scrollTo(0, 0); }, [tournamentId, hash]);
-  const t = getTournament(tournamentId);
+  const { t, loading, reload, role, nick } = useTournament(tournamentId);
   // The tab lives in the URL (?tab=teams) so team links can open the Teams tab directly
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') || 'bracket';
-  const setTab = (k) => setParams(k === 'bracket' ? {} : { tab: k }, { replace: true });
+  if (loading) return <div className="smx trn"><p className="note">Loading the tournament</p></div>;
   if (!t) return <Navigate to="/tournaments/internal" replace />;
-  const champ = teamOf(t, t.champion);
-  const league = t.format === 'league-7-playoffs';
+  // A live tournament opens on the group stage until the group is over
+  const first = t.live && !t.groupDone ? 'group' : 'bracket';
+  const tab = params.get('tab') || first;
+  const setTab = (k) => setParams(k === first ? {} : { tab: k }, { replace: true });
+  const champ = t.champion && teamOf(t, t.champion);
+  const league = t.format === 'league-7-playoffs' || t.format === 'groups-4-finals';
+  // Log match: only while the tournament is not finished, for admins and members
+  const canLog = t.live && !t.finished && (role === 'admin' || role === 'member');
   const TABS = [
     ...(league ? [['bracket', 'Play-offs'], ['group', 'Group stage']] : [['bracket', 'Bracket']]),
     ['teams', t.solo ? 'Players' : 'Teams'], ['rules', 'Rules'],
+    ...(canLog ? [['log', 'Log match']] : []),
   ];
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb">
         <Link className="back" to="/tournaments/internal">‹ All Emputors Tournaments</Link>
-        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name} {t.edition}</b></span>
+        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name}{t.edition ? ` ${t.edition}` : ''}</b></span>
       </div>
       <div className="trn-hero" style={{ backgroundImage: `url(${t.banner})` }}>
-        <img className="cup" src={t.cup} alt="" />
-        <div>
+        {t.cup && <img className="cup" src={t.cup} alt="" />}
+        <div className={t.cup ? '' : 'nocup'}>
           <h1 className="pt">{t.name}</h1>
-          <div className="meta">{t.edition} edition · {t.summary} · {t.dates}</div>
+          {t.tagline && <div className="tagline">{t.tagline}</div>}
+          <div className="meta">{t.edition ? `${t.edition} edition · ` : ''}{t.summary} · {t.dates}</div>
           {champ && (
             <div className="trn-champ">
               <TeamLink t={t} id={champ.id}><img src={champ.logo} alt="" /></TeamLink>
@@ -272,10 +344,11 @@ export default function TournamentPage() {
       <div className="tabs">
         {TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
       </div>
-      {tab === 'bracket' && (league ? <Playoffs t={t} /> : <Bracket t={t} />)}
+      {tab === 'bracket' && (t.format === 'groups-4-finals' ? <Finals t={t} /> : league ? <Playoffs t={t} /> : <Bracket t={t} />)}
       {tab === 'group' && <GroupStage t={t} />}
       {tab === 'teams' && <Teams t={t} />}
       {tab === 'rules' && <Rules t={t} />}
+      {tab === 'log' && canLog && <LogMatch t={t} role={role} nick={nick} reload={reload} />}
     </div>
   );
 }

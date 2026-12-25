@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { reloadKeepsPosition } from '../../scrollMemory';
-import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
+import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
 import { useCinzel } from '../showmatches/common';
 import PlayerLink from './PlayerLink';
 import TeamLink from './TeamLink';
+import useTournament from './useTournament';
 import '../showmatches/showmatches.css';
 import './tournaments.css';
 
@@ -25,7 +26,16 @@ function Side({ t, team, lost, home }) {
   );
 }
 
-function Civs({ team, g, right }) {
+function Civs({ team, g, right, coached }) {
+  // Group stage of Master of Puppets: 1v1 with live coaching, one civ per team
+  if (coached) {
+    const civ = g.civs[team.id];
+    return (
+      <div className={'pc' + (right ? ' r' : '') + (g.winner === team.id ? '' : ' lo')}>
+        <div>{civ && <img src={civIcon(civ)} alt="" />}<b>{team.name}</b><em>{civ || 'Civ not recorded'}</em></div>
+      </div>
+    );
+  }
   return (
     <div className={'pc' + (right ? ' r' : '') + (g.winner === team.id ? '' : ' lo')}>
       {team.players.map((p) => {
@@ -57,22 +67,24 @@ export default function MatchPage() {
   const { tournamentId, matchId } = useParams();
   // Open at the top (links come from the middle of other pages), except after F5
   useEffect(() => { if (!reloadKeepsPosition()) window.scrollTo(0, 0); }, [matchId]);
-  const t = getTournament(tournamentId);
+  const { t, loading, role } = useTournament(tournamentId);
+  if (loading) return <div className="smx trn"><p className="note">Loading the match</p></div>;
   const m = t?.matches.find((x) => x.id === matchId);
   if (!t) return <Navigate to="/tournaments/internal" replace />;
-  if (!m) return <Navigate to={`/tournaments/${t.id}`} replace />;
+  if (!m || m.pending) return <Navigate to={`/tournaments/${t.id}${m?.matchday ? '?tab=group' : ''}`} replace />;
   const A = teamOf(t, m.a), B = teamOf(t, m.b);
   const s = scoreOf(m), w = winnerOf(m);
   const bestOf = m.bo || 3;
   // Back to the tab the match belongs to: group stage, play-offs or bracket
   const back = m.matchday
     ? { to: `/tournaments/${t.id}?tab=group`, label: 'group stage' }
-    : { to: `/tournaments/${t.id}`, label: t.format.startsWith('league') ? 'play-offs' : 'bracket' };
+    : { to: `/tournaments/${t.id}${t.live && !t.groupDone ? '?tab=bracket' : ''}`, label: t.format.startsWith('double') ? 'bracket' : 'play-offs' };
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb">
         <Link className="back" to={back.to}>‹ Back to {back.label}</Link>
-        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b></span>
+        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name}{t.edition ? ` ${t.edition}` : ''}</Link> › <b>{m.round}</b></span>
+        {t.live && !t.finished && role === 'admin' && <Link className="back edit" to={`/tournaments/${t.id}?tab=log&match=${m.id}`}>Edit in Log match</Link>}
       </div>
       {t.solo ? (
         // 1v1: figures without background standing on the tournament background, defeat figure for the loser
@@ -111,16 +123,18 @@ export default function MatchPage() {
         <a key={x.label} className="box gx" href={ytUrl(m.vod, x.t)} target="_blank" rel="noreferrer">▶ {x.label} <small>from {fmtTime(x.t)}</small></a>
       ))}
       {m.games.length === 0 && (
-        <div className="box nogames">Game-by-game details not recorded: final score {s.a}-{s.b}{m.bo ? `, all games on ${t.format === 'league-7-playoffs' ? 'Arabia' : 'the agreed maps'}` : ''}.</div>
+        <div className="box nogames">{t.live
+          ? `Walkover: ${teamOf(t, w).name} takes the series ${s.a}-${s.b} without games.`
+          : `Game-by-game details not recorded: final score ${s.a}-${s.b}${m.bo ? `, all games on ${t.format === 'league-7-playoffs' ? 'Arabia' : 'the agreed maps'}` : ''}.`}</div>
       )}
       {m.games.map((g, i) => (
         <div className="g" key={i}>
           <div className="map" style={{ backgroundImage: `url(/maps/${g.map}.png)` }}><span>Game {i + 1} · {g.map}</span></div>
           {Object.keys(g.civs).length ? (
             <>
-              <Civs team={A} g={g} />
+              <Civs team={A} g={g} coached={m.coached} />
               <div className="win">Winner<div className="cz"><i className={'ar' + (g.winner === m.a ? '' : ' off')}>◀</i><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink><i className={'ar' + (g.winner === m.b ? '' : ' off')}>▶</i></div></div>
-              <Civs team={B} g={g} right />
+              <Civs team={B} g={g} right coached={m.coached} />
             </>
           ) : (
             <div className="nociv">Civs not recorded · Winner<b className="cz"><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink></b></div>
