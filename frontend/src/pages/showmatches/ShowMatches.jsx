@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { SHOW_MATCHES, statusOf, scoreOf, pairRecords, vodList, fmtDate, fmtTime } from '../../content/showmatches';
+import { SHOW_MATCHES, statusOf, scoreOf, pairRecords, playerRecords, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
 import { Countdown, Portrait } from './parts';
 import './showmatches.css';
@@ -32,6 +32,34 @@ function Overview({ now }) {
 }
 
 const face = (name) => `/clan/roster/faces/${name.toLowerCase()}.webp`;
+
+// Points list: a series win is worth the wins it needed, so a Bo7 counts more than a Bo3
+function Points() {
+  const rows = playerRecords();
+  let rank = 0;
+  return (
+    <div className="pts">
+      <div className="pts-hd">
+        <h2>Points</h2>
+        <span>Each series won scores the wins it needed: Bo1 1, Bo3 2, Bo5 3, Bo7 4, Bo11 6.</span>
+      </div>
+      <div className="pts-grid">
+        {rows.map((r, i) => {
+          if (i === 0 || r.pts !== rows[i - 1].pts) rank = i + 1;
+          return (
+            <div className={'pts-r' + (rank === 1 ? ' top' : '')} key={r.name}>
+              <span className="rk">{rank}</span>
+              <img src={face(r.name)} alt="" />
+              <span className="nm">{r.name}</span>
+              <span className="rec">{r.w}-{r.l} series<i> · {r.gw}-{r.gl} games</i></span>
+              <b className="pt">{r.pts}</b>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 // One block per pair of players: series won by each, then every show match between them, newest first
 function Rivalries() {
@@ -93,6 +121,7 @@ export default function ShowMatches() {
       <h1 className="pt">Show Matches</h1>
       <p className="sub">{INTRO}</p>
       <Overview now={now} />
+      <Points />
       <Rivalries />
     </div>
   );

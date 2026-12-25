@@ -349,7 +349,8 @@ export function headToHead(m, list = SHOW_MATCHES) {
   return { matches, ...rec };
 }
 
-// Series and games won and lost per player
+// Series and games won and lost per player. pts: each series won scores the wins it needed (Bo1 1, Bo3 2, Bo5 3, Bo7 4, Bo11 6),
+// so a long format weighs more than a short one
 export function playerRecords(list = SHOW_MATCHES) {
   const rec = {};
   for (const m of list) {
@@ -357,13 +358,14 @@ export function playerRecords(list = SHOW_MATCHES) {
     if (w === null) continue;
     const s = scoreOf(m);
     m.players.forEach((p, i) => {
-      const r = (rec[p.name] ||= { name: p.name, w: 0, l: 0, gw: 0, gl: 0 });
+      const r = (rec[p.name] ||= { name: p.name, w: 0, l: 0, gw: 0, gl: 0, pts: 0 });
       if (w === i) r.w += 1; else r.l += 1;
       r.gw += s[i];
       r.gl += s[1 - i];
+      if (w === i) r.pts += winsNeeded(m);
     });
   }
-  return Object.values(rec).sort((a, b) => b.w - a.w || a.l - b.l || b.gw - a.gw);
+  return Object.values(rec).sort((a, b) => b.pts - a.pts || b.w - a.w || a.l - b.l || b.gw - a.gw);
 }
 
 export const fmtDate = (iso, opts = {}) =>
