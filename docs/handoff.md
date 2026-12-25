@@ -81,3 +81,8 @@ Ideas noted by Javier on 13 Nov 2026. Not started: do not implement until he ask
 - Pages `/tournaments/two-headed-dragon-cup-2020` and `/tournaments/two-headed-dragon-cup-2020/m1..m6`; card in Emputors Tournaments and champion in Hall of Fame. Roster cards have `id` anchors (`/clan/roster#<id>`) with a highlight.
 - M5 has no video and no civs (AoE2 Insights only); its date is approximate (Jan 2021, stored as 17 Jan 2021).
 - Pending (other threads): clickable member profiles in the Roster and a palmarès linking to each tournament.
+
+## 2026-12-24: King of the Desert 3 (2020) on the web
+- First internal tournament of the clan (Oct 2020, 1v1 Arabia, 7 players round robin then play-offs). Named "3" because it ran alongside MembTV's King of the Desert 3.
+- Source: Javier's Drive 02_Tournaments/01_Internal_Tournaments/2020_King_of_the_Desert_3, sheet `z_Old/Resultados` (scores and YouTube links of 21 of 25 matches).
+- Pending: civs, exact dates and the minute of each game in the VODs (`timesPending` shows "Minute not set yet"); banner is the Arabia map for now.
