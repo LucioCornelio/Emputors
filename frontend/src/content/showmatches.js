@@ -1,5 +1,5 @@
 // Register of Emputors show matches (past and upcoming). Every show match page reads from here.
-// To add a show match: append an entry (newest last). Fields:
+// To add a show match: append an entry (oldest first; on the same day, in the order they were played). Fields:
 //   id          url slug (/show-matches/<id>)
 //   startAt     ISO date and time with the Madrid offset, or only the date ('YYYY-MM-DD') when the time is unknown
 //   players     [p1, p2]: p1 is home (left), p2 is away (right). { name, handle, elo, odds (AoE Buddy % before the match, optional),
@@ -15,6 +15,44 @@
 const IMG = '/stream/showmatch/';
 
 export const SHOW_MATCHES = [
+  {
+    id: 'caronte-vs-luciocornelio-2020-10-02-1',
+    startAt: '2020-10-02',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'LucioCornelio', handle: 'LucioCornelio', win: IMG + 'luciocornelio_win.webp', lose: IMG + 'luciocornelio_lose.webp', facing: 'left' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.'],
+    casters: [],
+    vod: 'https://youtube.com/live/0mNAIAjpZSk',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Persians', 'Burmese'], winner: 1, duration: '', vodAt: '1:28' },
+      { map: 'Arabia', civs: ['Huns', 'Lithuanians'], winner: 1, duration: '', vodAt: '19:47' },
+    ],
+  },
+  {
+    id: 'caronte-vs-luciocornelio-2020-10-02-2',
+    startAt: '2020-10-02',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'LucioCornelio', handle: 'LucioCornelio', win: IMG + 'luciocornelio_win.webp', lose: IMG + 'luciocornelio_lose.webp', facing: 'left' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.'],
+    casters: [],
+    vod: 'https://youtube.com/live/iM35MJEj3ZM',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Britons', 'Mayans'], winner: 1, duration: '', vodAt: '0:00' },
+      { map: 'Arabia', civs: ['Lithuanians', 'Huns'], winner: 1, duration: '', vodAt: '23:03' },
+    ],
+  },
   {
     id: 'cave-cup-2023',
     label: 'Cave Cup',

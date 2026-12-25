@@ -1,8 +1,23 @@
 import { Link, useParams } from 'react-router-dom';
 import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow, useLiveGames, civIcon, youtubeId } from './common';
-import { Countdown, Crown, Portrait } from './parts';
+import { Countdown, Portrait } from './parts';
+import { DUEL } from '../../content/tournaments';
 import './showmatches.css';
+
+// Figure without background on the result hero (same cut-outs and framing as the tournament match pages).
+// Portraits look left, so the left figure is mirrored; DUEL flip marks a portrait that looks right
+function Figure({ player, won, side }) {
+  const id = player.name.toLowerCase();
+  const d = DUEL[id] || { zoom: 120, y: 0 };
+  const flip = won || d.flipLose === undefined ? !!d.flip : d.flipLose;
+  const style = {
+    backgroundImage: `url(/clan/roster/cutouts/${id}_${won ? 'win' : 'lose'}.webp)`,
+    backgroundSize: `auto ${d.zoom}%`,
+    backgroundPosition: `${flip ? 'left' : 'right'} -${d.dx || 0}px top ${d.y}%`,
+  };
+  return <div className={'fig ' + (side === 0 ? 'l' : 'r') + (flip ? ' nf' : '') + (won && d.wide ? ' wide' : '')}><i style={style} /></div>;
+}
 
 const P_COLORS = ['#6f9bf0', '#e0675a'];
 
@@ -140,15 +155,15 @@ function Result({ m }) {
   const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
   return (
     <>
-      <div className="rhero" style={{ backgroundImage: `url(${m.banner})` }}>
-        <Portrait className="win" player={m.players[w]} side={0} />
-        <Portrait className="lose" player={m.players[l]} kind="lose" side={1} />
+      <div className="rhero cut" style={{ backgroundImage: `url(${m.banner})` }}>
+        <Figure player={m.players[w]} won side={0} />
+        <Figure player={m.players[l]} side={1} />
         <div className="mid">
-          <Crown />
-          <div className="tag" style={{ margin: '8px 0 6px' }}>WINNER</div>
-          <div className="champ">{m.players[w].name}</div>
-          <div className="final">{s[w]}<em>:</em>{s[l]}</div>
-          <div className="fnames"><span>{m.players[w].name}</span><span>{m.players[l].name}</span></div>
+          <div className="frow">
+            <span className="fn">{m.players[w].name}</span>
+            <div className="final">{s[w]}<em>:</em>{s[l]}</div>
+            <span className="fn lo">{m.players[l].name}</span>
+          </div>
           <div className="meta" style={{ marginTop: 14 }}>
             {m.label ? `${m.label} · ` : ''}{fmtDate(m.startAt, { weekday: undefined })}{m.endAt ? ` to ${fmtDate(m.endAt, { weekday: undefined })}` : ''} · Best of {m.bestOf} · {m.maps.length > 2 ? `${m.maps.length} maps` : m.maps.join(', ') || 'Maps not recorded'}{upset ? ` · Upset (${m.players[w].odds}% odds)` : ''}
           </div>
