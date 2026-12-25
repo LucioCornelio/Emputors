@@ -62,7 +62,6 @@ export const TOURNAMENTS = [
     poster: `${KOTD3}poster.webp`,
     champion: 'luciocornelio',
     standings: ['luciocornelio', 'caronte', 'lezus', 'ersabo', 'gatherchaos', 'sarmadillo', 'costalceleste'],
-    intro: 'The first Emputors tournament. It is called King of the Desert 3 because it was played at the same time as the King of the Desert 3 organised by MembTV.',
     rules: [
       'Seven players, 1v1, every game on Arabia.',
       'Group stage: a round robin in seven matchdays (each player rests on one of them). Every match is a Best of 3.',
