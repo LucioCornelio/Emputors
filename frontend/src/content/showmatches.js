@@ -13,6 +13,7 @@
 //   games       finished games: { map, civs: [p1 civ, p2 civ], winner: 0 | 1, duration ('mm:ss' or ''), vodAt (start of the game in the VOD, 'h:mm:ss' or 'mm:ss') }
 //   stateId     row of showmatch_state (stream overlay) that drives the LIVE score while the match is on
 const IMG = '/stream/showmatch/';
+const ROSTER = '/clan/roster/';
 
 export const SHOW_MATCHES = [
   {
@@ -51,6 +52,89 @@ export const SHOW_MATCHES = [
     games: [
       { map: 'Arabia', civs: ['Britons', 'Mayans'], winner: 1, duration: '', vodAt: '0:00' },
       { map: 'Arabia', civs: ['Lithuanians', 'Huns'], winner: 1, duration: '', vodAt: '23:03' },
+    ],
+  },
+  {
+    id: 'lezus-vs-caronte-2021',
+    startAt: '2021-02-07',
+    endAt: '2021-02-21',
+    players: [
+      { name: 'Lezus', handle: 'Lezus', win: ROSTER + 'lezus_win.webp', lose: ROSTER + 'cutouts/lezus_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.', 'Played over two streams.'],
+    casters: [],
+    vod: 'https://youtube.com/live/CQ-mSURjQQE',
+    vods: [
+      { label: 'Part I', url: 'https://youtube.com/live/CQ-mSURjQQE', date: '2021-02-07' },
+      { label: 'Part II', url: 'https://youtube.com/live/9f7Zx65KXFI', date: '2021-02-21' },
+    ],
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Franks', 'Britons'], winner: 0, duration: '', day: 0, vodAt: '0:00' },
+      { map: 'Arabia', civs: ['Franks', 'Indians'], winner: 0, duration: '', day: 1, vodAt: '0:00' },
+    ],
+  },
+  {
+    id: 'lezus-vs-costalceleste-2021',
+    startAt: '2021-02-21',
+    players: [
+      { name: 'Lezus', handle: 'Lezus', win: ROSTER + 'lezus_win.webp', lose: ROSTER + 'cutouts/lezus_lose.webp', facing: 'right' },
+      { name: 'CoSTaLCeLeSTe', handle: 'CoSTaLCeLeSTe', win: ROSTER + 'costalceleste_win.webp', lose: ROSTER + 'cutouts/costalceleste_lose.webp', facing: 'right' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/FOSHVEqQnSw',
+    vods: [
+      { label: 'Part I', url: 'https://www.youtube.com/live/FOSHVEqQnSw', date: '2021-02-21' },
+      { label: 'Part II', url: 'https://www.youtube.com/live/r2ByPSZ-97w', date: '2021-02-21' },
+    ],
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Malians', 'Burmese'], winner: 1, duration: '', day: 0, vodAt: '0:52' },
+      { map: 'Arabia', civs: ['Aztecs', 'Huns'], winner: 1, duration: '', day: 1, vodAt: '0:00' },
+    ],
+  },
+  {
+    id: 'costalceleste-vs-caronte-2021',
+    startAt: '2021-02-26',
+    players: [
+      { name: 'CoSTaLCeLeSTe', handle: 'CoSTaLCeLeSTe', win: ROSTER + 'costalceleste_win.webp', lose: ROSTER + 'cutouts/costalceleste_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+    ],
+    bestOf: 1,
+    maps: ['Arabia'],
+    rules: ['Best of 1: a single game.', 'Arabia.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/LFSxmm6jmZY',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Magyars', 'Malians'], winner: 1, duration: '', vodAt: '0:00' },
+    ],
+  },
+  {
+    id: 'costalceleste-vs-gatherchaos-2021',
+    startAt: '2021-03-18',
+    players: [
+      { name: 'CoSTaLCeLeSTe', handle: 'CoSTaLCeLeSTe', win: ROSTER + 'costalceleste_win.webp', lose: ROSTER + 'cutouts/costalceleste_lose.webp', facing: 'right' },
+      { name: 'Gatherchaos', handle: 'Gatherchaos', win: ROSTER + 'gatherchaos_win.webp', lose: ROSTER + 'cutouts/gatherchaos_lose.webp', facing: 'left' },
+    ],
+    bestOf: 1,
+    maps: ['Arabia'],
+    rules: ['Best of 1: a single game.', 'Arabia.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/YP_82eiiZgo',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Goths', 'Italians'], winner: 0, duration: '', vodAt: '0:00' },
     ],
   },
   {

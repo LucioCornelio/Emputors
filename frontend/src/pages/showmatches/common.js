@@ -44,7 +44,9 @@ export function useLiveGames(stateId, enabled, map = 'Arabia') {
   return games;
 }
 
-export const civIcon = (civ) => `/civs/${String(civ).toLowerCase()}.png`;
+// Civs renamed since the game was played keep their old name in the data (Indians) and use the current icon
+const CIV_FILE = { indians: 'hindustanis' };
+export const civIcon = (civ) => { const c = String(civ).toLowerCase(); return `/civs/${CIV_FILE[c] || c}.png`; };
 
 // YouTube id from a watch, live or youtu.be link
 export function youtubeId(url) {
