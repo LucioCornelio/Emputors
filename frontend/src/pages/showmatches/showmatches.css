@@ -214,6 +214,12 @@
 .smx .mini.hof img.logo { height:96px; background:#efe6d2; border-radius:8px; padding:3px; }
 
 /* main page: one block per rivalry */
+.smx .rv-f { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+.smx .rv-f button { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:20px; padding:5px 14px 5px 6px; font-size:13px; color:var(--text); background:var(--card); }
+.smx .rv-f button:first-child { padding-left:14px; }
+.smx .rv-f button img { width:26px; height:26px; border-radius:50%; object-fit:cover; }
+.smx .rv-f button:hover { border-color:#6b5420; }
+.smx .rv-f button.on { border-color:var(--gold); color:#ffd700; }
 .smx .rv { border:1px solid var(--border); border-radius:12px; margin:0 0 22px; background:var(--card); overflow:hidden; }
 .smx .rv-hd { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:16px 22px; background:linear-gradient(90deg, #1f1a10, #171a20 50%, #1f1210); }
 .smx .rv-p { display:flex; align-items:center; gap:12px; font-weight:800; font-size:20px; color:#fff; }

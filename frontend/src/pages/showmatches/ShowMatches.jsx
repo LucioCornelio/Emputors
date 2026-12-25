@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SHOW_MATCHES, statusOf, scoreOf, pairRecords, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow } from './common';
@@ -35,8 +36,21 @@ const face = (name) => `/clan/roster/faces/${name.toLowerCase()}.webp`;
 // One block per pair of players: series won by each, then every show match between them, newest first
 function Rivalries() {
   const navigate = useNavigate();
-  const pairs = pairRecords();
-  return pairs.map((h) => {
+  const [player, setPlayer] = useState('');
+  const all = pairRecords();
+  const players = [...new Set(all.flatMap((h) => h.names))].sort();
+  const pairs = all.filter((h) => !player || h.names.includes(player));
+  return (
+    <>
+      <div className="rv-f">
+        <button type="button" className={player ? '' : 'on'} onClick={() => setPlayer('')}>All players</button>
+        {players.map((n) => (
+          <button type="button" key={n} className={player === n ? 'on' : ''} onClick={() => setPlayer(player === n ? '' : n)}>
+            <img src={face(n)} alt="" />{n}
+          </button>
+        ))}
+      </div>
+      {pairs.map((h) => {
     const [a, b] = h.names;
     const lead = h.series[0] === h.series[1] ? null : h.series[0] > h.series[1] ? 0 : 1;
     return (
@@ -66,7 +80,9 @@ function Rivalries() {
         })}
       </div>
     );
-  });
+      })}
+    </>
+  );
 }
 
 export default function ShowMatches() {
