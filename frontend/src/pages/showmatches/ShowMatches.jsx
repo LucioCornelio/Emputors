@@ -52,7 +52,7 @@ function Register({ now }) {
     .filter((m) => !status || statusOf(m, now) === status)
     .filter((m) => !pair || m.players.map((p) => p.name).sort().join('|') === pair)
     .filter((m) => !year || new Date(m.startAt).getFullYear() === Number(year))
-    .sort((a, b) => new Date(b.startAt) - new Date(a.startAt));
+    .sort((a, b) => new Date(b.startAt) - new Date(a.startAt) || SHOW_MATCHES.indexOf(b) - SHOW_MATCHES.indexOf(a));
   const records = playerRecords();
   const pairs = pairRecords();
 
