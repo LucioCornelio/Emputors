@@ -707,7 +707,6 @@ const BuildOrderDetail = () => {
   const [build, setBuild] = useState(null);
   const [loading, setLoading] = useState(true);
   const [gameMode, setGameMode] = useState(false);
-  const [userRole, setUserRole] = useState(null);
   const { wide, scale, factor, change } = usePageSize();
   const narrow = useNarrow();
   const gameRef = useRef(null);
@@ -738,18 +737,7 @@ const BuildOrderDetail = () => {
       setLoading(false);
     };
 
-    const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        const rawNick = session.user.user_metadata.preferred_username || session.user.user_metadata.name || '';
-        const cleanNick = rawNick.split('#')[0].toLowerCase(); 
-        const { data } = await supabase.from('clan_roles').select('role').ilike('discord_username', cleanNick).single();
-        if (data) setUserRole(data.role);
-      }
-    };
-
     fetchBuild();
-    checkUser();
   }, [buildId]);
 
   useEffect(() => {
@@ -856,16 +844,6 @@ const BuildOrderDetail = () => {
           </div>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', ...(narrow && { justifyContent: 'flex-end' }) }}>
-            {userRole === 'admin' && (
-              <button 
-                onClick={() => navigate('/admin/creator', { state: { editBuild: build } })}
-                style={{ backgroundColor: '#2a2d36', color: '#fff', border: '1px solid #444', padding: '6px 12px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', transition: 'background 0.2s' }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#333'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#2a2d36'}
-              >
-                ✏️ EDIT
-              </button>
-            )}
             <YouTubeBtn url={build.video} />
             <SizeControl factor={factor} change={change} />
             <ToggleSwitch on={gameMode} onToggle={() => setGameMode(true)} label="Game Mode" />

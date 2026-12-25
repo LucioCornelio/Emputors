@@ -217,7 +217,8 @@ const Navbar = () => {
 
         {/* Academy Dropdown: build orders and the guides of content/academy/guides.js */}
         <div style={itemStyle} onMouseEnter={() => handleMouseEnter('academy')} onMouseLeave={handleMouseLeave}>
-          <Link to="/academy/build-orders" style={getLinkStyle({ isActive: pathname.startsWith('/academy') })}>Academy ▾</Link>
+          {/* Opens the list only (also on a tap on tablets): no page is opened by default */}
+          <span onClick={() => setDropdown('academy')} style={{ ...getLinkStyle({ isActive: pathname.startsWith('/academy') }), cursor: 'default' }}>Academy ▾</span>
           {dropdown === 'academy' && (
             <div style={dropdownStyle}>
               <Link to="/academy/build-orders" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Build Orders</Link>
