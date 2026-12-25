@@ -6,7 +6,6 @@ import BuildOrders from './pages/BuildOrders';
 import BuildOrderDetail from './pages/BuildOrderDetail';
 import Home from './pages/Home';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
-import CurrentEvent from './pages/CurrentEvent'; 
 import GuidePage from './pages/academy/GuidePage';
 import { useScrollMemory } from './scrollMemory';
 import Showmatch from './pages/stream/Showmatch';
@@ -62,7 +61,6 @@ function App() {
           <Route path="/academy/guides/:guideId" element={<GuidePage />} />
           
           {/* Tournament routes */}
-          <Route path="/tournaments/master-of-puppets" element={<CurrentEvent />} />
           <Route path="/tournaments/current" element={<Navigate to="/tournaments/master-of-puppets" replace />} />
           <Route path="/tournaments/internal" element={<EmputorsTournaments />} />
           <Route path="/tournaments/cups" element={<Navigate to="/tournaments/internal" replace />} />
