@@ -71,7 +71,6 @@ export const TOURNAMENTS = [
       'Civs are drafted on aoe2cm.net, with one draft preset for each stage.',
       'Planned dates: group stage 5 to 11 Oct 2020, semi-finals 15 and 16 Oct, grand final 17 Oct.',
     ],
-    videos: [],
     teams: [
       kp('luciocornelio', 'LucioCornelio'),
       kp('lezus', 'Lezus'),
@@ -128,7 +127,7 @@ export const TOURNAMENTS = [
       'The first game is always played on Arabia.',
       'The team that lost the previous game picks the next map: Arabia or Arena.',
     ],
-    videos: [{ label: 'Draw of the tournament', vod: '3Y8631l2euk' }],
+    draw: { vod: '3Y8631l2euk', date: '2020-12-02' }, // video of the draw, button in the hero
     teams: [
       { id: 'lechazoceleste', name: 'LeCHaZoCeLeSTe', logo: `${IMG}lechazoceleste.webp`, players: [{ name: 'Lezus', roster: 'lezus' }, { name: 'CoSTaLCeLeSTe', roster: 'costalceleste' }] },
       { id: 'cayonte', name: 'Cayonte', logo: `${IMG}cayonte.webp`, players: [{ name: 'CayusBonus', roster: 'cayusbonus' }, { name: 'Caronte', roster: 'caronte' }] },

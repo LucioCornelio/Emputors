@@ -8,7 +8,7 @@ import './tournaments.css';
 import PlayerLink from './PlayerLink';
 import TeamLink from './TeamLink';
 
-// Page of one internal tournament: hero with the champion, tabs Bracket, Teams, Rules, Videos.
+// Page of one internal tournament: hero with the champion, tabs Bracket, Teams, Rules; button to the video of the draw.
 
 function MatchBox({ t, m, final }) {
   const s = scoreOf(m);
@@ -219,24 +219,6 @@ function Rules({ t }) {
   );
 }
 
-function Videos({ t }) {
-  const list = [
-    ...t.videos,
-    ...t.matches.filter((m) => m.vod).sort((x, y) => x.date.localeCompare(y.date))
-      .map((m) => ({ label: `${m.tag || m.id.toUpperCase()} · ${m.round}: ${teamOf(t, m.a).name} vs ${teamOf(t, m.b).name}`, vod: m.vod, date: fmtDate(m) })),
-  ];
-  return (
-    <div className="trk-videos">
-      {list.map((v) => (
-        <a key={v.vod} className="box tvid" href={ytUrl(v.vod)} target="_blank" rel="noreferrer">
-          <span className="yt">▶</span>
-          <span><b>{v.label}</b>{v.date && <small>{v.date}</small>}</span>
-        </a>
-      ))}
-    </div>
-  );
-}
-
 export default function TournamentPage() {
   useCinzel();
   const { tournamentId } = useParams();
@@ -251,11 +233,9 @@ export default function TournamentPage() {
   if (!t) return <Navigate to="/tournaments/internal" replace />;
   const champ = teamOf(t, t.champion);
   const league = t.format === 'league-7-playoffs';
-  // Videos tab only when the tournament has videos that are not one match (draw): match videos live on each match page
   const TABS = [
     ...(league ? [['bracket', 'Play-offs'], ['group', 'Group stage']] : [['bracket', 'Bracket']]),
     ['teams', t.solo ? 'Players' : 'Teams'], ['rules', 'Rules'],
-    ...(t.videos.length ? [['videos', 'Videos']] : []),
   ];
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
@@ -275,6 +255,12 @@ export default function TournamentPage() {
               </div>
             </div>
           )}
+          {/* Video of the draw. Javier wants this one word in Spanish */}
+          {t.draw && (
+            <a className="trn-draw" href={ytUrl(t.draw.vod)} target="_blank" rel="noreferrer">
+              <span className="yt">▶</span> Sorteo
+            </a>
+          )}
         </div>
       </div>
       <div className="tabs">
@@ -284,7 +270,6 @@ export default function TournamentPage() {
       {tab === 'group' && <GroupStage t={t} />}
       {tab === 'teams' && <Teams t={t} />}
       {tab === 'rules' && <Rules t={t} />}
-      {tab === 'videos' && <Videos t={t} />}
     </div>
   );
 }
