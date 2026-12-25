@@ -44,10 +44,12 @@ function Civs({ team, g, right }) {
 
 // Figure of a 1v1 player on the match hero: victory or defeat cut-out, framed with its zoom.
 // Portraits look left, so the left figure is mirrored; flip marks a portrait that looks right (mirrored on the right instead)
+// flip: the portrait looks right; flipLose overrides it for the defeat portrait
+const flipOf = (p, won) => (won || p.duel.flipLose === undefined ? !!p.duel.flip : p.duel.flipLose);
 const duelStyle = (p, won) => ({
   backgroundImage: `url(${won ? p.cutWin : p.cutLose})`,
   backgroundSize: `auto ${p.duel.zoom}%`,
-  backgroundPosition: `${p.duel.flip ? 'left' : 'right'} -${p.duel.dx || 0}px top ${p.duel.y}%`,
+  backgroundPosition: `${flipOf(p, won) ? 'left' : 'right'} -${p.duel.dx || 0}px top ${p.duel.y}%`,
 });
 
 // Path of a team to this match: its earlier matches in the tournament
@@ -84,8 +86,8 @@ export default function MatchPage() {
       {t.solo ? (
         // 1v1: figures without background standing on the tournament background, defeat figure for the loser
         <div className="trn-duel" style={{ backgroundImage: `url(${t.banner})` }}>
-          <div className={'por l' + (A.duel.flip ? ' nf' : '')}><i style={duelStyle(A, w === m.a)} /></div>
-          <div className={'por r' + (B.duel.flip ? ' nf' : '')}><i style={duelStyle(B, w === m.b)} /></div>
+          <div className={'por l' + (flipOf(A, w === m.a) ? ' nf' : '')}><i style={duelStyle(A, w === m.a)} /></div>
+          <div className={'por r' + (flipOf(B, w === m.b) ? ' nf' : '')}><i style={duelStyle(B, w === m.b)} /></div>
           <div className="du-mid">
             <small>{m.round} · Bo{bestOf}</small>
             <div className="du-row">
