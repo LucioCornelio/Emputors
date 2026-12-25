@@ -78,10 +78,15 @@ export default function MatchPage() {
   const A = teamOf(t, m.a), B = teamOf(t, m.b);
   const s = scoreOf(m), w = winnerOf(m);
   const bestOf = m.bo || 3;
+  // Back to the tab the match belongs to: group stage, play-offs or bracket
+  const back = m.matchday
+    ? { to: `/tournaments/${t.id}?tab=group`, label: 'group stage' }
+    : { to: `/tournaments/${t.id}`, label: t.format.startsWith('league') ? 'play-offs' : 'bracket' };
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb">
-        <Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b>
+        <Link className="back" to={back.to}>‹ Back to {back.label}</Link>
+        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name} {t.edition}</Link> › <b>{m.round}</b></span>
       </div>
       {t.solo ? (
         // 1v1: figures without background standing on the tournament background, defeat figure for the loser
