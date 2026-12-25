@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { reloadKeepsPosition } from '../../scrollMemory';
-import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon, orderOf } from '../../content/tournaments';
+import { getTournament, teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
 import { useCinzel } from '../showmatches/common';
 import PlayerLink from './PlayerLink';
 import TeamLink from './TeamLink';
@@ -51,20 +51,6 @@ const duelStyle = (p, won) => ({
   backgroundSize: `auto ${p.duel.zoom}%`,
   backgroundPosition: `${flipOf(p, won) ? 'left' : 'right'} -${p.duel.dx || 0}px top ${p.duel.y}%`,
 });
-
-// Path of a team to this match: its earlier matches in the tournament
-function path(t, m, id) {
-  const before = orderOf(t, m);
-  return t.matches
-    .filter((x) => orderOf(t, x) < before && (x.a === id || x.b === id))
-    .sort((x, y) => orderOf(t, x).localeCompare(orderOf(t, y)))
-    .map((x) => {
-      const s = scoreOf(x);
-      const mine = x.a === id ? s.a : s.b;
-      const theirs = x.a === id ? s.b : s.a;
-      return `${winnerOf(x) === id ? 'won' : 'lost'} ${x.matchday ? `vs ${teamOf(t, x.a === id ? x.b : x.a).name}` : x.tag || x.id.toUpperCase()} (${mine}-${theirs})`;
-    });
-}
 
 export default function MatchPage() {
   useCinzel();
@@ -149,13 +135,6 @@ export default function MatchPage() {
       {m.vodNote && <p className="note">{m.vodNote}</p>}
       {m.dateNote && <p className="note">Date: {m.dateNote}.</p>}
 
-      <div className="sec" style={{ marginTop: 24 }}>{t.solo ? 'Earlier matches' : 'Path to this match'}</div>
-      <div className="box trk-path">
-        {[A, B].map((team) => {
-          const p = path(t, m, team.id);
-          return <div key={team.id}><b><TeamLink t={t} id={team.id}>{team.name}</TeamLink>:</b> {p.length ? p.join(', ') : 'first match of the tournament'}.</div>;
-        })}
-      </div>
     </div>
   );
 }

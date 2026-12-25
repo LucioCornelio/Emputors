@@ -58,11 +58,14 @@ function Bracket({ t }) {
           </div>
         </div>
       </div>
-      <p className="note" style={{ marginTop: 14 }}>Click a match to see its games, civs and the video at the minute each game starts.</p>
-      <div className="sec" style={{ marginTop: 26 }}>Final standings</div>
-      <div className="box trk-stand">
+      <div className="sec" style={{ marginTop: 30 }}>Final standings</div>
+      <div className="po-stand">
         {t.standings.map((id, i) => (
-          <span key={id}><b className={i === 0 ? 'gold' : ''}>{i + 1}.</b> <TeamLink t={t} id={id}>{teamOf(t, id).name}</TeamLink></span>
+          <TeamLink key={id} t={t} id={id} className={'box po-st' + (i === 0 ? ' win' : '')}>
+            <b className="cz">{i + 1}</b>
+            <img className="po-crest" src={teamOf(t, id).logo} alt="" />
+            <span>{teamOf(t, id).name}</span>
+          </TeamLink>
         ))}
       </div>
     </>
