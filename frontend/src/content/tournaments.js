@@ -55,7 +55,6 @@ export const TOURNAMENTS = [
     edition: '2020',
     format: 'league-7-playoffs',
     solo: true,
-    timesPending: true, // VODs exist but the minute of each game is still to be filled in
     summary: '1v1 · Round robin and play-offs · Arabia',
     dates: '5 to 17 Oct 2020',
     cup: `${KOTD3}cup.webp`,
@@ -108,7 +107,7 @@ export const TOURNAMENTS = [
       po('sf1', 'SF1', 'SF1', 'Semi-final 1', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'lezus', 'caronte', ['b', 'a', 'b', 'b'], 'PVRt8MKfv0E', { date: '2020-10-15', games: [[399, 'Vikings', 'Mongols'], [2892, 'Franks', 'Huns'], [4619, 'Khmer', 'Chinese'], [7818, 'Ethiopians', 'Indians']] }),
       po('sf2', 'SF2', 'SF2', 'Semi-final 2', 5, '2020-10-15', 'Semi-finals planned for 15 and 16 Oct 2020', 'luciocornelio', 'ersabo', ['a', 'a', 'a'], 'RLfLWgalBtE', { date: '2020-10-16', games: [[306, 'Ethiopians', 'Huns'], [2538, 'Vikings', 'Khmer'], [4027, 'Saracens', 'Vietnamese']] }),
       po('third', '3RD', '3RD', '3rd place match', 5, '2020-10-16', 'October 2020, exact day not recorded', 'lezus', 'ersabo', ['a', 'a', 'a'], '3-TQ-A5yIF8', { date: '2020-10-17', games: [[440, 'Indians', 'Ethiopians'], [2568, 'Franks', 'Mayans'], [4327, 'Saracens', 'Spanish']] }),
-      po('final', 'FINAL', 'GF', 'Grand final', 7, '2020-10-17', 'Grand final planned for 17 Oct 2020', 'luciocornelio', 'caronte', ['a', 'a', 'a', 'a'], 'NeharEKtlSA', { date: '2020-10-18', games: [[440, 'Vikings', 'Franks'], [1724, 'Lithuanians', 'Teutons'], [null, 'Mongols', 'Britons'], [4522, 'Saracens', 'Goths']] }),
+      po('final', 'FINAL', 'GF', 'Grand final', 7, '2020-10-17', 'Grand final planned for 17 Oct 2020', 'luciocornelio', 'caronte', ['a', 'a', 'a', 'a'], 'NeharEKtlSA', { date: '2020-10-18', games: [[440, 'Vikings', 'Franks'], [1724, 'Lithuanians', 'Teutons'], [3216, 'Mongols', 'Britons'], [4522, 'Saracens', 'Goths']] }),
     ],
   },
   {
