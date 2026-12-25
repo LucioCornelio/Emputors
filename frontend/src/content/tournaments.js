@@ -20,7 +20,7 @@ const KOTD3 = '/tournaments/kotd3/';
 // 1v1 player as a one-man team: logo = face crop (small places), portrait = full victory portrait, cutWin / cutLose = victory / defeat figure without background (transparent)
 // Framing of each figure on 1v1 match pages: zoom = figure height in % of the hero (above 100 the legs go below the frame
 // so nobody floats), y = vertical anchor in %. Default 120 / 0.
-const DUEL = { luciocornelio: { zoom: 215, y: 38, dx: 140 }, lezus: { zoom: 140, y: 6 }, gatherchaos: { zoom: 160, y: 8 }, costalceleste: { zoom: 120, y: 0, flip: true } };
+const DUEL = { luciocornelio: { zoom: 215, y: 38, dx: 140 }, lezus: { zoom: 140, y: 6, flip: true }, gatherchaos: { zoom: 160, y: 8 }, costalceleste: { zoom: 120, y: 0, flip: true } };
 const kp = (roster, name, now) => ({ duel: DUEL[roster] || { zoom: 120, y: 0 }, id: roster, name, logo: `/clan/roster/faces/${roster}.webp`, portrait: `/clan/roster/${roster}_win.webp`, cutWin: `/clan/roster/cutouts/${roster}_win.webp`, cutLose: `/clan/roster/cutouts/${roster}_lose.webp`, players: [{ name, roster, ...(now ? { now } : {}) }] });
 // Group stage match: date unknown inside the group stage week. Scores 2-0 list both games, 2-1 only the score (order not recorded).
 const GROUP_NOTE = 'Group stage, 5 to 11 Oct 2020, exact day not recorded';
