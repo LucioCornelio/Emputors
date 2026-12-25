@@ -11,7 +11,7 @@
 .trn-hero .cup { height:220px; margin:14px 18px 14px 24px; }
 .trn-hero h1.pt { font-size:40px; }
 .trn .trn-champ { margin-top:16px; display:inline-flex; align-items:center; gap:12px; background:rgba(255,215,0,.1); border:1px solid rgba(255,215,0,.4); border-radius:8px; padding:8px 14px; }
-.trn .trn-champ img { height:46px; background:#efe6d2; border-radius:5px; padding:2px; }
+.trn .trn-champ img { height:46px; border-radius:5px; padding:2px; }
 .trn .trn-champ small { display:block; font-size:10px; letter-spacing:.18em; color:var(--gold); font-weight:800; text-transform:uppercase; }
 .trn .trn-champ span { font-weight:800; font-size:20px; color:#fff; }
 .trn .trn-champ .pl { font-size:12.5px; color:#cdbb95; }
@@ -34,7 +34,7 @@
 .mt .hd i { font-style:normal; }
 .mt .hd i.v { color:#e0443a; }
 .mt .tm { display:flex; align-items:center; gap:9px; padding:6px 10px; border-top:1px solid #23262e; }
-.mt .tm img { width:30px; height:30px; object-fit:contain; background:#efe6d2; border-radius:4px; padding:1px; }
+.mt .tm img { width:30px; height:30px; object-fit:contain; border-radius:4px; padding:1px; }
 .mt .tm .n { flex:1; font-weight:700; color:#fff; }
 .mt .tm .s { font-weight:900; font-size:18px; color:#fff; }
 .mt .tm.l .n, .mt .tm.l .s { color:#7d8794; font-weight:500; }
@@ -46,7 +46,7 @@
 .smx .tteam.wteam { border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,215,0,.35); }
 .tteam .badge { position:absolute; top:12px; right:12px; }
 .smx .tteam .badge.b-gold { background:linear-gradient(180deg,#ffe27a,#d4a017); color:#1a1205; border-color:#ffe27a; box-shadow:0 2px 10px rgba(255,200,0,.35); }
-.tteam img { width:180px; height:180px; object-fit:contain; background:#efe6d2; border-radius:10px; padding:6px; margin:6px 0 14px; }
+.tteam img { width:180px; height:180px; object-fit:contain; border-radius:10px; padding:6px; margin:6px 0 14px; }
 .smx .tteam h2 { font-size:22px; margin:0 0 14px; }
 .tpl { width:100%; display:flex; background:#1e212b; border:1px solid var(--border); border-radius:6px; }
 .tpl .plk { flex:1; padding:10px 6px; }
@@ -65,7 +65,7 @@
 .trn-vsb::before { content:''; position:absolute; inset:0; background:rgba(8,8,12,.74); }
 .trn-vsb > * { position:relative; }
 .trn-vsb .side { display:flex; flex-direction:column; align-items:center; gap:8px; }
-.trn-vsb .side img { height:120px; max-width:100%; background:#efe6d2; border-radius:8px; padding:4px; }
+.trn-vsb .side img { height:120px; max-width:100%; border-radius:8px; padding:4px; }
 .trn-vsb .side .t { font-weight:900; font-size:26px; color:#fff; }
 .trn-vsb .side .pls { display:flex; gap:18px; }
 .trn-vsb .side.lo img { filter:grayscale(.5) brightness(.75); }
@@ -235,4 +235,9 @@
 .trn .trn-draw .yt { background:#c4302b; color:#fff; border-radius:6px; width:34px; height:26px; display:flex; align-items:center; justify-content:center; font-size:12px; }
 @media (max-width: 760px) { .trn .trn-draw { margin-left:0; } }
 
-.po-st .po-crest { width:34px; height:34px; object-fit:contain; background:#efe6d2; border-radius:5px; padding:1px; }
+.po-st .po-crest { width:34px; height:34px; object-fit:contain; border-radius:5px; padding:1px; }
+
+/* Team crests on dark: no light tile (Javier found the cream backgrounds hard on the eyes); a thin light outline keeps dark crests (SaberChaos) readable */
+.trn .trn-champ img, .mt .tm img, .tteam img, .trn-vsb .side img, .po-st .po-crest { filter:drop-shadow(0 0 1px rgba(255,236,200,.85)) drop-shadow(0 0 8px rgba(255,215,140,.18)); }
+.mt .tm.l img { filter:grayscale(.4) drop-shadow(0 0 1px rgba(255,236,200,.6)); }
+.trn-vsb .side.lo img { filter:grayscale(.5) brightness(.75) drop-shadow(0 0 1px rgba(255,236,200,.7)); }

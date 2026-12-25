@@ -211,7 +211,7 @@
 .smx .mini.hof { align-items:center; justify-content:center; gap:22px; }
 .smx .mini.hof::before { content:''; position:absolute; inset:0; background:rgba(8,8,12,.55); }
 .smx .mini.hof img { position:relative; height:130px; }
-.smx .mini.hof img.logo { height:96px; background:#efe6d2; border-radius:8px; padding:3px; }
+.smx .mini.hof img.logo { height:96px; border-radius:8px; padding:3px; filter:drop-shadow(0 0 1px rgba(255,236,200,.85)) drop-shadow(0 0 8px rgba(255,215,140,.18)); }
 
 /* main page: one block per rivalry */
 .smx .rv-f { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; }

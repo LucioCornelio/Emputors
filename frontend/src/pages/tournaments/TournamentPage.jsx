@@ -242,7 +242,10 @@ export default function TournamentPage() {
   ];
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
-      <div className="crumb"><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name} {t.edition}</b></div>
+      <div className="crumb">
+        <Link className="back" to="/tournaments/internal">‹ All Emputors Tournaments</Link>
+        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name} {t.edition}</b></span>
+      </div>
       <div className="trn-hero" style={{ backgroundImage: `url(${t.banner})` }}>
         <img className="cup" src={t.cup} alt="" />
         <div>

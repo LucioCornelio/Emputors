@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 
 // Teams and players live in Supabase (leat11_team_members): team, discord_username (lowercase), display_name, slot (1 = Puppeteer, 2 = Puppet)
@@ -346,6 +347,12 @@ const CurrentEvent = () => {
         .match-row.played:hover { background-color: #2a2d36 !important; cursor: pointer; }
       `}</style>
 
+      {/* BACK TO THE LIST OF INTERNAL TOURNAMENTS */}
+      <div style={{ padding: '14px 2rem 0', display: 'flex', alignItems: 'center', gap: '14px', fontSize: '13px', color: '#a0aab5' }}>
+        <Link to="/tournaments/internal" style={{ border: '1px solid #6b5420', borderRadius: '6px', padding: '5px 12px', color: '#ffd700', fontWeight: 700, textDecoration: 'none' }}>‹ All Emputors Tournaments</Link>
+        <span><Link to="/tournaments/internal" style={{ color: '#a0aab5', textDecoration: 'none' }}>Emputors Tournaments</Link> › <b style={{ color: '#ffd700', fontWeight: 500 }}>Master of Puppets</b></span>
+      </div>
+
       {/* HERO BANNER */}
       <div style={heroStyle}>
         <h1 style={{ fontSize: '2rem', margin: '0', color: '#ffd700', textShadow: '2px 2px 4px rgba(0,0,0,0.9)', textTransform: 'uppercase', letterSpacing: '2px' }}>Master of Puppets</h1>
@@ -355,7 +362,7 @@ const CurrentEvent = () => {
       {/* NAVIGATION TABS */}
       <div style={{ display: 'flex', borderBottom: '2px solid #2a2d36', backgroundColor: '#1e212b', padding: '0 1rem' }}>
         <div onClick={() => setActiveTab('standings')} style={getTabStyle('standings')}>Standings & Bracket</div>
-        <div onClick={() => setActiveTab('teams')} style={getTabStyle('teams')}>Teams Roster</div>
+        <div onClick={() => setActiveTab('teams')} style={getTabStyle('teams')}>Teams</div>
         <div onClick={() => setActiveTab('rules')} style={getTabStyle('rules')}>Ruleset</div>
         {(userRole === 'admin' || userRole === 'member') && (
           <div onClick={() => setActiveTab('log')} style={getTabStyle('log')}>Log Match</div>
@@ -460,7 +467,7 @@ const CurrentEvent = () => {
           </div>
         )}
 
-        {/* TAB 2: TEAMS ROSTER */}
+        {/* TAB 2: TEAMS */}
         {activeTab === 'teams' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
             {teamsRoster.map((team, index) => (
