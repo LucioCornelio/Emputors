@@ -1,0 +1,18 @@
+.smx.comp h2.sec { margin-top:28px; }
+.smx.comp .ckv { background:var(--card); border:1px solid var(--border); border-radius:8px; }
+.smx.comp .ckv > div { display:grid; grid-template-columns:150px 1fr; gap:14px; padding:10px 16px; border-top:1px solid var(--border); text-align:left; font-size:14px; }
+.smx.comp .ckv > div:first-child { border-top:0; }
+.smx.comp .ckv b { color:var(--gold); font-weight:600; }
+.smx.comp .ckv span { color:var(--text); line-height:1.5; }
+.smx.comp .cmaps { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:14px; }
+.smx.comp .cmaps figure { margin:0; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px; }
+.smx.comp .cmaps img { width:100%; aspect-ratio:2 / 1; object-fit:contain; display:block; }
+.smx.comp .cmaps figcaption { color:var(--text); font-size:14px; font-weight:600; padding-top:6px; }
+.smx.comp .drafts { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+.smx.comp .dcard { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 16px; text-align:left; font-size:14px; }
+.smx.comp .dcard h3 { margin:0 0 8px; color:#fff; font-size:16px; }
+.smx.comp .dcard ol { margin:0 0 8px; padding-left:20px; color:var(--text); line-height:1.6; }
+.smx.comp .dcard p { color:var(--dim); margin:6px 0 0; line-height:1.5; }
+.smx.comp .dcard .links a, .smx.comp .note a { color:var(--gold); }
+.smx.comp .note { color:var(--dim); font-size:13px; margin:10px 0 0; text-align:left; }
+@media (max-width:640px) { .smx.comp .ckv > div { grid-template-columns:1fr; gap:2px; } }

@@ -3,7 +3,7 @@ import { useCinzel } from './common';
 import { TOURNAMENTS } from '../../content/tournaments';
 import './showmatches.css';
 
-// Tournaments menu: Emputors Tournaments (internal), Clan Participations (external), Hall of Fame (internal champions).
+// Tournaments menu: Emputors Tournaments (internal) and Hall of Fame (internal champions). External ones: Competitions (/competitions).
 
 // Played tournaments come from content/tournaments.js (newest first); planned ones are listed here
 const PLANNED = [
@@ -39,20 +39,23 @@ export function EmputorsTournaments() {
   );
 }
 
-const PARTICIPATIONS = [
-  { name: 'Clan Wars VII', text: '3v3 clan wars · Emputors team', img: '/maps/Arabia.png', to: '/tools/clan-wars-vii', link: 'Draft tool archive' },
+// External competitions (individual or by teams), also listed in the Competitions menu
+const COMPETITIONS = [
+  { name: 'LEAT 12', text: 'Liga Española de AoE2, season 12 · 1v1 league · Jan to Mar 2027', img: '/maps/leat12/dzong.webp', to: '/competitions/leat-12', link: 'Dates, maps, drafts and rules', badge: 'Active' },
+  { name: 'Clan Wars VII', text: '3v3 clan wars · Emputors team', img: '/maps/Arabia.png', to: '/tools/clan-wars-vii', link: 'Draft tool archive', badge: 'Past' },
+  { name: 'LEAT 11', text: 'Liga Española de AoE2, season 11 · 1v1 league', img: '/maps/Arena.png', to: '/tools/leat11', link: 'Draft tool archive', badge: 'Past' },
 ];
 
-export function ClanParticipations() {
+export function Competitions() {
   useCinzel();
   return (
     <div className="smx">
-      <h1 className="pt">Clan Participations</h1>
-      <p className="sub">External tournaments where Emputors took part.</p>
+      <h1 className="pt">Competitions</h1>
+      <p className="sub">External tournaments where Emputors players take part.</p>
       <div className="grid">
-        {PARTICIPATIONS.map((t) => (
+        {COMPETITIONS.map((t) => (
           <Link className="card" key={t.name} to={t.to}>
-            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className="badge b-gold">Tournament</span></div>
+            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className={'badge ' + (t.badge === 'Active' ? 'b-gold' : 'b-done')}>{t.badge}</span></div>
             <div className="body">
               <h3>{t.name}</h3><p>{t.text}</p>
               <div className="res"><span /><span style={{ color: '#ffd700' }}>{t.link}</span></div>

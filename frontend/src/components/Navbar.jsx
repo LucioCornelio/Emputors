@@ -4,6 +4,12 @@ import { supabase } from '../supabaseClient'; // Supabase connection
 import useNarrow from '../useNarrow';
 import { GUIDES } from '../content/academy/guides';
 
+// External competitions (not organised by the clan): active ones first, then past ones with their tools
+const COMPETITIONS = [
+  { title: 'Active', links: [['/competitions/leat-12', 'LEAT 12']] },
+  { title: 'Past', links: [['/tools/clan-wars-vii', 'Clan Wars VII (3v3)'], ['/tools/leat11', 'LEAT 11']] },
+];
+
 // The bar hides while scrolling down and slides back in as soon as the reader scrolls up.
 // --nav-h (its height while shown, 0 while hidden) lets sticky parts of the pages sit just under it.
 // Jumps made by the page itself (index links) send 'nav:hide' so the bar does not cover the target.
@@ -139,6 +145,11 @@ const Navbar = () => {
     transition: 'background 0.2s, color 0.2s'
   };
 
+  const dropHeadStyle = {
+    textAlign: 'left', padding: '8px 16px 2px', fontSize: '11px', fontWeight: 'bold',
+    letterSpacing: '1px', textTransform: 'uppercase', color: '#ffd700',
+  };
+
   // Styles for the authentication section
   const authContainerStyle = {
     display: 'flex',
@@ -206,8 +217,24 @@ const Navbar = () => {
           {dropdown === 'tournaments' && (
             <div style={dropdownStyle}>
               <Link to="/tournaments/internal" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Emputors Tournaments</Link>
-              <Link to="/tournaments/participations" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Clan Participations</Link>
               <Link to="/tournaments/hall-of-fame" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Hall of Fame</Link>
+            </div>
+          )}
+        </div>
+
+        {/* Competitions Dropdown: external tournaments (individual or by teams) and their tools */}
+        <div style={itemStyle} onMouseEnter={() => handleMouseEnter('competitions')} onMouseLeave={handleMouseLeave}>
+          <span onClick={() => setDropdown('competitions')} style={{ ...getLinkStyle({ isActive: pathname.startsWith('/competitions') || pathname === '/tools/clan-wars-vii' || pathname === '/tools/leat11' }), cursor: 'default' }}>Competitions ▾</span>
+          {dropdown === 'competitions' && (
+            <div style={dropdownStyle}>
+              {COMPETITIONS.map(group => (
+                <div key={group.title}>
+                  <div style={dropHeadStyle}>{group.title}</div>
+                  {group.links.map(([to, label]) => (
+                    <Link key={to} to={to} style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>{label}</Link>
+                  ))}
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -235,17 +262,6 @@ const Navbar = () => {
           {dropdown === 'tools' && (
             <div style={dropdownStyle}>
               <Link to="/tools/advanced-search" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Advanced Search</Link>
-            </div>
-          )}
-        </div>
-
-        {/* Legacy Dropdown */}
-        <div style={itemStyle} onMouseEnter={() => handleMouseEnter('legacy')} onMouseLeave={handleMouseLeave}>
-          <span style={{ cursor: 'default', padding: '0 15px', color: '#a0aab5', fontSize: '14px', fontWeight: '500' }}>Legacy ▾</span>
-          {dropdown === 'legacy' && (
-            <div style={dropdownStyle}>
-              <Link to="/tools/clan-wars-vii" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Clan Wars VII (3v3)</Link>
-              <Link to="/tools/leat11" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>LEAT11 Draft</Link>
             </div>
           )}
         </div>
@@ -308,10 +324,10 @@ const Navbar = () => {
 const MOBILE_SECTIONS = [
   { title: null, links: [['/', 'Home']] },
   { title: 'Academy', links: [['/academy/build-orders', 'Build Orders'], ...GUIDES.map(g => [`/academy/guides/${g.id}`, g.menu])] },
-  { title: 'Tournaments', links: [['/tournaments/internal', 'Emputors Tournaments'], ['/tournaments/participations', 'Clan Participations'], ['/tournaments/hall-of-fame', 'Hall of Fame']] },
+  { title: 'Tournaments', links: [['/tournaments/internal', 'Emputors Tournaments'], ['/tournaments/hall-of-fame', 'Hall of Fame']] },
+  { title: 'Competitions', links: COMPETITIONS.flatMap(g => g.links) },
   { title: 'Show Matches', links: [['/show-matches', 'Show Matches']] },
   { title: 'Tools', links: [['/tools/advanced-search', 'Advanced Search']] },
-  { title: 'Legacy', links: [['/tools/clan-wars-vii', 'Clan Wars VII (3v3)'], ['/tools/leat11', 'LEAT11 Draft']] },
   { title: 'Clan', links: [['/clan/roster', 'Roster'], ['/clan/about', 'About']] },
 ];
 

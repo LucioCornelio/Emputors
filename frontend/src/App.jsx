@@ -12,7 +12,8 @@ import Showmatch from './pages/stream/Showmatch';
 import ShowmatchControl from './pages/stream/ShowmatchControl';
 import ShowMatches from './pages/showmatches/ShowMatches';
 import ShowMatchPage from './pages/showmatches/ShowMatchPage';
-import { EmputorsTournaments, ClanParticipations, HallOfFame } from './pages/showmatches/TournamentPages';
+import { EmputorsTournaments, Competitions, HallOfFame } from './pages/showmatches/TournamentPages';
+import Leat12 from './pages/competitions/Leat12';
 import TournamentPage from './pages/tournaments/TournamentPage';
 import MatchPage from './pages/tournaments/MatchPage';
 
@@ -64,11 +65,15 @@ function App() {
           <Route path="/tournaments/current" element={<Navigate to="/tournaments/master-of-puppets" replace />} />
           <Route path="/tournaments/internal" element={<EmputorsTournaments />} />
           <Route path="/tournaments/cups" element={<Navigate to="/tournaments/internal" replace />} />
-          <Route path="/tournaments/participations" element={<ClanParticipations />} />
-          <Route path="/tournaments/past-events" element={<Navigate to="/tournaments/participations" replace />} />
+          <Route path="/tournaments/participations" element={<Navigate to="/competitions" replace />} />
+          <Route path="/tournaments/past-events" element={<Navigate to="/competitions" replace />} />
           <Route path="/tournaments/hall-of-fame" element={<HallOfFame />} />
           <Route path="/tournaments/:tournamentId" element={<TournamentPage />} />
           <Route path="/tournaments/:tournamentId/:matchId" element={<MatchPage />} />
+
+          {/* External competitions */}
+          <Route path="/competitions" element={<Competitions />} />
+          <Route path="/competitions/leat-12" element={<Leat12 />} />
 
           {/* Show matches (register in content/showmatches.js) */}
           <Route path="/show-matches" element={<ShowMatches />} />
