@@ -73,6 +73,10 @@ export const ROSTER = [
     opening: 'Etíopes, muros largos, un TC y bola de arqueros.',
   },
   {
+    id: 'mode', name: 'Mode', title: 'El Señor del Volcán', active: true,
+    bio: 'Cara de basalto, grietas de lava y un martillo de obsidiana que hace temblar el suelo. Por fuera, un volcán en erupción. Por dentro, un trauma: el día que un médico le hizo un tacto rectal sin avisar. Desde entonces, lo único capaz de apagarle la lava es un guante de látex.',
+  },
+  {
     id: 'cayusbonus', name: 'CayusBonus', title: 'El Centurión Ambicioso', active: false,
     bio: 'Centurión romano de barriga generosa y ambición más generosa todavía. Jura lealtad al César mientras le va midiendo la silla.',
   },
