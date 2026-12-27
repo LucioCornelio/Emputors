@@ -127,7 +127,8 @@ function transformMap(map, mode, K, patches, overrides) {
   };
   const civs = map.civs.map((c) => {
     const p = st[c.civ] || { picks: 0, wins: 0, vods: 0, ep: 0, ew: 0 };
-    const adj = Math.round(((p.ew + K / 2) / (p.ep + K)) * 1000) / 1000;
+    const prior = c.ladder_wr != null ? c.ladder_wr / 100 : 0.5; // pulled towards the civ's ladder WR on this map
+    const adj = Math.round(((p.ew + K * prior) / (p.ep + K)) * 1000) / 1000;
     const q = { picks: p.picks, wins: p.wins, vods: p.vods, eff: Math.round(p.ep * 10) / 10, adj };
     return { ...c, ...q, trend: trend(c.civ), tag: tagFor({ picks: q.eff, adj }, c.ladder_wr, c.ladder_games) };
   });

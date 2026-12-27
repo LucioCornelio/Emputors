@@ -73,7 +73,7 @@ export default function MapPrep() {
           <thead>
             <tr>
               <th className="l">Civ</th><th className="l">Verdict</th>
-              <th title="Games picked by pros. Second number: weighted games (older games count less after each patch that changed the civ). Arrow: pros pick it more or less since its last patch">Pro picks ⓘ</th><th>Pro WR</th><th title={`Win rate pulled towards 50% when there are few games: (wins + ${db.shrink_k / 2}) / (picks + ${db.shrink_k})`}>Adjusted WR ⓘ</th><th>VODs</th>
+              <th title="Games picked by pros. Second number: weighted games (older games count less after each patch that changed the civ). Arrow: pros pick it more or less since its last patch">Pro picks ⓘ</th><th>Pro WR</th><th title={`Pro win rate pulled towards the civ's ladder win rate on this map when there are few games: (wins + ${db.shrink_k} × ladder WR) / (picks + ${db.shrink_k}). 50% if there is no ladder data`}>Adjusted WR ⓘ</th><th>VODs</th>
               <th>Ladder WR</th><th>Ladder games</th>
             </tr>
           </thead>

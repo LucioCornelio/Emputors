@@ -12,7 +12,7 @@ MAPS = [  # id, name, window start (pros), ladder substitute
     ('bedouins', 'Bedouins', '2025-01-01'), ('vale-da-selva', 'Vale da Selva', '2026-01-01'),
     ('fernando-de-noronha', 'Fernando de Noronha', '2026-01-01'), ('coastarena', 'Coastarena', '2026-01-01'),
 ]
-K = 10  # shrinkage: adjusted WR = (wins + K/2) / (picks + K)
+K = 20  # shrinkage: adjusted WR = (wins + K * ladder WR) / (picks + K); 50% when the civ has no ladder data
 
 def ladder(mid):
     f = glob.glob(os.path.join(HERE, 'aoebuddy', mid + '*.csv'))
@@ -51,8 +51,9 @@ for mid, name, start in MAPS:
     civs = []
     for c in sorted(set(st) | set(lad)):
         p = st.get(c, {'picks': 0, 'wins': 0, 'vods': 0})
-        p = dict(p, adj=round((p['wins'] + K / 2) / (p['picks'] + K), 3))
         l = lad.get(c)
+        prior = float(l['winrate']) / 100 if l else 0.5
+        p = dict(p, adj=round((p['wins'] + K * prior) / (p['picks'] + K), 3))
         civs.append({'civ': c, 'picks': p['picks'], 'wins': p['wins'], 'adj': p['adj'], 'vods': p['vods'],
                      'ladder_wr': float(l['winrate']) if l else None, 'ladder_games': int(l['games']) if l else 0,
                      'ladder_pop': float(l['popularity']) if l else None, 'tag': tag(p, l)})
