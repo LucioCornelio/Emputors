@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 
-// Loads public/leat12.json (built by data_builder/leat12/build_leat12.py) and applies the patch cut:
-// with "since" set to a patch, pro numbers (picks, wins, adjusted WR, VODs, verdict) use only games played from
-// that patch on. Ladder numbers (AoE Buddy, last year) are not cut.
+// Loads public/leat12.json (built by data_builder/leat12/build_leat12.py) and applies the patch handling to pro numbers
+// (ladder numbers, AoE Buddy last year, are never touched):
+// - weighted (default): each game counts DECAY^k, k = later patches that changed that civ (see patches.json no_decay)
+// - raw: every game counts 1
+// - a patch date: only games from that patch on
+// picks and wins stay raw counts; eff is the weighted number of games; adj and the verdict use the weights.
 const SINCE_KEY = 'leat12-since';
 const EVENT = 'leat12-since';
 
@@ -39,23 +42,51 @@ export function patchOf(patches, date) {
   return cur;
 }
 
-function cutMap(map, since, K) {
-  const games = map.games.filter((g) => g.date >= since);
+export const DECAY = 0.5; // weight kept by a game for each later patch that changed its civ
+
+// Patches that changed a civ enough to make its older games count less (no_decay lists the exceptions)
+function decayDates(patches, civ) {
+  return patches.filter((p) => p.civs[civ] && !(p.no_decay || []).includes(civ)).map((p) => p.date);
+}
+
+// mode: 'weighted' (default), 'raw' (every game counts 1), or a date (only games from that date on)
+function transformMap(map, mode, K, patches) {
+  const cut = mode !== 'weighted' && mode !== 'raw';
+  const games = cut ? map.games.filter((g) => g.date >= mode) : map.games;
+  const dd = {};
   const st = {};
+  const n = (c) => (st[c] ||= { picks: 0, wins: 0, vods: 0, ep: 0, ew: 0 });
   games.forEach((g) => {
     if (g.civ1 === g.civ2) return;
     ['1', '2'].forEach((s) => {
-      const c = (st[g['civ' + s]] ||= { picks: 0, wins: 0, vods: 0 });
-      c.picks += 1; if (g.winner === s) c.wins += 1; if (g.vod_url) c.vods += 1;
+      const civ = g['civ' + s];
+      const d = (dd[civ] ||= decayDates(patches, civ));
+      const w = mode === 'weighted' ? DECAY ** d.filter((x) => x > g.date).length : 1;
+      const c = n(civ);
+      c.picks += 1; c.ep += w;
+      if (g.winner === s) { c.wins += 1; c.ew += w; }
+      if (g.vod_url) c.vods += 1;
     });
   });
+  // Pick trend on this map: share of games with the civ before and after its last relevant patch
+  const trend = (civ) => {
+    const d = (dd[civ] ||= decayDates(patches, civ)).filter((x) => x > map.games[map.games.length - 1]?.date && x <= map.games[0]?.date).pop();
+    if (!d) return null;
+    const has = (g) => g.civ1 === civ || g.civ2 === civ;
+    const before = map.games.filter((g) => g.date < d); const after = map.games.filter((g) => g.date >= d);
+    if (before.length < 8 || after.length < 8) return null;
+    const b = before.filter(has).length / before.length; const a = after.filter(has).length / after.length;
+    const patch = patches.find((p) => p.date === d);
+    if (Math.max(a, b) < 0.08 || (a < b * 1.6 && b < a * 1.6)) return null;
+    return { dir: a > b ? 'up' : 'down', before: b, after: a, nb: before.length, na: after.length, patch: patch.id };
+  };
   const civs = map.civs.map((c) => {
-    const p = st[c.civ] || { picks: 0, wins: 0, vods: 0 };
-    const adj = Math.round(((p.wins + K / 2) / (p.picks + K)) * 1000) / 1000;
-    const q = { ...p, adj };
-    return { ...c, ...q, tag: tagFor(q, c.ladder_wr, c.ladder_games) };
+    const p = st[c.civ] || { picks: 0, wins: 0, vods: 0, ep: 0, ew: 0 };
+    const adj = Math.round(((p.ew + K / 2) / (p.ep + K)) * 1000) / 1000;
+    const q = { picks: p.picks, wins: p.wins, vods: p.vods, eff: Math.round(p.ep * 10) / 10, adj };
+    return { ...c, ...q, trend: trend(c.civ), tag: tagFor({ picks: q.eff, adj }, c.ladder_wr, c.ladder_games) };
   });
-  return { ...map, since, games, civs, games_count: games.length, vod_count: games.filter((g) => g.vod_url).length };
+  return { ...map, since: cut && mode > map.since ? mode : map.since, games, civs, games_count: games.length, vod_count: games.filter((g) => g.vod_url).length };
 }
 
 export function useLeat12Data() {
@@ -65,8 +96,8 @@ export function useLeat12Data() {
   useEffect(() => { fetch('/leat12.json').then((r) => r.json()).then(setRaw).catch((e) => setErr(String(e))); }, []);
   const db = useMemo(() => {
     if (!raw) return null;
-    if (!since) return raw;
-    return { ...raw, maps: raw.maps.map((m) => (since > m.since ? cutMap(m, since, raw.shrink_k) : m)) };
+    const mode = since || 'weighted';
+    return { ...raw, mode, maps: raw.maps.map((m) => transformMap(m, mode, raw.shrink_k, raw.patches || [])) };
   }, [raw, since]);
   return { db, err, since, raw };
 }

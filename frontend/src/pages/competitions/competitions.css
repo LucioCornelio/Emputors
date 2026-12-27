@@ -151,3 +151,8 @@
 .smx .ca-patches { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; margin-bottom:14px; }
 .smx .ca-patches h3 { display:flex; align-items:center; gap:8px; font-size:15px; margin:0 0 8px; }
 .smx .ca-patches h3 img { width:22px; height:22px; }
+.smx .mprep .eff { font-size:12px; }
+.smx .trend { margin-left:6px; font-size:11px; cursor:help; }
+.smx .trend.down { color:#e06666; }
+.smx .trend.up { color:#6fcf6f; }
+.smx .beforeafter { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; margin:2px 0 6px; white-space:normal; text-align:left; }

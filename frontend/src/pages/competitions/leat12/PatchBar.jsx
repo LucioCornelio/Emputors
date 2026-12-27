@@ -6,16 +6,18 @@ const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 
 export default function PatchBar() {
   const { raw, since } = useLeat12Data();
   if (!raw?.patches) return null;
-  const games = raw.maps.reduce((a, m) => a + m.games.filter((g) => !since || g.date >= since).length, 0);
+  const cut = since && since !== 'raw';
+  const games = raw.maps.reduce((a, m) => a + m.games.filter((g) => !cut || g.date >= since).length, 0);
   return (
     <div className="patchbar">
       <label>Pro games
         <select value={since} onChange={(e) => setSince(e.target.value)}>
-          <option value="">All (2025-26 window)</option>
+          <option value="">All, older games weigh less after each patch that changed the civ</option>
+          <option value="raw">All, every game counts the same</option>
           {raw.patches.map((p) => <option key={p.id} value={p.date}>Since update {p.id} ({fmt(p.date)})</option>)}
         </select>
       </label>
-      <span className="dim">{games} pro games on the 7 maps{since ? '. Ladder numbers are not cut by patch.' : '.'}</span>
+      <span className="dim">{games} pro games on the 7 maps.{!since ? ' A game keeps half its weight for each later patch that changed its civ.' : ''} Ladder numbers are not affected.</span>
     </div>
   );
 }

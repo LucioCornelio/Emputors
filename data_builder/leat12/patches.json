@@ -1,112 +1,359 @@
 {
-  "note": "Balance changes of the last year, from the official patch notes on ageofempires.com. Civ changes in full; general changes only where they matter for land 1v1. Add a new entry with each patch and rebuild.",
-  "patches": [
-    {
-      "id": "162286", "date": "2025-12-02",
-      "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-162286/",
-      "general": ["Eagle Warrior cost 25F 50G to 20F 50G", "Gambesons cost 100F 100G to 50F 100G", "Traction Trebuchet reload 9 to 11 s, bonus vs buildings 175 to 230, speed 0.6 to 0.57", "Chickens 65 to 75 food"],
-      "civs": {
-        "Armenians": ["Warrior Priest cost 30F 60G to 30F 50G"],
-        "Bulgarians": ["Krepost can train Petards"],
-        "Burgundians": ["Flemish Militia speed 0.9 to 0.94"],
-        "Georgians": ["Aznauri Cavalry population reduction 15% to 20%, upgrade 750F 250G to 550F 250G", "Fortified Churches villager bonus area 8 to 9 tiles"],
-        "Jurchens": ["Elite Iron Pagoda reload 2.28 to 2.15", "Mounted units and Fire Lancers attack faster bonus 20% to 25%"],
-        "Khitans": ["Mounted Trebuchet fire area 0.65 to 0.7, duration 8 to 10 s", "Pasture cost 100 to 110 wood, food 105 to 115, build time 18 to 22 s"],
-        "Persians": ["Kamandaran: Archer line costs 50 wood instead of 60"],
-        "Shu": ["Lumberjack food bonus 9% to 7%"],
-        "Spanish": ["Elite Conquistador attack 18 to 19, upgrade 1200F 600G to 900F 600G"],
-        "Tatars": ["Keshik HP 110 to 120 (Elite 140 to 145), Elite upgrade 700F 900G to 700F 600G"],
-        "Turks": ["Gold miner work rate bonus 20% to 25%"],
-        "Wu": ["Jian Swordsman train time 27 to 35 s"]
-      }
-    },
-    {
-      "id": "169123", "date": "2026-02-17",
-      "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/",
-      "general": ["Naval rework: Hulk line added as counter to Fire Ships, naval economy, techs and ship stats changed, towers deal less bonus damage to ships", "Siege Tower HP 220 to 175, speed 0.8 to 0.96, no speed from garrisoned infantry", "Fire Lancer cost 40W 45G to 45W 45G, train time 32 to 35 s", "Skirmisher bonus vs Mameluke 0 to +2", "Existing Farms and Pastures get Farm upgrades proportionally", "Slinger (Incas, Mapuche, Muisca, Tupi) rework: 70F 10W, 35 HP, less bonus vs infantry"],
-      "civs": {
-        "Armenians": ["Warrior Priest cost 30F 50G to 40F 50G"],
-        "Aztecs": ["Gain Catapult Galleons"],
-        "Bengalis": ["Ratha pierce armor 2 to 1, Elite Ratha cavalry archer armor 1 to 0"],
-        "Berbers": ["Elite Genitour +2 vs Mameluke"],
-        "Burgundians": ["Feudal Flemish Militia HP 45 to 40 (Castle and Imperial unchanged)", "Fishing Lines available in Dark Age"],
-        "Byzantines": ["Fire Ship and Dromon attack faster bonus 20% to 25%"],
-        "Chinese": ["Dragon Ship HP 145 to 135"],
-        "Cumans": ["Gain Catapult Galleons"],
-        "Hindustanis": ["Allied Elite Steppe Lancers lose the +2 vs buildings team bonus"],
-        "Incas": ["Gain Champi Warriors, Catapult Galleons and Settlements; lose Eagle Warriors, Lumber Camps, Mining Camps and Mills", "Soldier food discount 10/15/20/25% to 5/10/15/20%", "Fabric Shields +1/+2 to +1/+1 armor, now on Champi Warriors", "Elite Kamayuk pierce armor 0 to 1"],
-        "Italians": ["Dock and University tech discount 33% to 25%"],
-        "Khitans": ["Herder gather rate minus 4%", "Skirmisher, Spearman and Scout line train and upgrade speed bonus 25% to 15%"],
-        "Koreans": ["Elite Turtle Ship cheaper and stronger", "War Wagon pierce armor 3 to 2"],
-        "Mayans": ["Gain Catapult Galleons"],
-        "Poles": ["Folwarks collect 10% of the food added to existing Farms by Farm upgrades"],
-        "Portuguese": ["Carrack removed; new Circumnavigation (reveals map, ships train 33% faster)", "Lose Demolition Ships"],
-        "Spanish": ["Missionaries can carry Relics (speed 0.9 while carrying)"],
-        "Vietnamese": ["Imperial Skirmisher +3 vs Mameluke"],
-        "Vikings": ["Longboat HP 130 to 125 (Elite 135 to 130)", "War ship discount 15/15/20% to 10/15/20%", "Gain Fire Galleys and Fire Ships, lose Demolition Ships"],
-        "Wei": ["Xianbei Raider train time 26 to 29 s, cost 60W 25G to 65W 25G", "Free villager with Fishing Lines"],
-        "Wu": ["Careening and Dry Dock one age earlier and free", "Infantry HP regeneration 10/20/30 to 10/15/30", "Shielded Jian Swordsman melee armor 2 to 0"]
-      }
-    },
-    {
-      "id": "170934", "date": "2026-03-12",
-      "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-170934/",
-      "general": ["Champi line nerf (Incas, Mapuche, Muisca, Tupi): Champi Scout slower and weaker, cost 45F 25G to 50F 25G, longer train and outpost times"],
-      "civs": {
-        "Burgundians": ["Bug fix: Rams garrisoned with villagers turned into Flemish Militia by Flemish Revolution were too fast"],
-        "Mapuche": ["Settlement train times longer for Skirmishers and Spearmen"],
-        "Tupi": ["Curare on Blackwood Archers 3 to 2 damage over 15 s"]
-      }
-    },
-    {
-      "id": "177723", "date": "2026-06-02",
-      "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/",
-      "general": ["Slinger cost 70F 10W to 50F 25W, conversion resistance 0 to 2", "Champi Warrior line train times 45/40 to 42/34 s, cheaper Runner and Warrior upgrades"],
-      "civs": {
-        "Armenians": ["Elite Composite Bowman HP 45 to 50", "Gain Siege Ram"],
-        "Burgundians": ["Economy tech food discount 33% to 40%", "Relic food (team bonus) 30 to 20 per minute"],
-        "Incas": ["Military food discount 5/10/15/20% to 15/20/25/30%"],
-        "Mapuche": ["Forager drop-off bonus 20% to 25%"],
-        "Muisca": ["Settlement discount 25% to 33%", "Temple Guard 80F 45G to 70F 45G, anti-cavalry +3 to +5 (Elite +6 to +8)", "Guecha Warrior HP 50 to 55 (Elite 60)", "Huaracas Slinger train speed 25% to 50%"],
-        "Tupi": ["Blackwood Archer train time 14 to 18 s"],
-        "Wei": ["Tiger Cavalry HP 115 to 110 (Elite 130 to 125), train time 15 to 18 s"]
-      }
-    },
-    {
-      "id": "185872", "date": "2026-09-22",
-      "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/",
-      "general": ["New civs Danes, Saxons and Varangians (The Viking Sagas)", "New Mounted Crossbowman replaces Cavalry Archers for most European civs; Cranequins tech", "Bonus vs Shock Infantry up: Man-at-Arms +2 to +3, Long Swordsman +6 to +8, Two-Handed and Champion +8 to +9", "Eagle Scout train time 50 to 46 s", "Onager attack 50 to 55, pierce armor 7 to 8", "Hulk line weaker, Lou Chuan and Fire Galley less damage vs buildings", "Fortified Church build time 40 to 50 s"],
-      "civs": {
-        "Armenians": ["Gain Treadmill Crane"],
-        "Bengalis": ["Ratha train time 20 to 24 s", "Lose Treadmill Crane"],
-        "Bohemians": ["Elite Hussite Wagon 110W 70G to 110W 80G", "Wagenburg Tactics speed bonus 15% to 10%", "Gain Mounted Crossbowmen, lose Treadmill Crane"],
-        "Britons": ["Mounted Crossbowmen and Cranequins instead of Cavalry Archers"],
-        "Burgundians": ["Flemish Militia cost 30F 25G to 35F 25G", "Feudal Flemish Militia train time 14 to 16 s", "Mounted Crossbowmen instead of Cavalry Archers"],
-        "Byzantines": ["Gain Elite Varangian Guards", "Cataphract bonus vs infantry 9 to 13 (Elite 12 to 18); Logistica now gives trample instead"],
-        "Celts": ["Mounted Crossbowmen instead of Cavalry Archers", "Lose Treadmill Crane"],
-        "Chinese": ["Lose Heavy Cavalry Archer"],
-        "Franks": ["Throwing Axeman range 3 to 5 (Elite 4 to 6)", "Bearded Axe removed; new Ordonnance Companies (Mounted Crossbowmen 40% less gold)", "Gain Treadmill Crane, Mounted Crossbowmen and Cranequins"],
-        "Goths": ["Gain Treadmill Crane"],
-        "Gurjaras": ["Docks +5 garrison bonus removed"],
-        "Huns": ["Atheism reworked (only enemies' Wonder and Relic timers, stacks)"],
-        "Italians": ["Mounted Crossbowmen instead of Cavalry Archers"],
-        "Jurchens": ["Grenadier cost 35F 65G to 55F 50G"],
-        "Koreans": ["Lose Gambesons", "Turtle Ship HP 275 to 260"],
-        "Magyars": ["Huszar train time 12 to 18 s"],
-        "Mapuche": ["Elite Bolas Rider 45W 50G to 50W 55G"],
-        "Muisca": ["Temple Guard attack 12 to 11"],
-        "Poles": ["Mounted Crossbowmen instead of Cavalry Archers"],
-        "Portuguese": ["Lose Redemption", "Organ Gun train time 25 to 28 s", "Mounted Crossbowmen instead of Cavalry Archers"],
-        "Saracens": ["Lose Treadmill Crane"],
-        "Shu": ["War Chariot 65F 90G to 75F 90G, train time 28 to 32 s", "Gain Treadmill Crane"],
-        "Sicilians": ["Mounted Crossbowmen and Cranequins instead of Cavalry Archers"],
-        "Spanish": ["Elite Conquistador 70F 60G to 75F 60G, Conquistador train time 24 to 26 s", "Missionary 100G to 30F 100G", "Mounted Crossbowmen instead of Cavalry Archers"],
-        "Teutons": ["Castle and Imperial armor bonus now for infantry and mounted units", "Elite Teutonic Knight melee armor 10 to 8", "Mounted Crossbowmen instead of Cavalry Archers"],
-        "Tupi": ["Elite Blackwood Archer 35W 45G to 40W 45G"],
-        "Vietnamese": ["Gain Masonry", "Archery Range HP bonus moved to foot archers and skirmishers", "Rattan Archer HP 40 to 35 (Elite 45 to 40), Elite upgrade cheaper"],
-        "Vikings": ["Chieftains no longer gives gold for infantry kills", "Lose Gambesons, Cavalry Archers and Elite Cannon Galleon", "Gain Varangian Guards, Mounted Crossbowmen and Catapult Galleons"],
-        "Wei": ["Xianbei Raider 65W 25G to 65W 35G"]
-      }
-    }
-  ]
+ "note": "Balance changes of the last year, from the official patch notes on ageofempires.com. Civ changes in full; general changes only where they matter for land 1v1. Add a new entry with each patch and rebuild. no_decay: civs whose change in that patch is too small (bug fix, naval or late-game detail, unit swap) to make older games of that civ count less.",
+ "patches": [
+  {
+   "id": "162286",
+   "date": "2025-12-02",
+   "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-162286/",
+   "general": [
+    "Eagle Warrior cost 25F 50G to 20F 50G",
+    "Gambesons cost 100F 100G to 50F 100G",
+    "Traction Trebuchet reload 9 to 11 s, bonus vs buildings 175 to 230, speed 0.6 to 0.57",
+    "Chickens 65 to 75 food"
+   ],
+   "civs": {
+    "Armenians": [
+     "Warrior Priest cost 30F 60G to 30F 50G"
+    ],
+    "Bulgarians": [
+     "Krepost can train Petards"
+    ],
+    "Burgundians": [
+     "Flemish Militia speed 0.9 to 0.94"
+    ],
+    "Georgians": [
+     "Aznauri Cavalry population reduction 15% to 20%, upgrade 750F 250G to 550F 250G",
+     "Fortified Churches villager bonus area 8 to 9 tiles"
+    ],
+    "Jurchens": [
+     "Elite Iron Pagoda reload 2.28 to 2.15",
+     "Mounted units and Fire Lancers attack faster bonus 20% to 25%"
+    ],
+    "Khitans": [
+     "Mounted Trebuchet fire area 0.65 to 0.7, duration 8 to 10 s",
+     "Pasture cost 100 to 110 wood, food 105 to 115, build time 18 to 22 s"
+    ],
+    "Persians": [
+     "Kamandaran: Archer line costs 50 wood instead of 60"
+    ],
+    "Shu": [
+     "Lumberjack food bonus 9% to 7%"
+    ],
+    "Spanish": [
+     "Elite Conquistador attack 18 to 19, upgrade 1200F 600G to 900F 600G"
+    ],
+    "Tatars": [
+     "Keshik HP 110 to 120 (Elite 140 to 145), Elite upgrade 700F 900G to 700F 600G"
+    ],
+    "Turks": [
+     "Gold miner work rate bonus 20% to 25%"
+    ],
+    "Wu": [
+     "Jian Swordsman train time 27 to 35 s"
+    ]
+   },
+   "no_decay": [
+    "Bulgarians",
+    "Spanish"
+   ]
+  },
+  {
+   "id": "169123",
+   "date": "2026-02-17",
+   "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-169123/",
+   "general": [
+    "Naval rework: Hulk line added as counter to Fire Ships, naval economy, techs and ship stats changed, towers deal less bonus damage to ships",
+    "Siege Tower HP 220 to 175, speed 0.8 to 0.96, no speed from garrisoned infantry",
+    "Fire Lancer cost 40W 45G to 45W 45G, train time 32 to 35 s",
+    "Skirmisher bonus vs Mameluke 0 to +2",
+    "Existing Farms and Pastures get Farm upgrades proportionally",
+    "Slinger (Incas, Mapuche, Muisca, Tupi) rework: 70F 10W, 35 HP, less bonus vs infantry"
+   ],
+   "civs": {
+    "Armenians": [
+     "Warrior Priest cost 30F 50G to 40F 50G"
+    ],
+    "Aztecs": [
+     "Gain Catapult Galleons"
+    ],
+    "Bengalis": [
+     "Ratha pierce armor 2 to 1, Elite Ratha cavalry archer armor 1 to 0"
+    ],
+    "Berbers": [
+     "Elite Genitour +2 vs Mameluke"
+    ],
+    "Burgundians": [
+     "Feudal Flemish Militia HP 45 to 40 (Castle and Imperial unchanged)",
+     "Fishing Lines available in Dark Age"
+    ],
+    "Byzantines": [
+     "Fire Ship and Dromon attack faster bonus 20% to 25%"
+    ],
+    "Chinese": [
+     "Dragon Ship HP 145 to 135"
+    ],
+    "Cumans": [
+     "Gain Catapult Galleons"
+    ],
+    "Hindustanis": [
+     "Allied Elite Steppe Lancers lose the +2 vs buildings team bonus"
+    ],
+    "Incas": [
+     "Gain Champi Warriors, Catapult Galleons and Settlements; lose Eagle Warriors, Lumber Camps, Mining Camps and Mills",
+     "Soldier food discount 10/15/20/25% to 5/10/15/20%",
+     "Fabric Shields +1/+2 to +1/+1 armor, now on Champi Warriors",
+     "Elite Kamayuk pierce armor 0 to 1"
+    ],
+    "Italians": [
+     "Dock and University tech discount 33% to 25%"
+    ],
+    "Khitans": [
+     "Herder gather rate minus 4%",
+     "Skirmisher, Spearman and Scout line train and upgrade speed bonus 25% to 15%"
+    ],
+    "Koreans": [
+     "Elite Turtle Ship cheaper and stronger",
+     "War Wagon pierce armor 3 to 2"
+    ],
+    "Mayans": [
+     "Gain Catapult Galleons"
+    ],
+    "Poles": [
+     "Folwarks collect 10% of the food added to existing Farms by Farm upgrades"
+    ],
+    "Portuguese": [
+     "Carrack removed; new Circumnavigation (reveals map, ships train 33% faster)",
+     "Lose Demolition Ships"
+    ],
+    "Spanish": [
+     "Missionaries can carry Relics (speed 0.9 while carrying)"
+    ],
+    "Vietnamese": [
+     "Imperial Skirmisher +3 vs Mameluke"
+    ],
+    "Vikings": [
+     "Longboat HP 130 to 125 (Elite 135 to 130)",
+     "War ship discount 15/15/20% to 10/15/20%",
+     "Gain Fire Galleys and Fire Ships, lose Demolition Ships"
+    ],
+    "Wei": [
+     "Xianbei Raider train time 26 to 29 s, cost 60W 25G to 65W 25G",
+     "Free villager with Fishing Lines"
+    ],
+    "Wu": [
+     "Careening and Dry Dock one age earlier and free",
+     "Infantry HP regeneration 10/20/30 to 10/15/30",
+     "Shielded Jian Swordsman melee armor 2 to 0"
+    ]
+   },
+   "no_decay": [
+    "Aztecs",
+    "Cumans",
+    "Mayans",
+    "Berbers",
+    "Vietnamese",
+    "Hindustanis",
+    "Chinese",
+    "Byzantines",
+    "Spanish"
+   ]
+  },
+  {
+   "id": "170934",
+   "date": "2026-03-12",
+   "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-170934/",
+   "general": [
+    "Champi line nerf (Incas, Mapuche, Muisca, Tupi): Champi Scout slower and weaker, cost 45F 25G to 50F 25G, longer train and outpost times"
+   ],
+   "civs": {
+    "Burgundians": [
+     "Bug fix: Rams garrisoned with villagers turned into Flemish Militia by Flemish Revolution were too fast"
+    ],
+    "Mapuche": [
+     "Settlement train times longer for Skirmishers and Spearmen"
+    ],
+    "Tupi": [
+     "Curare on Blackwood Archers 3 to 2 damage over 15 s"
+    ]
+   },
+   "no_decay": [
+    "Burgundians"
+   ]
+  },
+  {
+   "id": "177723",
+   "date": "2026-06-02",
+   "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/",
+   "general": [
+    "Slinger cost 70F 10W to 50F 25W, conversion resistance 0 to 2",
+    "Champi Warrior line train times 45/40 to 42/34 s, cheaper Runner and Warrior upgrades"
+   ],
+   "civs": {
+    "Armenians": [
+     "Elite Composite Bowman HP 45 to 50",
+     "Gain Siege Ram"
+    ],
+    "Burgundians": [
+     "Economy tech food discount 33% to 40%",
+     "Relic food (team bonus) 30 to 20 per minute"
+    ],
+    "Incas": [
+     "Military food discount 5/10/15/20% to 15/20/25/30%"
+    ],
+    "Mapuche": [
+     "Forager drop-off bonus 20% to 25%"
+    ],
+    "Muisca": [
+     "Settlement discount 25% to 33%",
+     "Temple Guard 80F 45G to 70F 45G, anti-cavalry +3 to +5 (Elite +6 to +8)",
+     "Guecha Warrior HP 50 to 55 (Elite 60)",
+     "Huaracas Slinger train speed 25% to 50%"
+    ],
+    "Tupi": [
+     "Blackwood Archer train time 14 to 18 s"
+    ],
+    "Wei": [
+     "Tiger Cavalry HP 115 to 110 (Elite 130 to 125), train time 15 to 18 s"
+    ]
+   },
+   "no_decay": []
+  },
+  {
+   "id": "185872",
+   "date": "2026-09-22",
+   "url": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/",
+   "general": [
+    "New civs Danes, Saxons and Varangians (The Viking Sagas)",
+    "New Mounted Crossbowman replaces Cavalry Archers for most European civs; Cranequins tech",
+    "Bonus vs Shock Infantry up: Man-at-Arms +2 to +3, Long Swordsman +6 to +8, Two-Handed and Champion +8 to +9",
+    "Eagle Scout train time 50 to 46 s",
+    "Onager attack 50 to 55, pierce armor 7 to 8",
+    "Hulk line weaker, Lou Chuan and Fire Galley less damage vs buildings",
+    "Fortified Church build time 40 to 50 s"
+   ],
+   "civs": {
+    "Armenians": [
+     "Gain Treadmill Crane"
+    ],
+    "Bengalis": [
+     "Ratha train time 20 to 24 s",
+     "Lose Treadmill Crane"
+    ],
+    "Bohemians": [
+     "Elite Hussite Wagon 110W 70G to 110W 80G",
+     "Wagenburg Tactics speed bonus 15% to 10%",
+     "Gain Mounted Crossbowmen, lose Treadmill Crane"
+    ],
+    "Britons": [
+     "Mounted Crossbowmen and Cranequins instead of Cavalry Archers"
+    ],
+    "Burgundians": [
+     "Flemish Militia cost 30F 25G to 35F 25G",
+     "Feudal Flemish Militia train time 14 to 16 s",
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Byzantines": [
+     "Gain Elite Varangian Guards",
+     "Cataphract bonus vs infantry 9 to 13 (Elite 12 to 18); Logistica now gives trample instead"
+    ],
+    "Celts": [
+     "Mounted Crossbowmen instead of Cavalry Archers",
+     "Lose Treadmill Crane"
+    ],
+    "Chinese": [
+     "Lose Heavy Cavalry Archer"
+    ],
+    "Franks": [
+     "Throwing Axeman range 3 to 5 (Elite 4 to 6)",
+     "Bearded Axe removed; new Ordonnance Companies (Mounted Crossbowmen 40% less gold)",
+     "Gain Treadmill Crane, Mounted Crossbowmen and Cranequins"
+    ],
+    "Goths": [
+     "Gain Treadmill Crane"
+    ],
+    "Gurjaras": [
+     "Docks +5 garrison bonus removed"
+    ],
+    "Huns": [
+     "Atheism reworked (only enemies' Wonder and Relic timers, stacks)"
+    ],
+    "Italians": [
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Jurchens": [
+     "Grenadier cost 35F 65G to 55F 50G"
+    ],
+    "Koreans": [
+     "Lose Gambesons",
+     "Turtle Ship HP 275 to 260"
+    ],
+    "Magyars": [
+     "Huszar train time 12 to 18 s"
+    ],
+    "Mapuche": [
+     "Elite Bolas Rider 45W 50G to 50W 55G"
+    ],
+    "Muisca": [
+     "Temple Guard attack 12 to 11"
+    ],
+    "Poles": [
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Portuguese": [
+     "Lose Redemption",
+     "Organ Gun train time 25 to 28 s",
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Saracens": [
+     "Lose Treadmill Crane"
+    ],
+    "Shu": [
+     "War Chariot 65F 90G to 75F 90G, train time 28 to 32 s",
+     "Gain Treadmill Crane"
+    ],
+    "Sicilians": [
+     "Mounted Crossbowmen and Cranequins instead of Cavalry Archers"
+    ],
+    "Spanish": [
+     "Elite Conquistador 70F 60G to 75F 60G, Conquistador train time 24 to 26 s",
+     "Missionary 100G to 30F 100G",
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Teutons": [
+     "Castle and Imperial armor bonus now for infantry and mounted units",
+     "Elite Teutonic Knight melee armor 10 to 8",
+     "Mounted Crossbowmen instead of Cavalry Archers"
+    ],
+    "Tupi": [
+     "Elite Blackwood Archer 35W 45G to 40W 45G"
+    ],
+    "Vietnamese": [
+     "Gain Masonry",
+     "Archery Range HP bonus moved to foot archers and skirmishers",
+     "Rattan Archer HP 40 to 35 (Elite 45 to 40), Elite upgrade cheaper"
+    ],
+    "Vikings": [
+     "Chieftains no longer gives gold for infantry kills",
+     "Lose Gambesons, Cavalry Archers and Elite Cannon Galleon",
+     "Gain Varangian Guards, Mounted Crossbowmen and Catapult Galleons"
+    ],
+    "Wei": [
+     "Xianbei Raider 65W 25G to 65W 35G"
+    ]
+   },
+   "no_decay": [
+    "Armenians",
+    "Goths",
+    "Saracens",
+    "Celts",
+    "Chinese",
+    "Gurjaras",
+    "Huns",
+    "Italians",
+    "Poles",
+    "Sicilians",
+    "Britons"
+   ]
+  }
+ ]
 }

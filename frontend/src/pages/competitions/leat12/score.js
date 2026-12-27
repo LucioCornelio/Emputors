@@ -7,7 +7,7 @@ export const MIN_LADDER_GAMES = 300;
 
 export function civScore(map, c) {
   if (!c) return null;
-  const p = c.picks >= MIN_PICKS ? c.adj : null;
+  const p = (c.eff ?? c.picks) >= MIN_PICKS ? c.adj : null;
   const l = c.ladder_wr != null && c.ladder_games >= MIN_LADDER_GAMES ? c.ladder_wr / 100 : null;
   let s;
   if (p != null && l != null) { const w = LADDER_WEIGHT[map.id] ?? DEFAULT_LADDER_WEIGHT; s = (1 - w) * p + w * l; }

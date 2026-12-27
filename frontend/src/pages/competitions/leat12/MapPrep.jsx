@@ -73,7 +73,7 @@ export default function MapPrep() {
           <thead>
             <tr>
               <th className="l">Civ</th><th className="l">Verdict</th>
-              <th>Pro picks</th><th>Pro WR</th><th title={`Win rate pulled towards 50% when there are few games: (wins + ${db.shrink_k / 2}) / (picks + ${db.shrink_k})`}>Adjusted WR ⓘ</th><th>VODs</th>
+              <th title="Games picked by pros. Second number: weighted games (older games count less after each patch that changed the civ). Arrow: pros pick it more or less since its last patch">Pro picks ⓘ</th><th>Pro WR</th><th title={`Win rate pulled towards 50% when there are few games: (wins + ${db.shrink_k / 2}) / (picks + ${db.shrink_k})`}>Adjusted WR ⓘ</th><th>VODs</th>
               <th>Ladder WR</th><th>Ladder games</th>
             </tr>
           </thead>
@@ -86,7 +86,7 @@ export default function MapPrep() {
                   <tr className={'row' + (isOpen ? ' open' : '') + (c.picks ? ' click' : '')} onClick={() => c.picks && setOpen(isOpen ? null : c.civ)}>
                     <td className="l civ"><img src={icon(c.civ)} alt="" />{c.civ}{civPatches(db.patches, c.civ).length > 0 && <span className="pdot" title={`Balance changes in the last year: ${civPatches(db.patches, c.civ).map((p) => p.id).join(', ')}. Click the civ to see them.`}>Δ</span>}</td>
                     <td className="l">{c.tag && <span className={'tag ' + TAG_CLASS[c.tag]} title={TAG_HELP[c.tag]}>{c.tag}</span>}</td>
-                    <td>{c.picks || ''}</td>
+                    <td>{c.picks ? <>{c.picks}{c.eff != null && Math.abs(c.eff - c.picks) >= 0.1 && <span className="dim eff" title="Weighted games: older games count less after each patch that changed this civ"> · {c.eff}</span>}</> : ''}{c.trend && <Trend t={c.trend} />}</td>
                     <td style={{ color: wrColor(raw) }}>{c.picks ? `${pct(raw)} (${c.wins}-${c.picks - c.wins})` : ''}</td>
                     <td style={{ color: wrColor(c.picks ? c.adj : null) }}>{c.picks ? pct(c.adj) : ''}</td>
                     <td>{c.vods || ''}</td>
@@ -101,6 +101,31 @@ export default function MapPrep() {
         </table>
       </div>
       <p className="note">Click a civ to see its pro games and its balance changes (Δ = changed in the last year). Mirrors are left out of the numbers. Pro results are not corrected for player strength.</p>
+    </div>
+  );
+}
+
+export function Trend({ t }) {
+  const p = (x) => `${Math.round(x * 100)}%`;
+  return (
+    <span className={'trend ' + t.dir} title={`Picked in ${p(t.before)} of pro games on this map before update ${t.patch} (${t.nb} games) and ${p(t.after)} after (${t.na} games)`}>
+      {t.dir === 'up' ? '▲' : '▼'}
+    </span>
+  );
+}
+
+// Record of the civ on this map before and after each patch that changed it: the map decides whether a patch helped or hurt
+function BeforeAfter({ map, civ, patches }) {
+  const all = map.games.filter((g) => g.civ1 !== g.civ2 && (g.civ1 === civ || g.civ2 === civ));
+  const rec = (l) => { const w = l.filter((g) => g.winner === (g.civ1 === civ ? '1' : '2')).length; return `${w}-${l.length - w}`; };
+  const rows = patches.filter((p) => p.civs[civ] && !(p.no_decay || []).includes(civ))
+    .map((p) => ({ p, b: all.filter((g) => g.date < p.date), a: all.filter((g) => g.date >= p.date) }))
+    .filter((r) => r.b.length && r.a.length);
+  if (!rows.length) return null;
+  return (
+    <div className="beforeafter">
+      <b>{civ} on {map.name}, before and after each patch:</b>
+      {rows.map(({ p, b, a }) => <span key={p.id}>update {p.id}: {rec(b)} before, <b>{rec(a)}</b> after</span>)}
     </div>
   );
 }
@@ -122,6 +147,7 @@ function Games({ map, civ, patches }) {
         <b>{civ} on {map.name}</b>
         <label><input type="checkbox" checked={vodOnly} onChange={(e) => setVodOnly(e.target.checked)} /> With VOD only</label>
       </div>
+      <BeforeAfter map={map} civ={civ} patches={patches} />
       <PatchNotes list={civPatches(patches, civ)} compact />
       <table>
         <tbody>
