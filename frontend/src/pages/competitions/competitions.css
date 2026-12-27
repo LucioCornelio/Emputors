@@ -16,3 +16,41 @@
 .smx.comp .dcard .links a, .smx.comp .note a { color:var(--gold); }
 .smx.comp .note { color:var(--dim); font-size:13px; margin:10px 0 0; text-align:left; }
 @media (max-width:640px) { .smx.comp .ckv > div { grid-template-columns:1fr; gap:2px; } }
+
+/* LEAT 12 prep tools */
+.smx.comp .cbtn { background:#5865F2; color:#fff; border:0; border-radius:4px; padding:8px 16px; font-weight:700; cursor:pointer; }
+.smx .mprep .dim { color:var(--dim); }
+.smx .mp-maps { display:grid; grid-template-columns:repeat(7, 1fr); gap:8px; margin-bottom:18px; }
+.smx .mp-maps button { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:6px; cursor:pointer; color:var(--dim); font-size:12px; font-weight:600; }
+.smx .mp-maps button img { width:100%; aspect-ratio:2 / 1; object-fit:contain; display:block; margin-bottom:4px; }
+.smx .mp-maps button.on { border-color:var(--gold); color:var(--gold); }
+.smx .mp-head h2 { font-family:Cinzel, serif; color:#fff; margin:0 0 6px; font-size:24px; }
+.smx .mp-head p { margin:2px 0; font-size:13.5px; color:var(--text); }
+.smx .mp-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0 10px; font-size:13px; color:var(--dim); }
+.smx .mp-bar select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:4px 8px; margin-left:6px; }
+.smx .chips { display:flex; gap:6px; flex-wrap:wrap; }
+.smx .chips button { background:transparent; border:1px solid var(--border); color:var(--dim); border-radius:14px; padding:4px 11px; font-size:12px; cursor:pointer; }
+.smx .chips button.on { background:#2a2d36; color:#fff; border-color:#555; }
+.smx .mp-table { overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:8px; }
+.smx .mprep table { width:100%; border-collapse:collapse; font-size:13.5px; }
+.smx .mprep th { text-align:right; color:var(--dim); font-weight:600; font-size:12px; padding:9px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.smx .mprep td { text-align:right; padding:6px 10px; border-top:1px solid #23262e; white-space:nowrap; }
+.smx .mprep .l { text-align:left; }
+.smx .mprep tr.click { cursor:pointer; }
+.smx .mprep tr.row:hover, .smx .mprep tr.open { background:#20232b; }
+.smx .mprep td.civ { display:flex; align-items:center; gap:8px; font-weight:600; color:#fff; }
+.smx .mprep td.civ img { width:22px; height:22px; border-radius:3px; }
+.smx .mprep .tag { letter-spacing:0; text-transform:none; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px; border:1px solid; }
+.smx .t-both { color:#6fcf6f; border-color:#6fcf6f66 !important; background:#6fcf6f14; }
+.smx .t-pro { color:#ffd700; border-color:#ffd70066 !important; background:#ffd70012; }
+.smx .t-proonly { color:#e0a040; border-color:#e0a04066 !important; background:#e0a04012; }
+.smx .t-lad { color:#66b2ff; border-color:#66b2ff66 !important; background:#66b2ff12; }
+.smx .t-trap { color:#e06666; border-color:#e0666666 !important; background:#e0666612; }
+.smx .mprep tr.games > td { background:#15171d; padding:10px 14px 14px; }
+.smx .mp-games-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:13px; }
+.smx .mp-games table td { border-top:1px solid #1f2229; padding:4px 8px; font-size:12.5px; }
+.smx .mp-games td.win { color:#6fcf6f; font-weight:700; }
+.smx .mp-games td.loss { color:#e06666; font-weight:700; }
+.smx .mp-games a { color:var(--gold); }
+.smx .mp-games td.civ img { width:18px; height:18px; }
+@media (max-width:640px) { .smx .mp-maps { grid-template-columns:repeat(4, 1fr); } }

@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './competitions.css';
+import MembersOnly from './MembersOnly';
+import MapPrep from './leat12/MapPrep';
 
 // LEAT 12: Liga Española de AoE2, season 12 (external 1v1 league). Facts from the official Handbook T12.
 const MAPS = [
@@ -43,14 +46,28 @@ const RULES = [
   ['In game', 'Max 2 h (more points wins). Restart only for a broken map or a wrong civ, before 5:00. Disconnection before 15:00: restore the game. Laming allowed. Both players in a voice channel of the Spanish community Discord.'],
 ];
 
+// Tabs: Info is public; the prep tools are for clan members (Discord login + clan_roles)
+const TABS = [['info', 'Info'], ['prep', 'Map Prep']];
+
 export default function Leat12() {
   useCinzel();
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('tab') || 'info');
+  const go = (t) => { setTab(t); const u = new URL(window.location.href); if (t === 'info') u.searchParams.delete('tab'); else u.searchParams.set('tab', t); window.history.replaceState(null, '', u); };
   return (
     <div className="smx comp">
       <h1 className="pt">LEAT 12</h1>
       <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
+      <div className="tabs">{TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}</div>
+      {tab === 'prep' ? <MembersOnly><MapPrep /></MembersOnly> : <Info />}
+    </div>
+  );
+}
 
-      <h2 className="sec">Key dates</h2>
+function Info() {
+  return (
+    <>
+
+      <h2 className="sec" style={{ marginTop: 0 }}>Key dates</h2>
       <div className="ckv">{DATES.map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}</div>
 
       <h2 className="sec">Map pool</h2>
@@ -80,6 +97,6 @@ export default function Leat12() {
       <div className="ckv">{RULES.map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}</div>
 
       <p className="note">Official website: <a href="https://ligaespanolaaoe2.netlify.app" target="_blank" rel="noreferrer">ligaespanolaaoe2.netlify.app</a></p>
-    </div>
+    </>
   );
 }
