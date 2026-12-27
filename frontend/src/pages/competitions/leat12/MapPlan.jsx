@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { patchOf, useLeat12Data } from './data';
+import { OBSERVATIONS, PATTERNS } from '../../../content/leat12/observations';
 
 // Map Plan (under construction): homework first. A list of pro VODs per map to watch and take notes on;
 // the strategies per map will be rebuilt from those notes. Notes are kept in this browser (localStorage).
@@ -13,17 +14,26 @@ const QUESTIONS = 'Opening and first units, when they went up to Feudal and Cast
 
 const loadNotes = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
 
-function homework(map) {
+// Twitch VODs usually expire after 60 days; links that Liquipedia gives to two different matches are suspect
+const TWITCH_DAYS = 60;
+const isOldTwitch = (url, date) => url.includes('twitch.tv') && (Date.now() - new Date(date)) / 86400000 > TWITCH_DAYS;
+
+function homework(map, notes) {
   const vodGames = map.games.filter((g) => g.vod_url && g.civ1 !== g.civ2);
+  const urlCount = {};
+  vodGames.forEach((g) => { const u = g.vod_url.split(' ')[0]; urlCount[u] = (urlCount[u] || 0) + 1; });
+  const risk = (g) => { const u = g.vod_url.split(' ')[0]; return (isOldTwitch(u, g.date) ? 2 : 0) + (urlCount[u] > 1 ? 1 : 0); };
   const side = (g, civ) => (g.civ1 === civ ? '1' : '2');
   const pickGames = (civ, won, n) => vodGames
     .filter((g) => (g.civ1 === civ || g.civ2 === civ) && (g.winner === side(g, civ)) === won)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, n)
     .map((g) => {
       const me = side(g, civ); const op = me === '1' ? '2' : '1';
-      return { key: `${map.id}|${g.date}|${g['p' + me]}|${g['p' + op]}|${civ}`, date: g.date, civ, player: g['p' + me], oppCiv: g['civ' + op], opp: g['p' + op], tournament: g.tournament, url: g.vod_url.split(' ')[0], won };
-    });
+      const u = g.vod_url.split(' ')[0];
+      return { key: `${map.id}|${g.date}|${g['p' + me]}|${g['p' + op]}|${civ}`, date: g.date, civ, player: g['p' + me], oppCiv: g['civ' + op], opp: g['p' + op], tournament: g.tournament, url: u, won, risk: risk(g), oldTwitch: isOldTwitch(u, g.date), shared: urlCount[u] > 1 };
+    })
+    .filter((g) => (!notes[g.key]?.broken || notes[g.key]?.text) && !(OBSERVATIONS[map.id] || []).some((o) => o.date === g.date && o.player === g.player))
+    .sort((a, b) => a.risk - b.risk || b.date.localeCompare(a.date))
+    .slice(0, n);
   const study = map.civs.filter((c) => STUDY_TAGS.includes(c.tag) && c.vods > 0).sort((a, b) => b.adj - a.adj).slice(0, MAX_CIVS)
     .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, games: pickGames(c.civ, true, VODS_PER_CIV) }))
     .filter((x) => x.games.length);
@@ -44,16 +54,15 @@ export default function MapPlan() {
   if (err) return <p className="note">Could not load the data: {err}</p>;
   if (!db) return <p className="note">Loading.</p>;
 
-  const plans = db.maps.map((m) => ({ map: m, ...homework(m) }));
+  const plans = db.maps.map((m) => ({ map: m, ...homework(m, notes) }));
   const copyAll = () => {
-    const lines = [];
-    plans.forEach(({ map, study, traps }) => {
-      const items = [...study, ...traps].flatMap((x) => x.games).filter((g) => notes[g.key]?.text || notes[g.key]?.done);
-      if (!items.length) return;
-      lines.push(`## ${map.name}`);
-      items.forEach((g) => lines.push(`- ${g.date} ${g.player} (${g.civ}) vs ${g.opp} (${g.oppCiv}), ${g.won ? 'win' : 'loss'}: ${notes[g.key]?.text || '(watched, no notes)'}`));
-      lines.push('');
+    const byMap = {};
+    Object.entries(notes).forEach(([k, v]) => {
+      if (!v?.text && !v?.done && !v?.broken) return;
+      const [mapId, date, player, opp, civ] = k.split('|');
+      (byMap[mapId] ||= []).push(`- ${date} ${player} (${civ}) vs ${opp}: ${v.broken ? '[VOD broken] ' : ''}${v.text || '(watched, no notes)'}`);
     });
+    const lines = db.maps.filter((m) => byMap[m.id]).flatMap((m) => [`## ${m.name}`, ...byMap[m.id].sort(), '']);
     navigator.clipboard.writeText(lines.join('\n') || 'No notes yet.').then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
   };
 
@@ -77,7 +86,18 @@ export default function MapPlan() {
                 {!all.length && <p className="dim small">No VODs for the strong civs on this map.</p>}
               </div>
             </div>
-            {[['Civs that do well', study], ['Traps: why do they lose?', traps]].map(([title, list]) => list.length > 0 && (
+            {(OBSERVATIONS[map.id] || []).length > 0 && (
+              <div className="hw-block obs">
+                <h4>Seen in the VODs</h4>
+                {PATTERNS[map.id] && <p className="obs-pattern">{PATTERNS[map.id]}</p>}
+                <ul>
+                  {OBSERVATIONS[map.id].map((o, i) => (
+                    <li key={i}><img src={icon(o.civ)} alt="" /><b>{o.civ}</b> <span className="dim">{o.player} vs {o.opp} ({o.oppCiv}), {o.date}{o.won ? '' : ', loss'}:</span> {o.text}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {[['Civs that do well', study], ['Traps: why do they lose? (to ban them or punish them)', traps]].map(([title, list]) => list.length > 0 && (
               <div key={title} className="hw-block">
                 <h4>{title}</h4>
                 {list.map((x) => x.games.map((g) => (
@@ -89,6 +109,9 @@ export default function MapPlan() {
                         <span>{g.player} vs {g.opp} ({g.oppCiv}), <span className={g.won ? 'win' : 'loss'}>{g.won ? 'win' : 'loss'}</span></span>
                         <span className="dim">{g.date}, {g.tournament}, update {patchOf(db.patches, g.date)?.id || 'older'}</span>
                         <a href={g.url} target="_blank" rel="noreferrer">Watch ▶</a>
+                        {g.oldTwitch && <span className="hw-warn" title="Twitch deletes most VODs after 60 days">old Twitch link, may be gone</span>}
+                        {g.shared && <span className="hw-warn" title="Liquipedia gives this same link to another match on this map">link shared with another match, may be wrong</span>}
+                        <button className="linkbtn" onClick={() => save(g.key, { broken: !notes[g.key]?.broken })}>{notes[g.key]?.broken ? 'Link works after all' : 'Link broken: give me another'}</button>
                       </div>
                       <textarea placeholder="What did they do?" value={notes[g.key]?.text || ''} onChange={(e) => save(g.key, { text: e.target.value })} rows={2} />
                     </div>
