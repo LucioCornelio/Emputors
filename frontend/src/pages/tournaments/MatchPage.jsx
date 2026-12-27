@@ -70,7 +70,7 @@ export default function MatchPage() {
   const { t, loading, role } = useTournament(tournamentId);
   if (loading) return <div className="smx trn"><p className="note">Loading the match</p></div>;
   const m = t?.matches.find((x) => x.id === matchId);
-  if (!t) return <Navigate to="/tournaments/internal" replace />;
+  if (!t) return <Navigate to="/tournaments" replace />;
   if (!m || m.pending) return <Navigate to={`/tournaments/${t.id}${m?.matchday ? '?tab=group' : ''}`} replace />;
   const A = teamOf(t, m.a), B = teamOf(t, m.b);
   const s = scoreOf(m), w = winnerOf(m);
@@ -83,7 +83,7 @@ export default function MatchPage() {
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb">
         <Link className="back" to={back.to}>‹ Back to {back.label}</Link>
-        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name}{t.edition ? ` ${t.edition}` : ''}</Link> › <b>{m.round}</b></span>
+        <span><Link to="/tournaments">Tournaments</Link> › <Link to={`/tournaments/${t.id}`}>{t.name}{t.edition ? ` ${t.edition}` : ''}</Link> › <b>{m.round}</b></span>
         {t.live && !t.finished && role === 'admin' && <Link className="back edit" to={`/tournaments/${t.id}?tab=log&match=${m.id}`}>Edit in Log match</Link>}
       </div>
       {t.solo ? (

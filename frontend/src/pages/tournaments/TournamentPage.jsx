@@ -297,7 +297,7 @@ export default function TournamentPage() {
   // The tab lives in the URL (?tab=teams) so team links can open the Teams tab directly
   const [params, setParams] = useSearchParams();
   if (loading) return <div className="smx trn"><p className="note">Loading the tournament</p></div>;
-  if (!t) return <Navigate to="/tournaments/internal" replace />;
+  if (!t) return <Navigate to="/tournaments" replace />;
   // A live tournament opens on the group stage until the group is over
   const first = t.live && !t.groupDone ? 'group' : 'bracket';
   const tab = params.get('tab') || first;
@@ -314,8 +314,8 @@ export default function TournamentPage() {
   return (
     <div className={'smx trn' + (t.solo ? ' solo' : '')}>
       <div className="crumb">
-        <Link className="back" to="/tournaments/internal">‹ All Emputors Tournaments</Link>
-        <span><Link to="/tournaments/internal">Emputors Tournaments</Link> › <b>{t.name}{t.edition ? ` ${t.edition}` : ''}</b></span>
+        <Link className="back" to="/tournaments">‹ All Tournaments</Link>
+        <span><Link to="/tournaments">Tournaments</Link> › <b>{t.name}{t.edition ? ` ${t.edition}` : ''}</b></span>
       </div>
       <div className="trn-hero" style={{ backgroundImage: `url(${t.banner})` }}>
         {t.cup && <img className="cup" src={t.cup} alt="" />}

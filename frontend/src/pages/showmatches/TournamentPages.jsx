@@ -3,7 +3,7 @@ import { useCinzel } from './common';
 import { TOURNAMENTS } from '../../content/tournaments';
 import './showmatches.css';
 
-// Tournaments menu: Emputors Tournaments (internal) and Hall of Fame (internal champions). External ones: Competitions (/competitions).
+// Tournaments page (/tournaments): internal tournaments and their champions (trophy cabinet). External ones: Competitions (/competitions).
 
 // Played tournaments come from content/tournaments.js (newest first); planned ones are listed here
 const PLANNED = [
@@ -18,12 +18,56 @@ const INTERNAL = [
   })),
 ];
 
-export function EmputorsTournaments() {
+// Titles per player: every player of a champion team gets one title (current nick when it changed)
+const TITLES = Object.values([...TOURNAMENTS].reverse().reduce((acc, t) => {
+  t.teams.find((x) => x.id === t.champion).players.forEach((p) => {
+    acc[p.roster] = acc[p.roster] || { roster: p.roster, name: p.now || p.name, won: [] };
+    acc[p.roster].won.push(t);
+  });
+  return acc;
+}, {})).sort((a, b) => b.won.length - a.won.length || a.name.localeCompare(b.name));
+
+// Tournaments page: trophy cabinet (one cup per played tournament, empty slot for the planned ones, titles per player) and then every internal tournament
+export function Tournaments() {
   useCinzel();
   return (
     <div className="smx">
-      <h1 className="pt">Emputors Tournaments</h1>
-      <p className="sub">Internal tournaments of the clan.</p>
+      <h1 className="pt">Tournaments</h1>
+      <p className="sub">Internal tournaments of the clan and their champions.</p>
+      <div className="cab">
+        <div className="sec">Trophy Cabinet</div>
+        <div className="cab-in">
+          <div className="shelf">
+            {[...TOURNAMENTS].reverse().map((t) => {
+              const team = t.teams.find((x) => x.id === t.champion);
+              return (
+                <Link className="trophy" key={t.id} to={`/tournaments/${t.id}`}>
+                  <img className="logo" src={team.logo} alt={team.name} />
+                  <img className="cup" src={t.cup} alt={`${t.name} cup`} />
+                  <b>{t.name}</b><small>{t.edition} · {team.name}</small>
+                </Link>
+              );
+            })}
+            {PLANNED.map((t) => (
+              <Link className="trophy soon" key={t.name} to={t.to}>
+                <div className="slot">?</div>
+                <b>{t.name}</b><small>Next cup</small>
+              </Link>
+            ))}
+          </div>
+          <div className="titles">
+            <div className="sec">Titles per player</div>
+            {TITLES.map((r) => (
+              <Link className="tp" key={r.roster} to={`/clan/roster/${r.roster}`}>
+                <img className="face" src={`/clan/roster/faces/${r.roster}.webp`} alt="" />
+                <div className="who"><b>{r.name}</b><small>{r.won.map((t) => `${t.name} ${t.edition}`).join(', ')}</small></div>
+                <div className="cups">{r.won.map((t) => <img key={t.id} src={t.cup} alt="" title={`${t.name} ${t.edition}`} />)}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="sec">Emputors Tournaments</div>
       <div className="grid">
         {INTERNAL.map((t) => (
           <Link className="card" key={t.name} to={t.to}>
@@ -62,34 +106,6 @@ export function Competitions() {
             </div>
           </Link>
         ))}
-      </div>
-    </div>
-  );
-}
-
-export function HallOfFame() {
-  useCinzel();
-  return (
-    <div className="smx">
-      <h1 className="pt">Hall of Fame</h1>
-      <p className="sub">Champions of the Emputors Tournaments.</p>
-      <div className="grid">
-        {[...TOURNAMENTS].reverse().map((t) => {
-          const team = t.teams.find((x) => x.id === t.champion);
-          return (
-            <Link className="card" key={t.id} to={`/tournaments/${t.id}`}>
-              <div className="mini hof" style={{ backgroundImage: `url(${t.banner})` }}>
-                <img src={t.cup} alt="" />
-                <img className="logo" src={team.logo} alt={team.name} />
-              </div>
-              <div className="body">
-                <h3>{team.name}</h3>
-                <p>{team.players.map((p) => p.name).join(' and ')}</p>
-                <div className="res"><span>{t.name} {t.edition}</span><span style={{ color: '#ffd700' }}>See the tournament</span></div>
-              </div>
-            </Link>
-          );
-        })}
       </div>
     </div>
   );

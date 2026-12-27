@@ -211,16 +211,11 @@ const Navbar = () => {
         {/* Home */}
         <div style={itemStyle}><NavLink to="/" style={getLinkStyle}>Home</NavLink></div>
 
-        {/* Tournaments Dropdown */}
-        <div style={itemStyle} onMouseEnter={() => handleMouseEnter('tournaments')} onMouseLeave={handleMouseLeave}>
-          <span style={{ cursor: 'default', padding: '0 15px', color: '#a0aab5', fontSize: '14px', fontWeight: '500' }}>Tournaments ▾</span>
-          {dropdown === 'tournaments' && (
-            <div style={dropdownStyle}>
-              <Link to="/tournaments/internal" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Emputors Tournaments</Link>
-              <Link to="/tournaments/hall-of-fame" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Hall of Fame</Link>
-            </div>
-          )}
-        </div>
+        {/* Tournaments */}
+        <div style={itemStyle}><NavLink to="/tournaments" style={getLinkStyle}>Tournaments</NavLink></div>
+
+        {/* Show Matches */}
+        <div style={itemStyle}><NavLink to="/show-matches" style={getLinkStyle}>Show Matches</NavLink></div>
 
         {/* Competitions Dropdown: external tournaments (individual or by teams) and their tools */}
         <div style={itemStyle} onMouseEnter={() => handleMouseEnter('competitions')} onMouseLeave={handleMouseLeave}>
@@ -238,9 +233,6 @@ const Navbar = () => {
             </div>
           )}
         </div>
-
-        {/* Show Matches */}
-        <div style={itemStyle}><NavLink to="/show-matches" style={getLinkStyle}>Show Matches</NavLink></div>
 
         {/* Academy Dropdown: build orders and the guides of content/academy/guides.js */}
         <div style={itemStyle} onMouseEnter={() => handleMouseEnter('academy')} onMouseLeave={handleMouseLeave}>
@@ -324,9 +316,9 @@ const Navbar = () => {
 const MOBILE_SECTIONS = [
   { title: null, links: [['/', 'Home']] },
   { title: 'Academy', links: [['/academy/build-orders', 'Build Orders'], ...GUIDES.map(g => [`/academy/guides/${g.id}`, g.menu])] },
-  { title: 'Tournaments', links: [['/tournaments/internal', 'Emputors Tournaments'], ['/tournaments/hall-of-fame', 'Hall of Fame']] },
-  { title: 'Competitions', links: COMPETITIONS.flatMap(g => g.links) },
+  { title: 'Tournaments', links: [['/tournaments', 'Tournaments']] },
   { title: 'Show Matches', links: [['/show-matches', 'Show Matches']] },
+  { title: 'Competitions', links: COMPETITIONS.flatMap(g => g.links) },
   { title: 'Tools', links: [['/tools/advanced-search', 'Advanced Search']] },
   { title: 'Clan', links: [['/clan/roster', 'Roster'], ['/clan/about', 'About']] },
 ];
