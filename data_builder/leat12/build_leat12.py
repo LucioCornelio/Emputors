@@ -61,7 +61,8 @@ for mid, name, start in MAPS:
                         'games': [{k: g[k] for k in ('date', 'tournament', 'p1', 'civ1', 'p2', 'civ2', 'winner', 'vod_url')} for g in games]})
 _pj = json.load(open(os.path.join(HERE, 'patches.json'), encoding='utf-8'))
 out['patches'] = _pj['patches']
-out['overrides'] = _pj.get('overrides', {})  # shared manual corrections 'map|civ|patch': 'yes' / 'no'
+out['overrides'] = _pj.get('overrides', {})
+out['excluded'] = _pj.get('excluded', {})  # map id -> {civ: reason}: hidden from every section on that map  # shared manual corrections 'map|civ|patch': 'yes' / 'no'
 out['built'] = max(g['date'] for m in out['maps'] for g in m['games'])
 json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('wrote', OUT, os.path.getsize(OUT), 'bytes')

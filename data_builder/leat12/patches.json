@@ -1,5 +1,5 @@
 {
- "note": "Balance changes of the last year, from the official patch notes on ageofempires.com. Civ changes in full; general changes only where they matter for land 1v1. Add a new entry with each patch and rebuild. no_decay: civs whose change in that patch is too small (bug fix, naval or late-game detail, unit swap) to make older games of that civ count less.",
+ "note": "Balance changes of the last year, from the official patch notes on ageofempires.com. Civ changes in full; general changes only where they matter for land 1v1. Add a new entry with each patch and rebuild. no_decay: civs whose change in that patch is too small (bug fix, naval or late-game detail, unit swap) to make older games of that civ count less. excluded: civs removed from every LEAT 12 section on one map (Javier's call).",
  "patches": [
   {
    "id": "162286",
@@ -355,5 +355,10 @@
     "Britons"
    ]
   }
- ]
+ ],
+ "excluded": {
+  "monocle": {
+   "Burgundians": "Outdated on this map after the Flemish Militia nerfs (Feb, Sep 2026); pros stopped picking it"
+  }
+ }
 }

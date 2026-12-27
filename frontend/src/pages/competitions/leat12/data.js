@@ -144,7 +144,13 @@ export function useLeat12Data() {
     if (!raw) return null;
     const mode = since || 'weighted';
     const overrides = { ...(raw.overrides || {}), ...local };
-    return { ...raw, mode, overrides, maps: raw.maps.map((m) => transformMap(m, mode, raw.shrink_k, raw.patches || [], overrides)) };
+    const ex = raw.excluded || {};
+    const maps = raw.maps.map((m) => {
+      const t = transformMap(m, mode, raw.shrink_k, raw.patches || [], overrides);
+      const out = ex[m.id] || {};
+      return { ...t, civs: t.civs.filter((c) => !out[c.civ]), excluded: out };
+    });
+    return { ...raw, mode, overrides, maps };
   }, [raw, since, local]);
   return { db, err, since, raw };
 }

@@ -100,6 +100,9 @@ export default function MapPrep() {
           </tbody>
         </table>
       </div>
+      {Object.keys(map.excluded || {}).length > 0 && (
+        <p className="note">Left out on {map.name}: {Object.entries(map.excluded).map(([c, why]) => `${c} (${why})`).join('; ')}.</p>
+      )}
       <p className="note">Click a civ to see its pro games and its balance changes (Δ = changed in the last year). Mirrors are left out of the numbers. Pro results are not corrected for player strength.</p>
     </div>
   );
