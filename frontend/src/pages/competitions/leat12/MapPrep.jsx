@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import { civPatches, mapDecay, patchOf, useLeat12Data } from './data';
+import { civPatches, ovKey, patchFactor, patchOf, setOverride, useLeat12Data } from './data';
 import { PatchNotes } from './PatchBar';
 
 // Map Prep: per map, every civ with pro results (Liquipedia) and ladder results at Javier's level (AoE Buddy)
@@ -93,7 +93,7 @@ export default function MapPrep() {
                     <td style={{ color: wrColor(c.ladder_wr != null ? c.ladder_wr / 100 : null) }}>{c.ladder_wr != null ? `${c.ladder_wr.toFixed(1)}%` : ''}</td>
                     <td className="dim">{c.ladder_games ? c.ladder_games.toLocaleString('en') : ''}</td>
                   </tr>
-                  {isOpen && <tr className="games"><td colSpan={8}><Games map={map} civ={c.civ} patches={db.patches} /></td></tr>}
+                  {isOpen && <tr className="games"><td colSpan={8}><Games map={map} civ={c.civ} patches={db.patches} overrides={db.overrides} raw={db.mode !== 'weighted'} /></td></tr>}
                 </Fragment>
               );
             })}
@@ -115,22 +115,36 @@ export function Trend({ t }) {
 }
 
 // Record of the civ on this map before and after each patch that changed it: the map decides whether a patch helped or hurt
-function BeforeAfter({ map, civ, patches }) {
+function BeforeAfter({ map, civ, patches, overrides, off }) {
   const all = map.games.filter((g) => g.civ1 !== g.civ2 && (g.civ1 === civ || g.civ2 === civ));
   const rec = (l) => { const w = l.filter((g) => g.winner === (g.civ1 === civ ? '1' : '2')).length; return `${w}-${l.length - w}`; };
   const rows = patches.filter((p) => p.civs[civ] && !(p.no_decay || []).includes(civ))
     .map((p) => ({ p, b: all.filter((g) => g.date < p.date), a: all.filter((g) => g.date >= p.date) }))
-    .filter((r) => r.b.length && r.a.length);
+    .filter((r) => r.b.length);
   if (!rows.length) return null;
   return (
     <div className="beforeafter">
-      <b>{civ} on {map.name}, before and after each patch:</b>
-      {rows.map(({ p, b, a }) => { const d = mapDecay(map, civ, p.date); return <span key={p.id} title={d.measured ? 'Weight kept by the older games on this map: close to 1 if results and pick rate stayed the same, lower if they changed' : 'Not enough games after this patch on this map to measure its effect: older games keep half their weight'}>update {p.id}: {rec(b)} before, <b>{rec(a)}</b> after, older games count ×{d.f}{d.measured ? '' : ' (not measurable yet)'}</span>; })}
+      <b>{civ} on {map.name}: did each patch change it here?</b>
+      {rows.map(({ p, b, a }) => {
+        const d = patchFactor(map, civ, p, overrides);
+        const auto = patchFactor(map, civ, p, {});
+        return (
+          <div key={p.id} className="ba-row">
+            <span>Update {p.id}: {rec(b)} before, <b>{rec(a)}</b> after.</span>
+            <select value={d.manual} onChange={(e) => setOverride(ovKey(map.id, civ, p.id), e.target.value)} onClick={(e) => e.stopPropagation()}>
+              <option value="">Automatic (older games ×{auto.f}{auto.measured ? '' : ', not measurable yet'})</option>
+              <option value="yes">It changed the civ here (×0.25)</option>
+              <option value="no">No effect here (×1)</option>
+            </select>
+          </div>
+        );
+      })}
+      {off && <span className="dim">Weights apply only with the default "All, older games weigh less" option.</span>}
     </div>
   );
 }
 
-function Games({ map, civ, patches }) {
+function Games({ map, civ, patches, overrides, raw }) {
   const [vodOnly, setVodOnly] = useState(false);
   const list = map.games
     .filter((g) => (g.civ1 === civ || g.civ2 === civ) && g.civ1 !== g.civ2)
@@ -147,7 +161,7 @@ function Games({ map, civ, patches }) {
         <b>{civ} on {map.name}</b>
         <label><input type="checkbox" checked={vodOnly} onChange={(e) => setVodOnly(e.target.checked)} /> With VOD only</label>
       </div>
-      <BeforeAfter map={map} civ={civ} patches={patches} />
+      <BeforeAfter map={map} civ={civ} patches={patches} overrides={overrides} off={raw} />
       <PatchNotes list={civPatches(patches, civ)} compact />
       <table>
         <tbody>

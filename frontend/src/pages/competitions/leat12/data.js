@@ -21,6 +21,31 @@ export function useSince() {
   return since;
 }
 
+// Manual corrections per civ x map x patch: 'yes' (the patch changed the civ on that map) or 'no' (it did not).
+// They override mapDecay(). Kept in this browser; shared defaults can go in patches.json "overrides".
+const OV_KEY = 'leat12-overrides';
+const OV_EVENT = 'leat12-overrides';
+export const ovKey = (mapId, civ, patchId) => `${mapId}|${civ}|${patchId}`;
+export function getOverrides() { try { return JSON.parse(localStorage.getItem(OV_KEY) || '{}'); } catch { return {}; } }
+export function setOverride(key, value) {
+  const o = getOverrides();
+  if (value) o[key] = value; else delete o[key];
+  localStorage.setItem(OV_KEY, JSON.stringify(o));
+  window.dispatchEvent(new Event(OV_EVENT));
+}
+export function useOverrides() {
+  const [o, set] = useState(getOverrides);
+  useEffect(() => { const h = () => set(getOverrides()); window.addEventListener(OV_EVENT, h); return () => window.removeEventListener(OV_EVENT, h); }, []);
+  return o;
+}
+// Weight kept by the older games of a civ on a map for one patch, after manual corrections
+export function patchFactor(map, civ, patch, overrides) {
+  const o = overrides[ovKey(map.id, civ, patch.id)];
+  if (o === 'yes') return { f: MIN_DECAY, measured: true, manual: 'yes' };
+  if (o === 'no') return { f: 1, measured: true, manual: 'no' };
+  return { ...mapDecay(map, civ, patch.date), manual: '' };
+}
+
 // Same rules as tag() in build_leat12.py
 export function tagFor(p, ladderWr, ladderGames) {
   const lw = ladderWr != null && ladderGames >= 100 ? ladderWr : null;
@@ -68,7 +93,7 @@ function decayDates(patches, civ) {
 }
 
 // mode: 'weighted' (default), 'raw' (every game counts 1), or a date (only games from that date on)
-function transformMap(map, mode, K, patches) {
+function transformMap(map, mode, K, patches, overrides) {
   const cut = mode !== 'weighted' && mode !== 'raw';
   const games = cut ? map.games.filter((g) => g.date >= mode) : map.games;
   const dd = {};
@@ -80,7 +105,7 @@ function transformMap(map, mode, K, patches) {
     ['1', '2'].forEach((s) => {
       const civ = g['civ' + s];
       const d = (dd[civ] ||= decayDates(patches, civ));
-      const fs = (ff[civ] ||= Object.fromEntries(d.map((x) => [x, mapDecay(map, civ, x).f])));
+      const fs = (ff[civ] ||= Object.fromEntries(d.map((x) => [x, patchFactor(map, civ, patches.find((p) => p.date === x), overrides).f])));
       const w = mode === 'weighted' ? d.filter((x) => x > g.date).reduce((acc, x) => acc * fs[x], 1) : 1;
       const c = n(civ);
       c.picks += 1; c.ep += w;
@@ -113,12 +138,14 @@ export function useLeat12Data() {
   const [raw, setRaw] = useState(null);
   const [err, setErr] = useState(null);
   const since = useSince();
+  const local = useOverrides();
   useEffect(() => { fetch('/leat12.json').then((r) => r.json()).then(setRaw).catch((e) => setErr(String(e))); }, []);
   const db = useMemo(() => {
     if (!raw) return null;
     const mode = since || 'weighted';
-    return { ...raw, mode, maps: raw.maps.map((m) => transformMap(m, mode, raw.shrink_k, raw.patches || [])) };
-  }, [raw, since]);
+    const overrides = { ...(raw.overrides || {}), ...local };
+    return { ...raw, mode, overrides, maps: raw.maps.map((m) => transformMap(m, mode, raw.shrink_k, raw.patches || [], overrides)) };
+  }, [raw, since, local]);
   return { db, err, since, raw };
 }
 

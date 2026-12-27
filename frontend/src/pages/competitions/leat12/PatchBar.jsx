@@ -1,10 +1,12 @@
-import { setSince, useLeat12Data } from './data';
+import { setSince, useLeat12Data, useOverrides } from './data';
 
 // Patch cut shared by every prep tab: count pro games only from a given patch on
 const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function PatchBar() {
   const { raw, since } = useLeat12Data();
+  const local = useOverrides();
+  const nOv = Object.keys(local).length;
   if (!raw?.patches) return null;
   const cut = since && since !== 'raw';
   const games = raw.maps.reduce((a, m) => a + m.games.filter((g) => !cut || g.date >= since).length, 0);
@@ -18,6 +20,7 @@ export default function PatchBar() {
         </select>
       </label>
       <span className="dim">{games} pro games on the 7 maps.{!since ? ' Older games count less after each patch that changed their civ, more so where the civ\'s results on that map changed.' : ''} Ladder numbers are not affected.</span>
+      {nOv > 0 && <span className="dim">{nOv} manual correction{nOv > 1 ? 's' : ''} saved in this browser. <button className="linkbtn" onClick={() => navigator.clipboard.writeText(JSON.stringify(local, null, 1))}>Copy them</button></span>}
     </div>
   );
 }
