@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import GuidePage from './pages/academy/GuidePage';
 import { useScrollMemory } from './scrollMemory';
+import { RouteTitle } from './pageTitle';
 import Showmatch from './pages/stream/Showmatch';
 import ShowmatchControl from './pages/stream/ShowmatchControl';
 import ShowMatches from './pages/showmatches/ShowMatches';
@@ -48,6 +49,7 @@ function App() {
       <StreamOrSite>
       <div style={{ minHeight: '100vh', backgroundColor: '#161920', fontFamily: 'Segoe UI, sans-serif' }}>
         <Navbar />
+        <RouteTitle />
         <Routes>
           <Route path="/" element={<Home />} />
           

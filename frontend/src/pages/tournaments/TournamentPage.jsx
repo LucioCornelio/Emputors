@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate, useSearchParams, useLocation } from 'react-router-dom';
+import { usePageTitle } from '../../pageTitle';
 import { reloadKeepsPosition } from '../../scrollMemory';
 import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, leagueTable } from '../../content/tournaments';
 import useTournament from './useTournament';
@@ -294,6 +295,7 @@ export default function TournamentPage() {
   const { hash } = useLocation();
   useEffect(() => { if (!hash && !reloadKeepsPosition()) window.scrollTo(0, 0); }, [tournamentId, hash]);
   const { t, loading, reload, role, nick } = useTournament(tournamentId);
+  usePageTitle(t ? `${t.name}${t.edition ? ` ${t.edition}` : ''}` : null);
   // The tab lives in the URL (?tab=teams) so team links can open the Teams tab directly
   const [params, setParams] = useSearchParams();
   if (loading) return <div className="smx trn"><p className="note">Loading the tournament</p></div>;
