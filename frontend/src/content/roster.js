@@ -1,6 +1,6 @@
 // Clan Roster (/clan/roster). One entry per player.
 //   id         file name of the portraits in public/clan/roster/<id>_win.webp
-//              and of the round face crop in public/clan/roster/faces/<id>.webp (240x240, centred on the face, for small avatars)
+//              and of the round face crop in public/clan/roster/faces/<id>.webp (240x240, same framing for everyone: square side = 1.9 x the detected face box, centred on the face and 8% higher, made from the full-size portrait in project files portraits/<id>_win.jpg; for small avatars)
 //   name       name shown on the card; aka: other names (Discord, in game)
 //   title      character of the portrait
 //   role       optional badge (Team Captain)
