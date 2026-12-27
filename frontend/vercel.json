@@ -1,6 +1,11 @@
 {
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    {
+      "source": "/((?!api/|assets/)[^.]*)",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|TelegramBot|Discordbot|Slackbot|LinkedInBot|SkypeUriPreview|redditbot|Pinterest|Embedly|Iframely|vkShare|Mastodon|Bluesky).*" }],
+      "destination": "/api/og?path=/$1"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
