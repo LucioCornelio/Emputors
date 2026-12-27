@@ -123,3 +123,19 @@
 .smx .pl-av img { width:18px; height:18px; }
 .smx .mplan .small { font-size:12.5px; }
 @media (max-width:800px) { .smx .pl-plans { grid-template-columns:1fr; } .smx .pl-head { flex-direction:column; } }
+
+.smx .mplan .uc { margin-left:8px; padding:3px 9px; border-radius:4px; font-size:11px; font-weight:700; background:rgba(255,159,67,0.12); border:1px dashed rgba(255,159,67,0.6); color:#ff9f43; vertical-align:middle; }
+.smx .mplan p { font-size:13.5px; line-height:1.55; }
+.smx .pl-count { font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-size:13px; font-weight:400; }
+.smx .hw-block { margin-top:12px; }
+.smx .hw-block h4 { margin:0 0 6px; color:var(--gold); font-size:14px; }
+.smx .hw-item { display:flex; gap:10px; padding:8px 0; border-top:1px solid #23262e; }
+.smx .hw-item.done { opacity:0.6; }
+.smx .hw-check input { width:16px; height:16px; margin-top:3px; }
+.smx .hw-main { flex:1; min-width:0; }
+.smx .hw-line { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:13.5px; }
+.smx .hw-line img { width:20px; height:20px; }
+.smx .hw-line a { color:var(--gold); font-weight:600; }
+.smx .hw-line .win { color:#6fcf6f; font-weight:700; }
+.smx .hw-line .loss { color:#e06666; font-weight:700; }
+.smx .hw-main textarea { width:100%; box-sizing:border-box; margin-top:6px; background:#15171d; color:var(--text); border:1px solid #2a2d36; border-radius:4px; padding:6px 8px; font:inherit; font-size:13px; resize:vertical; }

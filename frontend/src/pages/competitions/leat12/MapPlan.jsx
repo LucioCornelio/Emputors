@@ -1,87 +1,104 @@
+import { useState } from 'react';
 import { useLeat12Data } from './data';
-import { civScore } from './score';
-import { DRAFT_SUMMARY, MAP_PLAN } from '../../../content/leat12/mapPlan';
 
-// Map Plan: draft stance and two plans per map (content in src/content/leat12/mapPlan.js),
-// with live scores and the best pro VODs for the plan civs
+// Map Plan (under construction): homework first. A list of pro VODs per map to watch and take notes on;
+// the strategies per map will be rebuilt from those notes. Notes are kept in this browser (localStorage).
 const icon = (c) => `/civs/${c.toLowerCase()}.png`;
-const col = (x) => (x == null ? '#888' : x >= 0.55 ? '#6fcf6f' : x < 0.5 ? '#e06666' : '#e0e0e0');
-const STANCE_CLASS = { Home: 't-both', Neutral: 't-pro', Ban: 't-trap' };
-const BUILD_LABEL = (id) => id.replace(/-/g, ' ').replace(/\b(\d+)pop\b/, '$1').replace(/\b\w/g, (m) => m.toUpperCase());
+const STUDY_TAGS = ['Strong in both', 'Strong with pros', 'Pros only'];
+const MAX_CIVS = 4;
+const VODS_PER_CIV = 2;
+const MAX_TRAPS = 2;
+const STORE = 'leat12-homework';
+const QUESTIONS = 'Opening and first units, when they went up to Feudal and Castle, where they took wood and gold, and what decided the game.';
 
-function vodsFor(map, civs, n = 3) {
-  return map.games
-    .filter((g) => g.vod_url && g.civ1 !== g.civ2 && ((civs.includes(g.civ1) && g.winner === '1') || (civs.includes(g.civ2) && g.winner === '2')))
+const loadNotes = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
+
+function homework(map) {
+  const vodGames = map.games.filter((g) => g.vod_url && g.civ1 !== g.civ2);
+  const side = (g, civ) => (g.civ1 === civ ? '1' : '2');
+  const pickGames = (civ, won, n) => vodGames
+    .filter((g) => (g.civ1 === civ || g.civ2 === civ) && (g.winner === side(g, civ)) === won)
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, n)
     .map((g) => {
-      const me = civs.includes(g.civ1) && g.winner === '1' ? '1' : '2';
-      return { ...g, civ: g['civ' + me], player: g['p' + me], oppCiv: g[me === '1' ? 'civ2' : 'civ1'] };
+      const me = side(g, civ); const op = me === '1' ? '2' : '1';
+      return { key: `${map.id}|${g.date}|${g['p' + me]}|${g['p' + op]}|${civ}`, date: g.date, civ, player: g['p' + me], oppCiv: g['civ' + op], opp: g['p' + op], tournament: g.tournament, url: g.vod_url.split(' ')[0], won };
     });
+  const study = map.civs.filter((c) => STUDY_TAGS.includes(c.tag) && c.vods > 0).sort((a, b) => b.adj - a.adj).slice(0, MAX_CIVS)
+    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, games: pickGames(c.civ, true, VODS_PER_CIV) }))
+    .filter((x) => x.games.length);
+  const traps = map.civs.filter((c) => c.tag === 'Trap' && c.vods > 0).sort((a, b) => b.picks - a.picks).slice(0, MAX_TRAPS)
+    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, games: pickGames(c.civ, false, 1) }))
+    .filter((x) => x.games.length);
+  return { study, traps };
 }
 
-export default function MapPlan({ buildTitles = {} }) {
+export default function MapPlan() {
   const { db, err } = useLeat12Data();
+  const [notes, setNotes] = useState(loadNotes);
+  const [copied, setCopied] = useState(false);
+  const save = (key, patch) => {
+    const next = { ...notes, [key]: { ...notes[key], ...patch } };
+    setNotes(next); localStorage.setItem(STORE, JSON.stringify(next));
+  };
   if (err) return <p className="note">Could not load the data: {err}</p>;
   if (!db) return <p className="note">Loading.</p>;
+
+  const plans = db.maps.map((m) => ({ map: m, ...homework(m) }));
+  const copyAll = () => {
+    const lines = [];
+    plans.forEach(({ map, study, traps }) => {
+      const items = [...study, ...traps].flatMap((x) => x.games).filter((g) => notes[g.key]?.text || notes[g.key]?.done);
+      if (!items.length) return;
+      lines.push(`## ${map.name}`);
+      items.forEach((g) => lines.push(`- ${g.date} ${g.player} (${g.civ}) vs ${g.opp} (${g.oppCiv}), ${g.won ? 'win' : 'loss'}: ${notes[g.key]?.text || '(watched, no notes)'}`));
+      lines.push('');
+    });
+    navigator.clipboard.writeText(lines.join('\n') || 'No notes yet.').then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
+  };
+
   return (
     <div className="mprep mplan">
       <div className="dcard">
-        <h3>Draft plan</h3>
-        <ul>{DRAFT_SUMMARY.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        <h3>Map Plan <span className="uc">Under Construction</span></h3>
+        <p>The plans per map will be rebuilt from what the pros really did. First, homework: watch these VODs and note what the winner did. {QUESTIONS}</p>
+        <p className="dim small">For each map: the civs that do well there (latest pro wins with VOD) and the traps (one loss, to see why they lose). Notes stay in this browser; use Copy my notes to send them over.</p>
+        <button className="cbtn" onClick={copyAll}>{copied ? 'Copied' : 'Copy my notes'}</button>
       </div>
-      {db.maps.map((m) => {
-        const p = MAP_PLAN[m.id];
-        if (!p) return null;
+      {plans.map(({ map, study, traps }) => {
+        const all = [...study, ...traps].flatMap((x) => x.games);
+        const done = all.filter((g) => notes[g.key]?.done).length;
         return (
-          <div key={m.id} className="dcard pl-map">
+          <div key={map.id} className="dcard pl-map">
             <div className="pl-head">
-              <img src={`/maps/leat12/${m.id}.webp`} alt="" />
+              <img src={`/maps/leat12/${map.id}.webp`} alt="" />
               <div>
-                <h2>{m.name} <span className={'tag ' + STANCE_CLASS[p.stance]}>{p.stance}</span></h2>
-                <ul>{p.terrain.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                <h2>{map.name} <span className="dim pl-count">{done} of {all.length} watched</span></h2>
+                {!all.length && <p className="dim small">No VODs for the strong civs on this map.</p>}
               </div>
             </div>
-            <div className="pl-plans">
-              {p.plans.map((pl) => (
-                <div key={pl.name} className="pl-plan">
-                  <h4>{pl.name}</h4>
-                  <div className="pl-civs">
-                    {pl.civs.map((c) => {
-                      const s = civScore(m, m.civs.find((x) => x.civ === c));
-                      return <span key={c} className="cp-chip"><img src={icon(c)} alt="" />{c} <b style={{ color: col(s) }}>{s != null ? (s * 100).toFixed(0) : 'n/a'}</b></span>;
-                    })}
-                  </div>
-                  <p>{pl.idea}</p>
-                  {pl.builds?.length > 0 && (
-                    <p className="pl-builds">Builds: {pl.builds.map((b, i) => <span key={b}>{i > 0 && ', '}<a href={`/academy/build-orders/${b}`} target="_blank" rel="noreferrer">{buildTitles[b] || BUILD_LABEL(b)}</a></span>)}</p>
-                  )}
-                  {(() => {
-                    const v = vodsFor(m, pl.civs);
-                    return v.length ? (
-                      <div className="pl-vods">
-                        <span className="dim">Watch (latest pro wins with VOD):</span>
-                        {v.map((g, i) => (
-                          <a key={i} href={g.vod_url.split(' ')[0]} target="_blank" rel="noreferrer">
-                            <img src={icon(g.civ)} alt="" />{g.player} ({g.civ}) vs {g.oppCiv}, {g.date} ▶
-                          </a>
-                        ))}
+            {[['Civs that do well', study], ['Traps: why do they lose?', traps]].map(([title, list]) => list.length > 0 && (
+              <div key={title} className="hw-block">
+                <h4>{title}</h4>
+                {list.map((x) => x.games.map((g) => (
+                  <div key={g.key} className={'hw-item' + (notes[g.key]?.done ? ' done' : '')}>
+                    <label className="hw-check"><input type="checkbox" checked={!!notes[g.key]?.done} onChange={(e) => save(g.key, { done: e.target.checked })} /></label>
+                    <div className="hw-main">
+                      <div className="hw-line">
+                        <img src={icon(g.civ)} alt="" /><b>{g.civ}</b> <span className="dim">({x.record} with pros)</span>
+                        <span>{g.player} vs {g.opp} ({g.oppCiv}), <span className={g.won ? 'win' : 'loss'}>{g.won ? 'win' : 'loss'}</span></span>
+                        <span className="dim">{g.date}, {g.tournament}</span>
+                        <a href={g.url} target="_blank" rel="noreferrer">Watch ▶</a>
                       </div>
-                    ) : <p className="dim small">No pro VODs won with these civs on this map.</p>;
-                  })()}
-                </div>
-              ))}
-            </div>
-            {p.avoid?.length > 0 && (
-              <p className="pl-avoid"><span className="dim">Avoid:</span> {p.avoid.map((c) => {
-                const s = civScore(m, m.civs.find((x) => x.civ === c));
-                return <span key={c} className="pl-av"><img src={icon(c)} alt="" />{c} <b style={{ color: col(s) }}>{s != null ? (s * 100).toFixed(0) : ''}</b></span>;
-              })}</p>
-            )}
+                      <textarea placeholder="What did they do?" value={notes[g.key]?.text || ''} onChange={(e) => save(g.key, { text: e.target.value })} rows={2} />
+                    </div>
+                  </div>
+                )))}
+              </div>
+            ))}
           </div>
         );
       })}
-      <p className="note">First draft built from the data. Numbers are the map score from Civ Pool. Plans will be refined with build orders worked out for each map.</p>
     </div>
   );
 }
