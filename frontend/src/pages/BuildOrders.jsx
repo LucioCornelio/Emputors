@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
-import { STRATEGY_GROUPS, GAME_MODES, TEAM_GAME, gameMode, asList, startVils, showStartBadge, underConstruction } from '../data/buildOrderFilters';
+import { STRATEGY_GROUPS, GAME_MODES, TEAM_GAME, gameMode, asList, startVils, showStartBadge, underConstruction, LIST_QUERY_KEY } from '../data/buildOrderFilters';
 
 const C = {
   card: '#1a1c23', border: '#2a2d36', gold: '#ffd700', cyan: '#00c8c8', orange: '#ff9f43', purple: '#b48cff',
@@ -82,6 +82,11 @@ const BuildOrders = () => {
   const vodOnly = searchParams.get('vod') === '1';
   const diffFilter = searchParams.get('diff') || 'All';
   const search = searchParams.get('search') || '';
+
+  // The detail page's back arrow returns to the list with these filters
+  useEffect(() => {
+    try { sessionStorage.setItem(LIST_QUERY_KEY, searchParams.toString()); } catch { /* storage blocked */ }
+  }, [searchParams]);
 
   const civs = getUnique(builds, 'civ');
   const maps = getUnique(builds, 'map');
@@ -206,7 +211,7 @@ const BuildOrders = () => {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '14px' }}>
           {filtered.map((b) => (
-            <Link key={b.id} to={`/academy/build-orders/${b.id}`} style={{
+            <Link key={b.id} to={`/academy/build-orders/${b.id}`} state={{ fromList: true }} style={{
               position: 'relative', overflow: 'hidden',
               backgroundColor: C.card, border: `1px solid ${C.border}`, borderRadius: '8px',
               display: 'flex', flexDirection: 'column', height: '100%',
