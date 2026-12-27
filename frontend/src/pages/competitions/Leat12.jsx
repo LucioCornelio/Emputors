@@ -4,6 +4,7 @@ import '../showmatches/showmatches.css';
 import './competitions.css';
 import MembersOnly from './MembersOnly';
 import MapPrep from './leat12/MapPrep';
+import CivPool from './leat12/CivPool';
 
 // LEAT 12: Liga Española de AoE2, season 12 (external 1v1 league). Facts from the official Handbook T12.
 const MAPS = [
@@ -47,7 +48,7 @@ const RULES = [
 ];
 
 // Tabs: Info is public; the prep tools are for clan members (Discord login + clan_roles)
-const TABS = [['info', 'Info'], ['prep', 'Map Prep']];
+const TABS = [['info', 'Info'], ['prep', 'Map Prep'], ['pool', 'Civ Pool']];
 
 export default function Leat12() {
   useCinzel();
@@ -58,7 +59,7 @@ export default function Leat12() {
       <h1 className="pt">LEAT 12</h1>
       <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
       <div className="tabs">{TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}</div>
-      {tab === 'prep' ? <MembersOnly><MapPrep /></MembersOnly> : <Info />}
+      {tab === 'info' ? <Info /> : <MembersOnly>{tab === 'pool' ? <CivPool /> : <MapPrep />}</MembersOnly>}
     </div>
   );
 }

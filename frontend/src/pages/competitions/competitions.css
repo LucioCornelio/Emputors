@@ -54,3 +54,27 @@
 .smx .mp-games a { color:var(--gold); }
 .smx .mp-games td.civ img { width:18px; height:18px; }
 @media (max-width:640px) { .smx .mp-maps { grid-template-columns:repeat(4, 1fr); } }
+
+/* Civ Pool */
+.smx .cpool .small { font-size:12.5px; margin:4px 0 10px; }
+.smx .cp-top { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; margin-bottom:6px; }
+.smx .cp-side { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.smx .cpool .dcard h3 { margin:0 0 4px; }
+.smx .cp-pool-head { display:flex; justify-content:space-between; align-items:center; }
+.smx .cp-pool-head select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:3px 6px; margin-left:6px; }
+.smx .cp-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.smx .cp-chip { display:flex; align-items:center; gap:6px; background:#20232b; border:1px solid var(--border); border-radius:16px; padding:3px 10px 3px 4px; font-size:13px; font-weight:600; color:#fff; cursor:pointer; }
+.smx .cp-chip.locked { border-color:var(--gold); }
+.smx .cp-chip img { width:20px; height:20px; border-radius:50%; }
+.smx .cpool table.cp-cover td { padding:4px 8px; font-size:13px; }
+.smx .cp-line { display:flex; justify-content:space-between; gap:8px; font-size:13px; padding:3px 0; border-top:1px solid #23262e; }
+.smx .cp-line .civ { display:flex; align-items:center; gap:6px; font-weight:600; color:#fff; }
+.smx .cp-line img { width:18px; height:18px; }
+.smx .cpool th.c, .smx .cpool td.c { text-align:center; }
+.smx .cpool td.hc { font-weight:700; color:#fff; position:relative; min-width:64px; border-left:1px solid #1a1c22; }
+.smx .cpool .trapdot { position:absolute; top:2px; right:4px; font-size:10px; color:#ffb3b3; }
+.smx .cpool tr.inpool td.civ { color:var(--gold); }
+.smx .linkbtn { background:none; border:0; color:var(--gold); cursor:pointer; padding:0; font-size:12.5px; }
+@media (max-width:900px) { .smx .cp-top, .smx .cp-side { grid-template-columns:1fr; } }
+.smx .cp-cciv { display:inline-flex; align-items:center; gap:6px; font-weight:600; color:#fff; }
+.smx .cp-cciv img { width:20px; height:20px; }
