@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
+import { usePageTitle } from '../../pageTitle';
 import { reloadKeepsPosition } from '../../scrollMemory';
 import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, fmtTime, civIcon } from '../../content/tournaments';
 import { useCinzel } from '../showmatches/common';
@@ -68,8 +69,10 @@ export default function MatchPage() {
   // Open at the top (links come from the middle of other pages), except after F5
   useEffect(() => { if (!reloadKeepsPosition()) window.scrollTo(0, 0); }, [matchId]);
   const { t, loading, role } = useTournament(tournamentId);
-  if (loading) return <div className="smx trn"><p className="note">Loading the match</p></div>;
   const m = t?.matches.find((x) => x.id === matchId);
+  const tA = t && m ? teamOf(t, m.a) : null, tB = t && m ? teamOf(t, m.b) : null;
+  usePageTitle(tA && tB ? `${tA.name} vs ${tB.name}` : null);
+  if (loading) return <div className="smx trn"><p className="note">Loading the match</p></div>;
   if (!t) return <Navigate to="/tournaments" replace />;
   if (!m || m.pending) return <Navigate to={`/tournaments/${t.id}${m?.matchday ? '?tab=group' : ''}`} replace />;
   const A = teamOf(t, m.a), B = teamOf(t, m.b);

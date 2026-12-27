@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { usePageTitle } from '../../pageTitle';
 import { SHOW_MATCHES, statusOf, scoreOf, winnerOf, winsNeeded, headToHead, vodList, fmtDate, fmtTime } from '../../content/showmatches';
 import { useCinzel, useNow, useLiveGames, civIcon, youtubeId } from './common';
 import { Countdown, Portrait } from './parts';
@@ -231,6 +232,7 @@ export default function ShowMatchPage() {
   const { matchId } = useParams();
   const now = useNow();
   const m = SHOW_MATCHES.find((x) => x.id === matchId);
+  usePageTitle(m ? `${m.players[0].name} vs ${m.players[1].name}` : null);
   const status = m ? statusOf(m, now) : null;
   const liveGames = useLiveGames(m?.stateId, status === 'live', m?.maps[0]);
 

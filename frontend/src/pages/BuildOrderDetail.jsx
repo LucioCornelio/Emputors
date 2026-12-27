@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import useNarrow from '../useNarrow';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
+import { listPath, asList } from '../data/buildOrderFilters';
 import { supabase } from '../supabaseClient';
 import { iconPath } from '../data/iconPaths';
 import { startVils, showStartBadge, underConstruction, gameMode as buildGameMode, TEAM_GAME } from '../data/buildOrderFilters';
@@ -704,6 +705,11 @@ const YouTubeBtn = ({ url }) => {
 const BuildOrderDetail = () => {
   const { buildId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Opened from the list: going back returns to the same filters and scroll position
+  const backToList = (e) => {
+    if (location.state?.fromList && window.history.length > 1) { e.preventDefault(); navigate(-1); }
+  };
   const [build, setBuild] = useState(null);
   const [loading, setLoading] = useState(true);
   const [gameMode, setGameMode] = useState(false);
@@ -756,7 +762,7 @@ const BuildOrderDetail = () => {
     return (
       <div style={{ padding: '4rem', textAlign: 'center', color: C.textDim }}>
         <h2 style={{ color: '#fff', marginBottom: '12px' }}>Build not found</h2>
-        <Link to="/academy/build-orders" style={{ color: C.gold, textDecoration: 'underline' }}>← Back to Build Orders</Link>
+        <Link to={listPath()} onClick={backToList} style={{ color: C.gold, textDecoration: 'underline' }}>← Back to Build Orders</Link>
       </div>
     );
   }
@@ -812,7 +818,7 @@ const BuildOrderDetail = () => {
         
         <div style={{ position: 'relative', zIndex: 1, padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', ...(narrow && { flexDirection: 'column', alignItems: 'stretch', gap: '10px', padding: '10px 12px' }) }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', ...(narrow && { flexWrap: 'wrap', gap: '8px 10px' }) }}>
-            <Link to="/academy/build-orders"
+            <Link to={listPath()} onClick={backToList}
               style={{ color: C.textMute, textDecoration: 'none', fontSize: '14px', fontWeight: 'bold' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = C.gold)}
               onMouseLeave={(e) => (e.currentTarget.style.color = C.textMute)}
@@ -869,7 +875,7 @@ const BuildOrderDetail = () => {
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
           <span onClick={() => navigate(`/academy/build-orders?civ=${encodeURIComponent(build.civ)}`)} {...hoverProps} style={{ cursor: 'pointer', padding: '2px 9px', borderRadius: '12px', fontSize: '10px', fontWeight: '600', backgroundColor: `${C.cyan}1a`, border: `1px solid ${C.cyan}33`, color: C.cyan, transition: 'filter 0.2s' }}>{build.civ}</span>
           <span onClick={() => navigate(`/academy/build-orders?map=${encodeURIComponent(build.map)}`)} {...hoverProps} style={{ cursor: 'pointer', padding: '2px 9px', borderRadius: '12px', fontSize: '10px', fontWeight: '600', backgroundColor: '#2a2d36', border: '1px solid #444', color: C.textMain, transition: 'filter 0.2s' }}>{build.map}</span>
-          <span onClick={() => navigate(`/academy/build-orders?strat=${encodeURIComponent(build.strategy)}`)} {...hoverProps} style={{ cursor: 'pointer', padding: '2px 9px', borderRadius: '12px', fontSize: '10px', fontWeight: '600', backgroundColor: `${C.gold}1a`, border: `1px solid ${C.gold}33`, color: C.gold, transition: 'filter 0.2s' }}>{build.strategy}</span>
+          <span onClick={() => navigate(asList(build.strategy_groups)[0] ? `/academy/build-orders?group=${encodeURIComponent(asList(build.strategy_groups)[0])}` : '/academy/build-orders')} {...hoverProps} style={{ cursor: 'pointer', padding: '2px 9px', borderRadius: '12px', fontSize: '10px', fontWeight: '600', backgroundColor: `${C.gold}1a`, border: `1px solid ${C.gold}33`, color: C.gold, transition: 'filter 0.2s' }}>{build.strategy}</span>
           <span onClick={() => navigate(`/academy/build-orders?diff=${encodeURIComponent(build.difficulty)}`)} {...hoverProps} style={{ cursor: 'pointer', padding: '2px 9px', borderRadius: '12px', fontSize: '10px', fontWeight: '600', backgroundColor: `${diffColor(build.difficulty)}1a`, border: `1px solid ${diffColor(build.difficulty)}33`, color: diffColor(build.difficulty), transition: 'filter 0.2s' }}>{build.difficulty}</span>
         </div>
       </div>
