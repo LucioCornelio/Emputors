@@ -12,12 +12,12 @@ export default function PatchBar() {
     <div className="patchbar">
       <label>Pro games
         <select value={since} onChange={(e) => setSince(e.target.value)}>
-          <option value="">All, older games weigh less after each patch that changed the civ</option>
+          <option value="">All, older games weigh less after patches that changed the civ</option>
           <option value="raw">All, every game counts the same</option>
           {raw.patches.map((p) => <option key={p.id} value={p.date}>Since update {p.id} ({fmt(p.date)})</option>)}
         </select>
       </label>
-      <span className="dim">{games} pro games on the 7 maps.{!since ? ' A game keeps half its weight for each later patch that changed its civ.' : ''} Ladder numbers are not affected.</span>
+      <span className="dim">{games} pro games on the 7 maps.{!since ? ' Older games count less after each patch that changed their civ, more so where the civ\'s results on that map changed.' : ''} Ladder numbers are not affected.</span>
     </div>
   );
 }

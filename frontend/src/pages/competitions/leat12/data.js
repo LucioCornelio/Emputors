@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 
 // Loads public/leat12.json (built by data_builder/leat12/build_leat12.py) and applies the patch handling to pro numbers
 // (ladder numbers, AoE Buddy last year, are never touched):
-// - weighted (default): each game counts DECAY^k, k = later patches that changed that civ (see patches.json no_decay)
+// - weighted (default): each game is multiplied, for every later patch that changed its civ (see patches.json no_decay),
+//   by mapDecay(): close to 1 if the civ did the same on that map before and after, down to MIN_DECAY if it changed
 // - raw: every game counts 1
 // - a patch date: only games from that patch on
 // picks and wins stay raw counts; eff is the weighted number of games; adj and the verdict use the weights.
@@ -42,7 +43,24 @@ export function patchOf(patches, date) {
   return cur;
 }
 
-export const DECAY = 0.5; // weight kept by a game for each later patch that changed its civ
+export const DECAY = 0.5; // weight kept when a patch's effect on a map cannot be measured (too few games after it)
+const MIN_DECAY = 0.25; // weight kept when the civ clearly changed on that map
+
+// How much a patch changed a civ on one map, from the games on that map: win rate (pulled to 50%) and pick share
+// before and after the patch. Returns the weight kept by the older games (MIN_DECAY..1), or DECAY when unmeasurable.
+export function mapDecay(map, civ, date) {
+  const has = (g) => g.civ1 !== g.civ2 && (g.civ1 === civ || g.civ2 === civ);
+  const won = (g) => g.winner === (g.civ1 === civ ? '1' : '2');
+  const before = map.games.filter((g) => g.date < date); const after = map.games.filter((g) => g.date >= date);
+  const pb = before.filter(has); const pa = after.filter(has);
+  if (after.length < 8 || pb.length < 3) return { f: DECAY, measured: false };
+  const wr = (l) => (l.filter(won).length + 2) / (l.length + 4);
+  const wrSignal = pa.length >= 3 ? Math.abs(wr(pa) - wr(pb)) / 0.2 : 0;
+  const sb = (pb.length + 0.5) / (before.length + 1); const sa = (pa.length + 0.5) / (after.length + 1);
+  const pickSignal = Math.abs(Math.log(sa / sb)) / Math.log(3);
+  const signal = Math.min(1, Math.max(wrSignal, pickSignal));
+  return { f: Math.round((1 - (1 - MIN_DECAY) * signal) * 100) / 100, measured: true };
+}
 
 // Patches that changed a civ enough to make its older games count less (no_decay lists the exceptions)
 function decayDates(patches, civ) {
@@ -54,6 +72,7 @@ function transformMap(map, mode, K, patches) {
   const cut = mode !== 'weighted' && mode !== 'raw';
   const games = cut ? map.games.filter((g) => g.date >= mode) : map.games;
   const dd = {};
+  const ff = {};
   const st = {};
   const n = (c) => (st[c] ||= { picks: 0, wins: 0, vods: 0, ep: 0, ew: 0 });
   games.forEach((g) => {
@@ -61,7 +80,8 @@ function transformMap(map, mode, K, patches) {
     ['1', '2'].forEach((s) => {
       const civ = g['civ' + s];
       const d = (dd[civ] ||= decayDates(patches, civ));
-      const w = mode === 'weighted' ? DECAY ** d.filter((x) => x > g.date).length : 1;
+      const fs = (ff[civ] ||= Object.fromEntries(d.map((x) => [x, mapDecay(map, civ, x).f])));
+      const w = mode === 'weighted' ? d.filter((x) => x > g.date).reduce((acc, x) => acc * fs[x], 1) : 1;
       const c = n(civ);
       c.picks += 1; c.ep += w;
       if (g.winner === s) { c.wins += 1; c.ew += w; }

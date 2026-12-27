@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import { civPatches, patchOf, useLeat12Data } from './data';
+import { civPatches, mapDecay, patchOf, useLeat12Data } from './data';
 import { PatchNotes } from './PatchBar';
 
 // Map Prep: per map, every civ with pro results (Liquipedia) and ladder results at Javier's level (AoE Buddy)
@@ -86,7 +86,7 @@ export default function MapPrep() {
                   <tr className={'row' + (isOpen ? ' open' : '') + (c.picks ? ' click' : '')} onClick={() => c.picks && setOpen(isOpen ? null : c.civ)}>
                     <td className="l civ"><img src={icon(c.civ)} alt="" />{c.civ}{civPatches(db.patches, c.civ).length > 0 && <span className="pdot" title={`Balance changes in the last year: ${civPatches(db.patches, c.civ).map((p) => p.id).join(', ')}. Click the civ to see them.`}>Δ</span>}</td>
                     <td className="l">{c.tag && <span className={'tag ' + TAG_CLASS[c.tag]} title={TAG_HELP[c.tag]}>{c.tag}</span>}</td>
-                    <td>{c.picks ? <>{c.picks}{c.eff != null && Math.abs(c.eff - c.picks) >= 0.1 && <span className="dim eff" title="Weighted games: older games count less after each patch that changed this civ"> · {c.eff}</span>}</> : ''}{c.trend && <Trend t={c.trend} />}</td>
+                    <td>{c.picks ? <>{c.picks}{c.eff != null && Math.abs(c.eff - c.picks) >= 0.1 && <span className="dim eff" title="Weighted games: older games count less after each patch that changed this civ on this map"> · {c.eff}</span>}</> : ''}{c.trend && <Trend t={c.trend} />}</td>
                     <td style={{ color: wrColor(raw) }}>{c.picks ? `${pct(raw)} (${c.wins}-${c.picks - c.wins})` : ''}</td>
                     <td style={{ color: wrColor(c.picks ? c.adj : null) }}>{c.picks ? pct(c.adj) : ''}</td>
                     <td>{c.vods || ''}</td>
@@ -125,7 +125,7 @@ function BeforeAfter({ map, civ, patches }) {
   return (
     <div className="beforeafter">
       <b>{civ} on {map.name}, before and after each patch:</b>
-      {rows.map(({ p, b, a }) => <span key={p.id}>update {p.id}: {rec(b)} before, <b>{rec(a)}</b> after</span>)}
+      {rows.map(({ p, b, a }) => { const d = mapDecay(map, civ, p.date); return <span key={p.id} title={d.measured ? 'Weight kept by the older games on this map: close to 1 if results and pick rate stayed the same, lower if they changed' : 'Not enough games after this patch on this map to measure its effect: older games keep half their weight'}>update {p.id}: {rec(b)} before, <b>{rec(a)}</b> after, older games count ×{d.f}{d.measured ? '' : ' (not measurable yet)'}</span>; })}
     </div>
   );
 }
