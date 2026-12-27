@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
-import { useLeat12Data } from './data';
+import { civPatches, patchOf, useLeat12Data } from './data';
+import { PatchNotes } from './PatchBar';
 
 // Map Prep: per map, every civ with pro results (Liquipedia) and ladder results at Javier's level (AoE Buddy)
 // Data: public/leat12.json, built by data_builder/leat12/build_leat12.py
@@ -37,7 +38,7 @@ export default function MapPrep() {
   if (err) return <p className="note">Could not load the data: {err}</p>;
   if (!db) return <p className="note">Loading.</p>;
   const lad = map.ladder;
-  const since = map.since.slice(0, 4);
+  const since = map.since.endsWith('-01-01') ? map.since.slice(0, 4) : map.since;
 
   return (
     <div className="mprep">
@@ -83,7 +84,7 @@ export default function MapPrep() {
               return (
                 <Fragment key={c.civ}>
                   <tr className={'row' + (isOpen ? ' open' : '') + (c.picks ? ' click' : '')} onClick={() => c.picks && setOpen(isOpen ? null : c.civ)}>
-                    <td className="l civ"><img src={icon(c.civ)} alt="" />{c.civ}</td>
+                    <td className="l civ"><img src={icon(c.civ)} alt="" />{c.civ}{civPatches(db.patches, c.civ).length > 0 && <span className="pdot" title={`Balance changes in the last year: ${civPatches(db.patches, c.civ).map((p) => p.id).join(', ')}. Click the civ to see them.`}>Δ</span>}</td>
                     <td className="l">{c.tag && <span className={'tag ' + TAG_CLASS[c.tag]} title={TAG_HELP[c.tag]}>{c.tag}</span>}</td>
                     <td>{c.picks || ''}</td>
                     <td style={{ color: wrColor(raw) }}>{c.picks ? `${pct(raw)} (${c.wins}-${c.picks - c.wins})` : ''}</td>
@@ -92,19 +93,19 @@ export default function MapPrep() {
                     <td style={{ color: wrColor(c.ladder_wr != null ? c.ladder_wr / 100 : null) }}>{c.ladder_wr != null ? `${c.ladder_wr.toFixed(1)}%` : ''}</td>
                     <td className="dim">{c.ladder_games ? c.ladder_games.toLocaleString('en') : ''}</td>
                   </tr>
-                  {isOpen && <tr className="games"><td colSpan={8}><Games map={map} civ={c.civ} /></td></tr>}
+                  {isOpen && <tr className="games"><td colSpan={8}><Games map={map} civ={c.civ} patches={db.patches} /></td></tr>}
                 </Fragment>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="note">Click a civ to see its pro games. Mirrors are left out of the numbers. Pro results are not corrected for player strength.</p>
+      <p className="note">Click a civ to see its pro games and its balance changes (Δ = changed in the last year). Mirrors are left out of the numbers. Pro results are not corrected for player strength.</p>
     </div>
   );
 }
 
-function Games({ map, civ }) {
+function Games({ map, civ, patches }) {
   const [vodOnly, setVodOnly] = useState(false);
   const list = map.games
     .filter((g) => (g.civ1 === civ || g.civ2 === civ) && g.civ1 !== g.civ2)
@@ -121,6 +122,7 @@ function Games({ map, civ }) {
         <b>{civ} on {map.name}</b>
         <label><input type="checkbox" checked={vodOnly} onChange={(e) => setVodOnly(e.target.checked)} /> With VOD only</label>
       </div>
+      <PatchNotes list={civPatches(patches, civ)} compact />
       <table>
         <tbody>
           {list.map((g, i) => (
@@ -132,6 +134,7 @@ function Games({ map, civ }) {
               <td className="l civ"><img src={icon(g.oppCiv)} alt="" />{g.oppCiv}</td>
               <td className="l dim">{g.opp}</td>
               <td className="l dim">{g.tournament}</td>
+              <td className="l dim" title="Patch in force on that date">{patchOf(patches, g.date)?.id || 'older'}</td>
               <td>{g.vod_url ? <a href={g.vod_url.split(' ')[0]} target="_blank" rel="noreferrer">Watch ▶</a> : ''}</td>
             </tr>
           ))}

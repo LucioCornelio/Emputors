@@ -7,6 +7,7 @@ import MapPrep from './leat12/MapPrep';
 import CivPool from './leat12/CivPool';
 import CivAnalyzer from './leat12/CivAnalyzer';
 import MapPlan from './leat12/MapPlan';
+import PatchBar from './leat12/PatchBar';
 
 // LEAT 12: Liga Española de AoE2, season 12 (external 1v1 league). Facts from the official Handbook T12.
 const MAPS = [
@@ -61,7 +62,7 @@ export default function Leat12() {
       <h1 className="pt">LEAT 12</h1>
       <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
       <div className="tabs">{TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}</div>
-      {tab === 'info' ? <Info /> : <MembersOnly>{tab === 'pool' ? <CivPool /> : tab === 'civ' ? <CivAnalyzer /> : tab === 'plan' ? <MapPlan /> : <MapPrep />}</MembersOnly>}
+      {tab === 'info' ? <Info /> : <MembersOnly><PatchBar />{tab === 'pool' ? <CivPool /> : tab === 'civ' ? <CivAnalyzer /> : tab === 'plan' ? <MapPlan /> : <MapPrep />}</MembersOnly>}
     </div>
   );
 }

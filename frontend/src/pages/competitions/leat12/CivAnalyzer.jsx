@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useLeat12Data } from './data';
+import { civPatches, patchOf, useLeat12Data } from './data';
+import { PatchNotes } from './PatchBar';
 import { civScore } from './score';
 
 // Civ Analyzer: one civ (or two, head to head) across the 7 LEAT 12 maps, from pro games and ladder data
@@ -60,6 +61,15 @@ export default function CivAnalyzer() {
         <span className="dim">vs</span>
         <CivSelect value={b} onChange={setCivB} civs={civs.filter((c) => c !== a)} allowNone />
         {b && <button className="linkbtn" onClick={() => { setCivA(b); setCivB(a); }}>Swap</button>}
+      </div>
+
+      <div className="ca-patches">
+        {sideCivs.map((c) => (
+          <div key={c} className="dcard">
+            <h3><img src={icon(c)} alt="" /> {c}: balance changes in the last year</h3>
+            {civPatches(db.patches, c).length ? <PatchNotes list={civPatches(db.patches, c)} /> : <p className="dim small">No changes since December 2025.</p>}
+          </div>
+        ))}
       </div>
 
       <h3 className="ca-h">By map</h3>
@@ -134,6 +144,7 @@ export default function CivAnalyzer() {
                       {!b && <td className="l civ"><img src={icon(g.oppCiv)} alt="" />{g.oppCiv}</td>}
                       <td className="l dim">{g.opp}</td>
                       <td className="l dim">{g.tournament}</td>
+                      <td className="l dim" title="Patch in force on that date">{patchOf(db.patches, g.date)?.id || 'older'}</td>
                       <td>{g.vod_url ? <a href={g.vod_url.split(' ')[0]} target="_blank" rel="noreferrer">Watch ▶</a> : ''}</td>
                     </tr>
                   ))}

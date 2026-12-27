@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLeat12Data } from './data';
+import { patchOf, useLeat12Data } from './data';
 
 // Map Plan (under construction): homework first. A list of pro VODs per map to watch and take notes on;
 // the strategies per map will be rebuilt from those notes. Notes are kept in this browser (localStorage).
@@ -87,7 +87,7 @@ export default function MapPlan() {
                       <div className="hw-line">
                         <img src={icon(g.civ)} alt="" /><b>{g.civ}</b> <span className="dim">({x.record} with pros)</span>
                         <span>{g.player} vs {g.opp} ({g.oppCiv}), <span className={g.won ? 'win' : 'loss'}>{g.won ? 'win' : 'loss'}</span></span>
-                        <span className="dim">{g.date}, {g.tournament}</span>
+                        <span className="dim">{g.date}, {g.tournament}, update {patchOf(db.patches, g.date)?.id || 'older'}</span>
                         <a href={g.url} target="_blank" rel="noreferrer">Watch ▶</a>
                       </div>
                       <textarea placeholder="What did they do?" value={notes[g.key]?.text || ''} onChange={(e) => save(g.key, { text: e.target.value })} rows={2} />

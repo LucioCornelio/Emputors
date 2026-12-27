@@ -59,6 +59,7 @@ for mid, name, start in MAPS:
     out['maps'].append({'id': mid, 'name': name, 'since': start, 'games_count': len(games),
                         'vod_count': sum(g['vod'] == '1' for g in games), 'ladder': info, 'civs': civs,
                         'games': [{k: g[k] for k in ('date', 'tournament', 'p1', 'civ1', 'p2', 'civ2', 'winner', 'vod_url')} for g in games]})
+out['patches'] = json.load(open(os.path.join(HERE, 'patches.json'), encoding='utf-8'))['patches']
 out['built'] = max(g['date'] for m in out['maps'] for g in m['games'])
 json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('wrote', OUT, os.path.getsize(OUT), 'bytes')
