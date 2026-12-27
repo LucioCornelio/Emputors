@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { supabase } from '../../supabaseClient';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './competitions.css';
@@ -6,6 +7,7 @@ import MembersOnly from './MembersOnly';
 import MapPrep from './leat12/MapPrep';
 import CivPool from './leat12/CivPool';
 import CivAnalyzer from './leat12/CivAnalyzer';
+import MapPlan from './leat12/MapPlan';
 
 // LEAT 12: Liga Española de AoE2, season 12 (external 1v1 league). Facts from the official Handbook T12.
 const MAPS = [
@@ -49,7 +51,7 @@ const RULES = [
 ];
 
 // Tabs: Info is public; the prep tools are for clan members (Discord login + clan_roles)
-const TABS = [['info', 'Info'], ['prep', 'Map Prep'], ['pool', 'Civ Pool'], ['civ', 'Civ Analyzer']];
+const TABS = [['info', 'Info'], ['prep', 'Map Prep'], ['pool', 'Civ Pool'], ['civ', 'Civ Analyzer'], ['plan', 'Map Plan']];
 
 export default function Leat12() {
   useCinzel();
@@ -60,9 +62,20 @@ export default function Leat12() {
       <h1 className="pt">LEAT 12</h1>
       <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
       <div className="tabs">{TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}</div>
-      {tab === 'info' ? <Info /> : <MembersOnly>{tab === 'pool' ? <CivPool /> : tab === 'civ' ? <CivAnalyzer /> : <MapPrep />}</MembersOnly>}
+      {tab === 'info' ? <Info /> : <MembersOnly>{tab === 'pool' ? <CivPool /> : tab === 'civ' ? <CivAnalyzer /> : tab === 'plan' ? <MapPlanWithBuilds /> : <MapPrep />}</MembersOnly>}
     </div>
   );
+}
+
+// Build titles come from Supabase (build_orders is readable by everyone)
+function MapPlanWithBuilds() {
+  const [titles, setTitles] = useState({});
+  useEffect(() => {
+    supabase.from('build_orders').select('id,title').then(({ data }) => {
+      if (data) setTitles(Object.fromEntries(data.map((b) => [b.id, b.title])));
+    });
+  }, []);
+  return <MapPlan buildTitles={titles} />;
 }
 
 function Info() {

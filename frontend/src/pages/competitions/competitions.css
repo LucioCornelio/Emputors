@@ -101,3 +101,25 @@
 .smx .ca-two > * { min-width:0; }
 .smx .cana .ca-games .mp-games { overflow-x:auto; }
 .smx .cana .mprep th.ca-civh, .smx .cana th.ca-civh { text-align:center; }
+
+/* Map Plan */
+.smx .mplan .dcard { margin-bottom:14px; }
+.smx .mplan ul { margin:6px 0 0; padding-left:20px; font-size:13.5px; line-height:1.55; }
+.smx .pl-head { display:flex; gap:16px; align-items:flex-start; }
+.smx .pl-head img { width:180px; flex:none; }
+.smx .pl-head h2 { font-family:Cinzel, serif; color:#fff; margin:0; font-size:22px; display:flex; align-items:center; gap:10px; }
+.smx .mplan .tag { letter-spacing:0; text-transform:none; font-variant:normal; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:10px; border:1px solid; }
+.smx .pl-plans { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.smx .pl-plan { background:#15171d; border:1px solid #262932; border-radius:6px; padding:10px 12px; font-size:13.5px; }
+.smx .pl-plan h4 { margin:0 0 8px; color:var(--gold); font-size:14px; }
+.smx .pl-plan p { margin:8px 0; line-height:1.5; }
+.smx .pl-civs { display:flex; gap:6px; flex-wrap:wrap; }
+.smx .pl-builds a, .smx .pl-vods a { color:var(--gold); }
+.smx .pl-vods { display:flex; flex-direction:column; gap:3px; font-size:12.5px; }
+.smx .pl-vods a { display:flex; align-items:center; gap:6px; }
+.smx .pl-vods img { width:16px; height:16px; }
+.smx .pl-avoid { margin:10px 0 0; font-size:13px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.smx .pl-av { display:inline-flex; align-items:center; gap:5px; color:#fff; font-weight:600; }
+.smx .pl-av img { width:18px; height:18px; }
+.smx .mplan .small { font-size:12.5px; }
+@media (max-width:800px) { .smx .pl-plans { grid-template-columns:1fr; } .smx .pl-head { flex-direction:column; } }
