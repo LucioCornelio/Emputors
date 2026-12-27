@@ -31,3 +31,13 @@ export const underConstruction = (b) => asList(b?.tags).includes(UNDER_CONSTRUCT
 export const GAME_MODES = ['1v1', 'Team Game'];
 export const TEAM_GAME = 'Team Game';
 export const gameMode = (b) => (GAME_MODES.includes(b?.game_mode) ? b.game_mode : '1v1');
+
+// sessionStorage key with the Build Orders list's last filters (query string without '?')
+export const LIST_QUERY_KEY = 'bo-list-query';
+
+// Address of the list with its last filters
+export const listPath = () => {
+  let q = '';
+  try { q = sessionStorage.getItem(LIST_QUERY_KEY) || ''; } catch { /* storage blocked */ }
+  return q ? `/academy/build-orders?${q}` : '/academy/build-orders';
+};
