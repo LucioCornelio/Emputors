@@ -24,7 +24,7 @@ function homework(map, notes) {
   vodGames.forEach((g) => { const u = g.vod_url.split(' ')[0]; urlCount[u] = (urlCount[u] || 0) + 1; });
   const risk = (g) => { const u = g.vod_url.split(' ')[0]; return (isOldTwitch(u, g.date) ? 2 : 0) + (urlCount[u] > 1 ? 1 : 0); };
   const side = (g, civ) => (g.civ1 === civ ? '1' : '2');
-  const pickGames = (civ, won, n) => vodGames
+  const allGames = (civ, won) => vodGames
     .filter((g) => (g.civ1 === civ || g.civ2 === civ) && (g.winner === side(g, civ)) === won)
     .map((g) => {
       const me = side(g, civ); const op = me === '1' ? '2' : '1';
@@ -32,13 +32,23 @@ function homework(map, notes) {
       return { key: `${map.id}|${g.date}|${g['p' + me]}|${g['p' + op]}|${civ}`, date: g.date, civ, player: g['p' + me], oppCiv: g['civ' + op], opp: g['p' + op], tournament: g.tournament, url: u, won, risk: risk(g), oldTwitch: isOldTwitch(u, g.date), shared: urlCount[u] > 1 };
     })
     .filter((g) => (!notes[g.key]?.broken || notes[g.key]?.text) && !(OBSERVATIONS[map.id] || []).some((o) => o.date === g.date && o.player === g.player))
-    .sort((a, b) => a.risk - b.risk || b.date.localeCompare(a.date))
-    .slice(0, n);
+    .sort((a, b) => a.risk - b.risk || b.date.localeCompare(a.date));
+  // Show n games still to watch; watched ones stay on the list, so ticking one brings in the next (optional) VOD
+  const pickGames = (civ, wonList, n) => {
+    const pool = wonList.flatMap((won) => allGames(civ, won));
+    const out = []; let open = 0;
+    for (const g of pool) {
+      if (open >= n) break;
+      out.push({ ...g, extra: out.length >= n });
+      if (!notes[g.key]?.done) open += 1;
+    }
+    return { games: out, more: pool.length > out.length };
+  };
   const study = map.civs.filter((c) => STUDY_TAGS.includes(c.tag) && c.vods > 0).sort((a, b) => b.adj - a.adj).slice(0, MAX_CIVS)
-    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, games: pickGames(c.civ, true, VODS_PER_CIV) }))
+    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, ...pickGames(c.civ, [true, false], VODS_PER_CIV) }))
     .filter((x) => x.games.length);
   const traps = map.civs.filter((c) => c.tag === 'Trap' && c.vods > 0).sort((a, b) => b.picks - a.picks).slice(0, MAX_TRAPS)
-    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, games: pickGames(c.civ, false, 1) }))
+    .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, ...pickGames(c.civ, [false], 1) }))
     .filter((x) => x.games.length);
   return { study, traps };
 }
@@ -71,7 +81,7 @@ export default function MapPlan() {
       <div className="dcard">
         <h3>Map Plan <span className="uc">Under Construction</span></h3>
         <p>The plans per map will be rebuilt from what the pros really did. First, homework: watch these VODs and note what the winner did. {QUESTIONS}</p>
-        <p className="dim small">For each map: the civs that do well there (latest pro wins with VOD) and the traps (one loss, to see why they lose). Notes stay in this browser; use Copy my notes to send them over.</p>
+        <p className="dim small">For each map: the civs that do well there (latest pro wins with VOD, then their losses) and the traps (one loss, to see why they lose). Tick a VOD as watched and the next one for that civ appears, until there are no more. Notes stay in this browser; use Copy my notes to send them over.</p>
         <button className="cbtn" onClick={copyAll}>{copied ? 'Copied' : 'Copy my notes'}</button>
       </div>
       {plans.map(({ map, study, traps }) => {
@@ -100,12 +110,13 @@ export default function MapPlan() {
             {[['Civs that do well', study], ['Traps: why do they lose? (to ban them or punish them)', traps]].map(([title, list]) => list.length > 0 && (
               <div key={title} className="hw-block">
                 <h4>{title}</h4>
-                {list.map((x) => x.games.map((g) => (
+                {list.map((x) => [...x.games.map((g) => (
                   <div key={g.key} className={'hw-item' + (notes[g.key]?.done ? ' done' : '')}>
                     <label className="hw-check"><input type="checkbox" checked={!!notes[g.key]?.done} onChange={(e) => save(g.key, { done: e.target.checked })} /></label>
                     <div className="hw-main">
                       <div className="hw-line">
                         <img src={icon(g.civ)} alt="" /><b>{g.civ}</b> <span className="dim">({x.record} with pros)</span>
+                        {g.extra && <span className="hw-extra">optional</span>}
                         <span>{g.player} vs {g.opp} ({g.oppCiv}), <span className={g.won ? 'win' : 'loss'}>{g.won ? 'win' : 'loss'}</span></span>
                         <span className="dim">{g.date}, {g.tournament}, update {patchOf(db.patches, g.date)?.id || 'older'}</span>
                         <a href={g.url} target="_blank" rel="noreferrer">Watch ▶</a>
@@ -116,7 +127,9 @@ export default function MapPlan() {
                       <textarea placeholder="What did they do?" value={notes[g.key]?.text || ''} onChange={(e) => save(g.key, { text: e.target.value })} rows={2} />
                     </div>
                   </div>
-                )))}
+                )), x.games.every((g) => notes[g.key]?.done) && !x.more && (
+                  <p key={x.civ + '-end'} className="hw-end">No more VODs of {x.civ} on {map.name}.</p>
+                )])}
               </div>
             ))}
           </div>

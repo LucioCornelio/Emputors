@@ -164,3 +164,6 @@
 .smx .obs li { font-size:13.5px; line-height:1.5; padding:4px 0; border-top:1px solid #23262e; }
 .smx .obs li img { width:18px; height:18px; vertical-align:middle; margin-right:6px; }
 .smx .obs-pattern { background:#1b1d24; border-left:3px solid var(--gold); padding:6px 10px; margin:4px 0 6px; }
+
+.mplan .hw-extra { font-size: 11px; color: #9aa4b2; border: 1px solid #3a3f4b; border-radius: 8px; padding: 0 6px; }
+.mplan .hw-end { margin: 6px 0 10px 34px; color: #8a93a0; font-style: italic; font-size: 13px; }
