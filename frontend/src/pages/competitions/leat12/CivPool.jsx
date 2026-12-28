@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useLeat12Data } from './data';
 import { civScore, suggestPool } from './score';
+import { PLANS } from '../../../content/leat12/plans';
 
-// Civ Pool: civ x map heatmap, versatile civs, traps and a suggested pool that covers the 7 maps
+// Civ Pool: Javier's pool (the civs of his plans per map, content/leat12/plans.js) with its gaps,
+// a suggested pool built around it, civ x map heatmap, versatile civs and traps
 const METRICS = [['score', 'Map score'], ['pros', 'Pros (adjusted WR)'], ['ladder', 'Ladder WR']];
 const STRONG = 0.53;
 const icon = (c) => `/civs/${c.toLowerCase()}.png`;
 const short = { 'Fernando de Noronha': 'Noronha', 'Vale da Selva': 'Vale' };
+const MIN_PLANS = 3;
+const scoreColor = (v) => (v == null ? '#a0aab5' : v >= STRONG ? '#6fcf6f' : v < 0.5 ? '#e06666' : '#e0e0e0');
 
 function cellColor(v) {
   if (v == null) return 'transparent';
@@ -42,7 +46,9 @@ export default function CivPool() {
     return { rows };
   }, [db]);
 
-  const sugg = useMemo(() => (db ? suggestPool(db, size, locked) : null), [db, size, locked]);
+  // My pool: every civ in my plans, in order of first appearance
+  const mine = useMemo(() => [...new Set(Object.values(PLANS).flat().map((p) => p.civ))], []);
+  const sugg = useMemo(() => (db ? suggestPool(db, Math.max(size, mine.length), [...mine, ...locked.filter((c) => !mine.includes(c))]) : null), [db, size, locked, mine]);
 
   if (err) return <p className="note">Could not load the data: {err}</p>;
   if (!db || !data) return <p className="note">Loading.</p>;
@@ -56,19 +62,63 @@ export default function CivPool() {
   const versatile = data.rows.filter((r) => r.strong >= 3).slice(0, 10);
   const traps = data.rows.filter((r) => r.traps.length).sort((a, b) => b.traps.length - a.traps.length);
 
+  const sc = (civ, mapId) => sugg.scores[civ]?.[mapId] ?? null;
+  const mapsOf = (civ) => db.maps.filter((m) => (PLANS[m.id] || []).some((p) => p.civ === civ));
+  const single = mine.filter((c) => mapsOf(c).length === 1);
+  const fillers = (m) => {
+    const used = (PLANS[m.id] || []).map((p) => p.civ);
+    const best = (list) => list.filter((c) => !used.includes(c) && (sc(c, m.id) ?? 0) >= 0.5).sort((a, b) => sc(b, m.id) - sc(a, m.id));
+    return { fromPool: best(mine).slice(0, 3), others: best(Object.keys(sugg.scores).filter((c) => !mine.includes(c))).slice(0, 3) };
+  };
+
   return (
     <div className="mprep cpool">
+      <div className="dcard cp-mine">
+        <h3>My pool</h3>
+        <p className="dim small">The civs of my plans per map, main plan first. Each map wants {MIN_PLANS} or more, for bans, snipes or the rival taking the civ. Numbers are the map score; my plans are kept even when the score is low.</p>
+        <div className="cp-chips">
+          {mine.length ? mine.map((c) => <span key={c} className="cp-chip locked"><img src={icon(c)} alt="" />{c} <span className="dim">{mapsOf(c).length} {mapsOf(c).length === 1 ? 'map' : 'maps'}</span></span>) : <span className="dim small">No plans yet.</span>}
+        </div>
+        <table className="cp-cover cp-mine-t">
+          <tbody>
+            {db.maps.map((m) => {
+              const plans = PLANS[m.id] || [];
+              const f = plans.length < MIN_PLANS ? fillers(m) : null;
+              return (
+                <tr key={m.id}>
+                  <td className="l cp-mapname">{m.name} <span className={plans.length >= MIN_PLANS ? 'ok' : 'warn'}>{plans.length} of {MIN_PLANS}</span></td>
+                  <td className="l">
+                    {plans.map((p, i) => (
+                      <span key={p.civ} className="cp-plan" title={p.note || ''}>
+                        <span className="dim">{i + 1}</span><img src={icon(p.civ)} alt="" />{p.civ} <b style={{ color: scoreColor(sc(p.civ, m.id)) }}>{sc(p.civ, m.id) != null ? (sc(p.civ, m.id) * 100).toFixed(0) : ''}</b>
+                      </span>
+                    ))}
+                    {f && (
+                      <span className="cp-gap">
+                        Needs {MIN_PLANS - plans.length} more.
+                        {f.fromPool.length > 0 && <> From my pool: {f.fromPool.map((c) => `${c} ${(sc(c, m.id) * 100).toFixed(0)}`).join(', ')}.</>}
+                        {f.others.length > 0 && <> Others: {f.others.map((c) => `${c} ${(sc(c, m.id) * 100).toFixed(0)}`).join(', ')}.</>}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {single.length > 0 && <p className="dim small">Only on one map so far: {single.join(', ')}.</p>}
+      </div>
       <div className="cp-top">
         <div className="dcard cp-pool">
           <div className="cp-pool-head">
             <h3>Suggested pool</h3>
             <label>Size <select value={size} onChange={(e) => { setSize(Number(e.target.value)); localStorage.setItem('leat12-pool-size', e.target.value); }}>{[5, 6, 7, 8, 9, 10].map((n) => <option key={n}>{n}</option>)}</select></label>
           </div>
-          <p className="dim small">Picked so that every map has three good options (a main plan and two backups, for bans, snipes or the rival taking the civ). Click a civ in the table to lock it into the pool; the rest is filled around it.</p>
+          <p className="dim small">Starts from my pool and adds the civs that best give every map three good options (a main plan and two backups). Click a civ in the table to lock it in too.</p>
           <div className="cp-chips">
             {pool.map((c) => (
-              <span key={c} className={'cp-chip' + (locked.includes(c) ? ' locked' : '')} onClick={() => toggleLock(c)} title={locked.includes(c) ? 'Locked: click to unlock' : 'Click to lock'}>
-                <img src={icon(c)} alt="" />{c}{locked.includes(c) ? ' 🔒' : ''}
+              <span key={c} className={'cp-chip' + (mine.includes(c) || locked.includes(c) ? ' locked' : '')} onClick={() => !mine.includes(c) && toggleLock(c)} title={mine.includes(c) ? 'In my plans' : locked.includes(c) ? 'Locked: click to unlock' : 'Suggested: click to lock'}>
+                <img src={icon(c)} alt="" />{c}{mine.includes(c) ? ' ★' : locked.includes(c) ? ' 🔒' : ''}
               </span>
             ))}
           </div>
@@ -121,7 +171,7 @@ export default function CivPool() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.civ} className={'row click' + (pool.includes(r.civ) ? ' inpool' : '')} onClick={() => toggleLock(r.civ)}>
-                <td className="l civ"><img src={icon(r.civ)} alt="" />{r.civ}{locked.includes(r.civ) ? ' 🔒' : ''}</td>
+                <td className="l civ"><img src={icon(r.civ)} alt="" />{r.civ}{mine.includes(r.civ) ? ' ★' : locked.includes(r.civ) ? ' 🔒' : ''}</td>
                 {r.cells.map((x) => {
                   const v = value(x);
                   const tip = `${r.civ} on ${x.map.name}: ${x.c?.picks || 0} pro picks${x.c?.picks ? ` (${x.c.wins}-${x.c.picks - x.c.wins}, adjusted ${(x.c.adj * 100).toFixed(0)}%)` : ''}${x.c?.ladder_wr != null ? `, ladder ${x.c.ladder_wr.toFixed(1)}% in ${x.c.ladder_games.toLocaleString('en')} games` : ''}${x.c?.tag ? `. ${x.c.tag}` : ''}`;

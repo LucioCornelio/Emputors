@@ -169,3 +169,12 @@
 .mplan .hw-end { margin: 6px 0 10px 34px; color: #8a93a0; font-style: italic; font-size: 13px; }
 .smx.comp { padding-top:14px; }
 .smx.comp .comp-bar { align-items:center; flex-wrap:wrap; }
+.smx .cp-mine { margin-bottom:14px; }
+.smx .cp-mine-t td { vertical-align:middle; }
+.smx .cp-mapname { white-space:nowrap; width:1%; }
+.smx .cp-mapname .ok, .smx .cp-mapname .warn { font-size:11px; margin-left:6px; padding:0 6px; border-radius:8px; border:1px solid; }
+.smx .cp-mapname .ok { color:#6fcf6f; } .smx .cp-mapname .warn { color:#e0a050; }
+.smx .cp-plan { display:inline-flex; align-items:center; gap:5px; margin-right:16px; font-weight:600; color:#fff; font-size:13px; }
+.smx .cp-plan img { width:20px; height:20px; }
+.smx .cp-gap { color:#a0aab5; font-size:12px; }
+.mplan .pl-plans { margin:0; padding-left:22px; } .mplan .pl-plans li { padding:3px 0; } .mplan .pl-plans img { width:20px; height:20px; vertical-align:middle; margin-right:6px; } .mplan .pl-plans a { color:var(--gold); }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { patchOf, useLeat12Data } from './data';
 import { OBSERVATIONS, PATTERNS } from '../../../content/leat12/observations';
+import { PLANS } from '../../../content/leat12/plans';
 
 // Map Plan (under construction): homework first. A list of pro VODs per map to watch and take notes on;
 // the strategies per map will be rebuilt from those notes. Notes are kept in this browser (localStorage).
@@ -44,10 +45,15 @@ function homework(map, notes) {
     }
     return { games: out, more: pool.length > out.length };
   };
-  const study = map.civs.filter((c) => STUDY_TAGS.includes(c.tag) && c.vods > 0).sort((a, b) => b.adj - a.adj).slice(0, MAX_CIVS)
+  // With plans for this map, the homework follows the plan civs; without, the civs that do well
+  const plans = (PLANS[map.id] || []).map((p) => p.civ);
+  const studyCivs = plans.length
+    ? plans.map((civ) => map.civs.find((c) => c.civ === civ)).filter((c) => c && c.vods > 0)
+    : map.civs.filter((c) => STUDY_TAGS.includes(c.tag) && c.vods > 0).sort((a, b) => b.adj - a.adj).slice(0, MAX_CIVS);
+  const study = studyCivs
     .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, ...pickGames(c.civ, [true, false], VODS_PER_CIV) }))
     .filter((x) => x.games.length);
-  const traps = map.civs.filter((c) => c.tag === 'Trap' && c.vods > 0).sort((a, b) => b.picks - a.picks).slice(0, MAX_TRAPS)
+  const traps = map.civs.filter((c) => c.tag === 'Trap' && c.vods > 0 && !plans.includes(c.civ)).sort((a, b) => b.picks - a.picks).slice(0, MAX_TRAPS)
     .map((c) => ({ civ: c.civ, tag: c.tag, record: `${c.wins}-${c.picks - c.wins}`, ...pickGames(c.civ, [false], 1) }))
     .filter((x) => x.games.length);
   return { study, traps };
@@ -96,6 +102,16 @@ export default function MapPlan() {
                 {!all.length && <p className="dim small">No VODs for the strong civs on this map.</p>}
               </div>
             </div>
+            {(PLANS[map.id] || []).length > 0 && (
+              <div className="hw-block obs">
+                <h4>My plans</h4>
+                <ol className="pl-plans">
+                  {PLANS[map.id].map((p) => (
+                    <li key={p.civ}><img src={icon(p.civ)} alt="" /><b>{p.civ}</b>{p.note && <span> {p.note}</span>}{p.build && <> <a href={`/academy/build-orders/${p.build}`}>Build order ▶</a></>}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
             {(OBSERVATIONS[map.id] || []).length > 0 && (
               <div className="hw-block obs">
                 <h4>Seen in the VODs</h4>
@@ -107,7 +123,7 @@ export default function MapPlan() {
                 </ul>
               </div>
             )}
-            {[['Civs that do well', study], ['Traps: why do they lose? (to ban them or punish them)', traps]].map(([title, list]) => list.length > 0 && (
+            {[[(PLANS[map.id] || []).length ? 'VODs of my plan civs' : 'Civs that do well', study], ['Traps: why do they lose? (to ban them or punish them)', traps]].map(([title, list]) => list.length > 0 && (
               <div key={title} className="hw-block">
                 <h4>{title}</h4>
                 {list.map((x) => [...x.games.map((g) => (
