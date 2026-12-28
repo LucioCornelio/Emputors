@@ -62,9 +62,9 @@ export default function CivPool() {
         <div className="dcard cp-pool">
           <div className="cp-pool-head">
             <h3>Suggested pool</h3>
-            <label>Size <select value={size} onChange={(e) => { setSize(Number(e.target.value)); localStorage.setItem('leat12-pool-size', e.target.value); }}>{[5, 6, 7, 8].map((n) => <option key={n}>{n}</option>)}</select></label>
+            <label>Size <select value={size} onChange={(e) => { setSize(Number(e.target.value)); localStorage.setItem('leat12-pool-size', e.target.value); }}>{[5, 6, 7, 8, 9, 10].map((n) => <option key={n}>{n}</option>)}</select></label>
           </div>
-          <p className="dim small">Picked so that every map has two good options (two plans). Click a civ in the table to lock it into the pool; the rest is filled around it.</p>
+          <p className="dim small">Picked so that every map has three good options (a main plan and two backups, for bans, snipes or the rival taking the civ). Click a civ in the table to lock it into the pool; the rest is filled around it.</p>
           <div className="cp-chips">
             {pool.map((c) => (
               <span key={c} className={'cp-chip' + (locked.includes(c) ? ' locked' : '')} onClick={() => toggleLock(c)} title={locked.includes(c) ? 'Locked: click to unlock' : 'Click to lock'}>
@@ -75,11 +75,11 @@ export default function CivPool() {
           <table className="cp-cover">
             <tbody>
               {db.maps.map((m) => {
-                const best = pool.map((c) => ({ c, s: sugg.scores[c]?.[m.id] ?? null })).filter((x) => x.s != null).sort((a, b) => b.s - a.s).slice(0, 2);
+                const best = pool.map((c) => ({ c, s: sugg.scores[c]?.[m.id] ?? null })).filter((x) => x.s != null).sort((a, b) => b.s - a.s).slice(0, 3);
                 return (
                   <tr key={m.id}>
                     <td className="l">{m.name}</td>
-                    {[0, 1].map((i) => (
+                    {[0, 1, 2].map((i) => (
                       <td key={i} className="l">{best[i] && <span className="cp-cciv"><img src={icon(best[i].c)} alt="" />{best[i].c} <b style={{ color: best[i].s >= STRONG ? '#6fcf6f' : best[i].s < 0.5 ? '#e06666' : '#e0e0e0' }}>{(best[i].s * 100).toFixed(0)}</b></span>}</td>
                     ))}
                   </tr>

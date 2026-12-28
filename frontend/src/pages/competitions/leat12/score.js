@@ -17,15 +17,16 @@ export function civScore(map, c) {
   return s;
 }
 
-// Greedy pool: each map wants two good options (two plans), so the value of a pool is the sum over maps
-// of its best two civ scores. Locked civs always stay in.
+// Greedy pool: each map wants three good options (main plan + two backups), so the value of a pool is the sum over maps
+// of its best three civ scores (weights 1, 0.9, 0.8). Locked civs always stay in.
 export function suggestPool(db, size, locked = []) {
   const civs = [...new Set(db.maps.flatMap((m) => m.civs.map((c) => c.civ)))];
   const sc = {};
   db.maps.forEach((m) => m.civs.forEach((c) => { (sc[c.civ] ||= {})[m.id] = civScore(m, c) ?? 0.45; }));
   const value = (pool) => db.maps.reduce((tot, m) => {
     const v = pool.map((c) => sc[c]?.[m.id] ?? 0.45).sort((a, b) => b - a);
-    return tot + (v[0] ?? 0.45) + (v[1] ?? 0.45);
+    // three options per map (main plan and two backups for bans, snipes or the rival taking the civ)
+    return tot + (v[0] ?? 0.45) + 0.9 * (v[1] ?? 0.45) + 0.8 * (v[2] ?? 0.45);
   }, 0);
   const pool = locked.filter((c) => civs.includes(c)).slice(0, size);
   while (pool.length < size) {
