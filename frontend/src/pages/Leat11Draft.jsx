@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { io } from 'socket.io-client'
 import { getMapData, getGlobalMeta, analyzeDraft, analyzeCivs } from '../engine'
 import { supabase } from '../supabaseClient'
+import LeagueBadge from './competitions/LeagueBadge';
 
 function Leat11Draft() {
   const mapPool = ["Skukuza", "Fortified Clearing", "Islands", "Coast to Mountain", "Kawasan", "Thames", "Stranded", "Sardis", "Arabia", "Megarandom"].sort()
@@ -1178,7 +1179,8 @@ const getGoodMapsForCiv = (civ) => {
   return (
     <div style={{ backgroundColor: '#161920', color: '#e0e0e0', minHeight: '100vh', padding: '0', fontFamily: 'Segoe UI, sans-serif' }}>
       
-      <div style={{ display: 'flex', borderBottom: '2px solid #2a2d36', backgroundColor: '#1e212b', padding: '0 1rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', borderBottom: '2px solid #2a2d36', backgroundColor: '#1e212b', padding: '4px 1rem 0' }}>
+        <LeagueBadge edition={11} title="LEAT 11: Liga Española de AoE2, season 11 (past edition)" />
         <div onClick={() => setActiveTab('draftAssistant')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'draftAssistant' ? '#ffd700' : '#888', borderBottom: activeTab === 'draftAssistant' ? '3px solid #ffd700' : '3px solid transparent', transition: 'all 0.2s ease-in-out' }}>PA3 Draft Assistant</div>
         <div onClick={() => setActiveTab('mapAnalysis')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'mapAnalysis' ? '#ffd700' : '#888', borderBottom: activeTab === 'mapAnalysis' ? '3px solid #ffd700' : '3px solid transparent', transition: 'all 0.2s ease-in-out' }}>Map Draft Analysis</div>
         <div onClick={() => setActiveTab('globalMeta')} style={{ padding: '10px 15px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', color: activeTab === 'globalMeta' ? '#ffd700' : '#888', borderBottom: activeTab === 'globalMeta' ? '3px solid #ffd700' : '3px solid transparent', transition: 'all 0.2s ease-in-out' }}>Global Meta</div>

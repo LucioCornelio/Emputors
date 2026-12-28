@@ -167,3 +167,5 @@
 
 .mplan .hw-extra { font-size: 11px; color: #9aa4b2; border: 1px solid #3a3f4b; border-radius: 8px; padding: 0 6px; }
 .mplan .hw-end { margin: 6px 0 10px 34px; color: #8a93a0; font-style: italic; font-size: 13px; }
+.smx.comp { padding-top:14px; }
+.smx.comp .comp-bar { align-items:center; flex-wrap:wrap; }

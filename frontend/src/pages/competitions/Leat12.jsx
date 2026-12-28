@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useCinzel } from '../showmatches/common';
 import '../showmatches/showmatches.css';
 import './competitions.css';
+import LeagueBadge from './LeagueBadge';
 import MembersOnly from './MembersOnly';
 import MapPrep from './leat12/MapPrep';
 import CivPool from './leat12/CivPool';
@@ -59,9 +60,10 @@ export default function Leat12() {
   const go = (t) => { setTab(t); const u = new URL(window.location.href); if (t === 'info') u.searchParams.delete('tab'); else u.searchParams.set('tab', t); window.history.replaceState(null, '', u); };
   return (
     <div className="smx comp">
-      <h1 className="pt">LEAT 12</h1>
-      <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
-      <div className="tabs">{TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}</div>
+      <div className="tabs comp-bar">
+        <LeagueBadge edition={12} title="LEAT 12: Liga Española de AoE2, season 12" />
+        {TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => go(id)}>{label}</button>)}
+      </div>
       {tab === 'info' ? <Info /> : <MembersOnly><PatchBar />{tab === 'pool' ? <CivPool /> : tab === 'civ' ? <CivAnalyzer /> : tab === 'plan' ? <MapPlan /> : <MapPrep />}</MembersOnly>}
     </div>
   );
@@ -71,6 +73,7 @@ function Info() {
   return (
     <>
 
+      <p className="sub">Liga Española de AoE2, season 12. External 1v1 league of the Spanish community.</p>
       <h2 className="sec" style={{ marginTop: 0 }}>Key dates</h2>
       <div className="ckv">{DATES.map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}</div>
 
