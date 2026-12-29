@@ -230,12 +230,17 @@ const MAPUCHE_CONFIG = {
       castle: { cost: '50W 55G', time: '34 s', hp: '55', atk: '6 (7 máx.) · +2 vs Cab/Camellos y Arietes', arm: '0/1', rng: '4 (6 máx.)', spd: '1,45' },
       imp: { cost: '43W 47G (Butalmapu)', time: '28 s', hp: '65', atk: '9 máx. · +3 vs Cab/Camellos', arm: '3/6 máx.', rng: '7 máx.', spd: '1,50' },
       key: 'Cada 30 s tiro cargado +2 (+3) atk y -15% vel. durante 10 s (no vs asedio). +3G/baja. Malón 30%.',
+      trap: {
+        title: 'Trampa del tooltip: Bolas PIERDE 0–10 contra CA mejorados',
+        detail: 'Bonus y slow anulan caballería melee, no el DPS a rango 6. A 2.000 rec.: 19 Bolas (1.045 HP, 2,0 s, 90% prec., 11,1 tiros = 20,2 s por CA) contra 20 CA FU (1.400 HP, +34%, 1,8 s, 100% prec., 11 flechas = 18,0 s por Bolas, 1,54 vs 1,45). Quedan ~7/20 CA vivos. Solo antes de Bloodlines + Thumb Ring las Bolas empatan.',
+      },
       si: [
         'Contra caballería y camellos: bonus +2/+3 y slow -15%.',
         'Raidear madera/oro rival mientras su push avanza a 0,6.',
         'Frenar ejércitos para que los Konas los envuelvan.',
       ],
       no: [
+        'Tiroteo directo contra CA mejorados: pierden 0–10 a igualdad de recursos.',
         'Contra Mangonels: 1 de daño (50 tiros) y la carga no se activa vs asedio.',
         'De frente sin pantalla contra 40 Arbalesters (rango 8 vs 7).',
         'Contra Genoese Crossbowmen o Rattan Archers.',
@@ -468,11 +473,11 @@ const MAPUCHE_CONFIG = {
       trap: ['Retrasar la piedra.'],
     },
     {
-      id: 'ca-pure', depth: 1, cat: 'ca', tone: 'sky', label: 'Fase 1: CA solos (min 19–22)',
+      id: 'ca-pure', depth: 1, cat: 'ca', tone: 'sky', label: 'Fase 1: CA solos (min 19–22) · NO Bolas vs CA',
       scenario: ['CA solos o CA + Knights/Light Cav.'],
-      macro: ['5 aldeanos a piedra OBLIGATORIOS (min 19:30–20:00).'],
-      response: ['Elite Skirms (45 HP, +6 de bonus total vs CA) + Bolas (el slow anula el hit-and-run y frena a los Knights) + Ballistics.'],
-      trap: ['Quedarte sin piedra para la Fase 2.'],
+      macro: ['5 aldeanos a piedra OBLIGATORIOS (min 19:30–20:00).', 'Elite Skirms desde Galería y Asentamientos.'],
+      response: ['Elite Skirms (45 HP, 0 oro, +6 de bonus total vs CA, rango 7 vs 6) + Ballistics.', 'Si ya tenías 4–6 Bolas o el rival mezcla Knights/Light Cav: úsalas solo para frenar (-15%) a esa caballería melee o raidar madera/oro.'],
+      trap: ['NO masifiques Bolas para cambiar flechas con CA: con Bloodlines + Thumb Ring pierden 0–10 a igualdad de recursos.', 'Quedarte sin piedra para la Fase 2.'],
     },
     {
       id: 'ca-castle', depth: 1, cat: 'ca', tone: 'emerald', label: 'Fase 2: Mass CA + 3–4 Mangos CON Castillo',
@@ -578,7 +583,8 @@ const MAPUCHE_CONFIG = {
   // PESTAÑA 5: REGLAS STOP Y MATRIZ GLOBAL
   // ==========================================================================
   stopRules: [
-    { title: 'Full Bolas sin tocar la piedra', metric: '5 ald. · min 19:30–20:30', detail: 'Sin Establo ni Redención llegas indefenso al timing de 3–4 Mangonels (min 23:00+).' },
+    { title: 'Bolas en tiroteo directo contra CA mejorados', metric: '19 Bolas vs 20 CA = 0–10', detail: 'El slow no resta DPS a rango 6. Con Bloodlines + Thumb Ring: 1.045 HP, 2,0 s, 90% contra 1.400 HP, 1,8 s, 100%. Contra CA: Elite Skirms (45 HP) → Castillo + Konas.' },
+    { title: 'Castillos sin tocar la piedra frente a rango o asedio', metric: '5 ald. · min 19:30–20:30', detail: 'Sin Establo ni Redención llegas indefenso al timing de 3–4 Mangonels (min 23:00+).' },
     { title: 'Skirms o Slingers de frente vs Mangos + CA', metric: '1 dmg · 8 flechas', detail: 'Caminan a 0,96 y comparten rango 7 con el Mangonel: el Skirm hace 1 de daño y el Slinger muere en 8 flechas de CA.' },
     { title: 'Pikeman contra Xbow + Caballería', metric: 'Skirm 45 HP delante', detail: 'Los Xbow derriten a los Pikemen. Elite Skirms delante y los Bolas detrás como anticaballería.' },
     { title: 'Quedarte en Crossbowmen hacia Imperial', metric: 'Sin TR / Arb / Bracer', detail: 'El Xbow Mapuche caduca a mitad de Castillos: pico de tempo y pivota a Bolas / Konas.' },
@@ -605,7 +611,7 @@ const MAPUCHE_CONFIG = {
     { cat: 'cav', threat: 'Cataphracts', comp: 'Bolas para frenar + Malón o Heavy Scorpions', macro: 'Oro a Taller y Galería', avoid: 'Contar con el bonus anticaballería' },
     { cat: 'arch', threat: 'Crossbowmen → Arbalesters', comp: 'Elite Skirms + 1–2 Mangonels → Elite Konas + Skirms con Malón / Onager', macro: 'Piedra en Early Castle para Konas', avoid: 'Bolas de frente contra 40 Arbalesters' },
     { cat: 'arch', threat: 'Genoese / Rattan Archers', comp: 'Elite Skirms + Onagers / Champi Warriors', macro: 'Galerías de Skirms + Taller', avoid: 'Bolas Riders' },
-    { cat: 'ca', threat: 'CA solos (min 19–22)', comp: 'Elite Skirms + Bolas + Ballistics', macro: '5 ald. a piedra en 19:30–20:00', avoid: 'Retrasar la piedra' },
+    { cat: 'ca', threat: 'CA solos (min 19–22)', comp: 'Elite Skirms 45 HP + Ballistics (Bolas solo para frenar caballería melee o raidar)', macro: '5 ald. a piedra en 19:30–20:00', avoid: 'Masificar Bolas contra CA (0–10)' },
     { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (con Castillo)', comp: 'Spam de Konas + raid lateral de 10–12 Bolas', macro: 'Castillo rango 10 bloquea Mangonels', avoid: 'Parar la producción de Konas' },
     { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (sin Castillo)', comp: 'Raid de Bolas + Champi Warriors en Staggered', macro: 'Piedra del Mercado · Castillo en 2.ª línea', avoid: 'Skirms, Slingers o Bolas de frente' },
     { cat: 'inf', threat: 'Champions / Eagles / Temple Guards / Champi', comp: 'Slingers (0 oro, +4 Inf, Malón) + 8–10 Bolas', macro: 'Galerías de Slingers', avoid: 'Pelear en melee sin slow' },
@@ -636,7 +642,7 @@ const Panel = ({ title, icon: Icon, tone = 'sky', right, className = '', childre
   <section className={`bg-slate-900/90 border border-slate-800 rounded-lg p-2.5 flex flex-col min-h-0 ${className}`}>
     {title && (
       <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
-        <h2 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+        <h2 className="flex items-center gap-1.5 text-[15px] font-bold uppercase tracking-wider text-slate-300">
           {Icon && <Icon className={`w-3.5 h-3.5 ${TONE_STYLES[tone].text}`} />}
           {title}
         </h2>
@@ -650,8 +656,8 @@ const Panel = ({ title, icon: Icon, tone = 'sky', right, className = '', childre
 const Bullets = ({ items, tone }) => (
   <ul className="space-y-1">
     {items.map((t, i) => (
-      <li key={i} className="flex gap-1.5 text-[12px] leading-snug text-slate-200">
-        <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${TONE_STYLES[tone].dot}`} />
+      <li key={i} className="flex gap-1.5 text-[18px] leading-snug text-slate-200">
+        <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${TONE_STYLES[tone].dot}`} />
         <span>{t}</span>
       </li>
     ))}
@@ -664,7 +670,7 @@ const Toggle = ({ options, value, onChange }) => (
       <button
         key={o.id}
         onClick={() => onChange(o.id)}
-        className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${value === o.id ? 'bg-sky-500/20 text-sky-200' : 'text-slate-400 hover:text-slate-200'}`}
+        className={`px-2 py-0.5 rounded text-[13px] font-semibold transition-colors ${value === o.id ? 'bg-sky-500/20 text-sky-200' : 'text-slate-400 hover:text-slate-200'}`}
       >
         {o.label}
       </button>
@@ -676,13 +682,13 @@ const TacticalTooltip = ({ active, payload, unitLabel }) => {
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   return (
-    <div className="bg-slate-950/95 border border-slate-700 rounded-lg px-3 py-2 shadow-xl text-xs max-w-[260px]">
+    <div className="bg-slate-950/95 border border-slate-700 rounded-lg px-3 py-2 shadow-xl text-xs max-w-[340px]">
       <div className="font-bold text-slate-100 flex items-center justify-between gap-2 mb-1">
         <span>{item.unit}</span>
         <span className="tabular-nums font-mono text-sky-300">{item.value} {unitLabel}</span>
       </div>
-      <div className="text-slate-300 text-[11px] leading-snug font-mono">{item.formula}</div>
-      {item.verdict && <div className="mt-1 pt-1 border-t border-slate-800 text-[11px] font-semibold text-emerald-300">{item.verdict}</div>}
+      <div className="text-slate-300 text-[15px] leading-snug font-mono">{item.formula}</div>
+      {item.verdict && <div className="mt-1 pt-1 border-t border-slate-800 text-[15px] font-semibold text-emerald-300">{item.verdict}</div>}
     </div>
   );
 };
@@ -691,12 +697,12 @@ const HBar = ({ data, unitLabel }) => (
   <ResponsiveContainer width="100%" height="100%">
     <BarChart data={data} layout="vertical" margin={{ top: 4, right: 36, bottom: 4, left: 4 }}>
       <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={false} />
-      <XAxis type="number" tick={{ fill: '#64748b', fontSize: 10 }} axisLine={{ stroke: '#334155' }} tickLine={false} />
-      <YAxis type="category" dataKey="unit" width={86} tick={{ fill: '#cbd5e1', fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+      <XAxis type="number" tick={{ fill: '#64748b', fontSize: 13 }} axisLine={{ stroke: '#334155' }} tickLine={false} />
+      <YAxis type="category" dataKey="unit" width={110} tick={{ fill: '#cbd5e1', fontSize: 14, fontWeight: 600 }} axisLine={false} tickLine={false} />
       <Tooltip cursor={{ fill: 'rgba(148,163,184,0.08)' }} content={<TacticalTooltip unitLabel={unitLabel} />} />
-      <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={14}>
+      <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={20}>
         {data.map((d, i) => <Cell key={i} fill={d.color} />)}
-        <LabelList dataKey="value" position="right" style={{ fill: '#e2e8f0', fontSize: 11, fontWeight: 700 }} />
+        <LabelList dataKey="value" position="right" style={{ fill: '#e2e8f0', fontSize: 14, fontWeight: 700 }} />
       </Bar>
     </BarChart>
   </ResponsiveContainer>
@@ -713,8 +719,8 @@ const TabIdentity = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 overflow-y-auto min-h-0">
           {C.blindSpots.map((b) => (
             <div key={b.badge} className={`rounded-md border ${TONE_STYLES[b.tone].border} ${TONE_STYLES[b.tone].bg} p-2`}>
-              <span className={`inline-block px-1.5 py-0.5 rounded border text-[10px] font-bold ${TONE_STYLES[b.tone].badge}`}>{b.badge}</span>
-              <p className="mt-1 text-[12px] leading-snug text-slate-200">{b.detail}</p>
+              <span className={`inline-block px-1.5 py-0.5 rounded border text-[13px] font-bold ${TONE_STYLES[b.tone].badge}`}>{b.badge}</span>
+              <p className="mt-1 text-[18px] leading-snug text-slate-200">{b.detail}</p>
             </div>
           ))}
         </div>
@@ -725,19 +731,19 @@ const TabIdentity = () => {
           <div className="flex items-start gap-2">
             <Zap className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <div className="text-[10px] font-bold tracking-wider text-emerald-400">{C.structuralRule.title}</div>
-              <div className="text-sm font-extrabold text-emerald-200">{C.structuralRule.headline}</div>
-              <p className="text-[12px] text-slate-300 leading-snug mt-0.5">{C.structuralRule.subtext}</p>
+              <div className="text-[13px] font-bold tracking-wider text-emerald-400">{C.structuralRule.title}</div>
+              <div className="text-lg font-extrabold text-emerald-200">{C.structuralRule.headline}</div>
+              <p className="text-[18px] text-slate-300 leading-snug mt-0.5">{C.structuralRule.subtext}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-1.5 mt-2">
             {C.stoneClock.map((s) => (
               <div key={s.tag} className={`rounded-md border ${TONE_STYLES[s.tone].border} bg-slate-950/60 p-2`}>
-                <div className={`flex items-center gap-1 text-[10px] font-bold tracking-wider ${TONE_STYLES[s.tone].text}`}>
+                <div className={`flex items-center gap-1 text-[13px] font-bold tracking-wider ${TONE_STYLES[s.tone].text}`}>
                   <Pickaxe className="w-3 h-3" /> {s.tag}
                 </div>
-                <div className="text-base font-extrabold tabular-nums text-slate-50 leading-tight mt-0.5">{s.value}</div>
-                <div className="text-[11px] text-slate-400 leading-snug">{s.sub}</div>
+                <div className="text-xl font-extrabold tabular-nums text-slate-50 leading-tight mt-0.5">{s.value}</div>
+                <div className="text-[15px] text-slate-400 leading-snug">{s.sub}</div>
               </div>
             ))}
           </div>
@@ -749,11 +755,11 @@ const TabIdentity = () => {
               const Icon = ICONS[e.icon] || Shield;
               return (
                 <div key={e.label} className={`rounded-md border ${TONE_STYLES[e.tone].border} bg-slate-950/60 p-2`}>
-                  <div className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider ${TONE_STYLES[e.tone].text}`}>
+                  <div className={`flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider ${TONE_STYLES[e.tone].text}`}>
                     <Icon className="w-3 h-3" /> {e.label}
                   </div>
-                  <div className="text-[13px] font-bold tabular-nums text-slate-50 mt-0.5">{e.value}</div>
-                  <div className="text-[11px] text-slate-400 leading-snug">{e.detail}</div>
+                  <div className="text-[19px] font-bold tabular-nums text-slate-50 mt-0.5">{e.value}</div>
+                  <div className="text-[15px] text-slate-400 leading-snug">{e.detail}</div>
                 </div>
               );
             })}
@@ -780,8 +786,8 @@ const TabOpenings = () => {
                 onClick={() => setArchId(o.id)}
                 className={`text-left rounded-md border px-2 py-1.5 transition-colors ${on ? `${TONE_STYLES[o.tone].border} ${TONE_STYLES[o.tone].bg}` : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'}`}
               >
-                <div className={`text-[12px] font-bold ${on ? TONE_STYLES[o.tone].text : 'text-slate-200'}`}>{o.label}</div>
-                <div className="text-[10px] text-slate-400 leading-tight">{o.maps}</div>
+                <div className={`text-[18px] font-bold ${on ? TONE_STYLES[o.tone].text : 'text-slate-200'}`}>{o.label}</div>
+                <div className="text-[13px] text-slate-400 leading-tight">{o.maps}</div>
               </button>
             );
           })}
@@ -791,10 +797,10 @@ const TabOpenings = () => {
             <div key={v.code} className={`rounded-md border ${TONE_STYLES[arch.tone].border} bg-slate-950/60 p-2.5`}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <span className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-bold ${TONE_STYLES[arch.tone].badge}`}>{v.code}</span>
-                  <span className="text-[13px] font-bold text-slate-50">{v.name}</span>
+                  <span className={`px-1.5 py-0.5 rounded border text-[13px] font-mono font-bold ${TONE_STYLES[arch.tone].badge}`}>{v.code}</span>
+                  <span className="text-[19px] font-bold text-slate-50">{v.name}</span>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap">{v.pop}</span>
+                <span className="text-[13px] font-mono text-slate-400 whitespace-nowrap">{v.pop}</span>
               </div>
               <div className="grid grid-cols-1 gap-1.5 mt-2">
                 {[
@@ -802,8 +808,8 @@ const TabOpenings = () => {
                   ['Unidades iniciales', v.units, 'amber'],
                   ['Transición a Castillos', v.castle, 'emerald'],
                 ].map(([k, t, tone]) => (
-                  <div key={k} className="text-[12px] leading-snug text-slate-200">
-                    <span className={`text-[10px] font-bold uppercase tracking-wider ${TONE_STYLES[tone].text}`}>{k}: </span>
+                  <div key={k} className="text-[18px] leading-snug text-slate-200">
+                    <span className={`text-[13px] font-bold uppercase tracking-wider ${TONE_STYLES[tone].text}`}>{k}: </span>
                     {t}
                   </div>
                 ))}
@@ -818,12 +824,12 @@ const TabOpenings = () => {
           {C.winConditions.map((w) => (
             <div key={w.code} className={`rounded-md border ${TONE_STYLES[w.tone].border} bg-slate-950/60 p-2 flex flex-col`}>
               <div className="flex items-center gap-1.5">
-                <span className={`px-1.5 py-0.5 rounded border text-[10px] font-mono font-bold ${TONE_STYLES[w.tone].badge}`}>{w.code}</span>
-                <span className="text-[13px] font-bold text-slate-50">{w.title}</span>
+                <span className={`px-1.5 py-0.5 rounded border text-[13px] font-mono font-bold ${TONE_STYLES[w.tone].badge}`}>{w.code}</span>
+                <span className="text-[19px] font-bold text-slate-50">{w.title}</span>
               </div>
-              <div className={`mt-1 text-[11px] font-mono font-semibold ${TONE_STYLES[w.tone].text}`}>{w.formula}</div>
-              <p className="mt-1.5 text-[12px] leading-snug text-slate-200"><span className="text-[10px] font-bold uppercase text-slate-400">Cómo: </span>{w.how}</p>
-              <p className="mt-1 text-[12px] leading-snug text-slate-300"><span className="text-[10px] font-bold uppercase text-slate-400">Por qué: </span>{w.why}</p>
+              <div className={`mt-1 text-[15px] font-mono font-semibold ${TONE_STYLES[w.tone].text}`}>{w.formula}</div>
+              <p className="mt-1.5 text-[18px] leading-snug text-slate-200"><span className="text-[13px] font-bold uppercase text-slate-400">Cómo: </span>{w.how}</p>
+              <p className="mt-1 text-[18px] leading-snug text-slate-300"><span className="text-[13px] font-bold uppercase text-slate-400">Por qué: </span>{w.why}</p>
             </div>
           ))}
         </div>
@@ -861,8 +867,8 @@ const TabArsenal = () => {
                 onClick={() => setUnitId(u.id)}
                 className={`text-left rounded-md border px-2 py-1.5 transition-colors ${on ? `${TONE_STYLES[u.tone].border} ${TONE_STYLES[u.tone].bg}` : 'border-slate-800 bg-slate-900/90 hover:border-slate-700'}`}
               >
-                <div className="text-[12px] font-bold text-slate-50 leading-tight">{u.name}</div>
-                <div className={`text-[10px] ${TONE_STYLES[u.tone].text}`}>{u.building}</div>
+                <div className="text-[18px] font-bold text-slate-50 leading-tight">{u.name}</div>
+                <div className={`text-[13px] ${TONE_STYLES[u.tone].text}`}>{u.building}</div>
               </button>
             );
           })}
@@ -884,14 +890,20 @@ const TabArsenal = () => {
           <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-1.5">
             {chips.map(([k, v]) => (
               <div key={k} className="rounded-md border border-slate-800 bg-slate-950/70 px-2 py-1.5">
-                <div className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{k}</div>
-                <div className="text-[12px] font-bold tabular-nums text-slate-50 leading-snug">{v}</div>
+                <div className="text-[12px] font-bold uppercase tracking-wider text-slate-500">{k}</div>
+                <div className="text-[18px] font-bold tabular-nums text-slate-50 leading-snug">{v}</div>
               </div>
             ))}
           </div>
-          <div className={`mt-2 rounded-md border ${TONE_STYLES[unit.tone].border} bg-slate-950/60 px-2 py-1.5 text-[12px] text-slate-200 leading-snug`}>
+          <div className={`mt-2 rounded-md border ${TONE_STYLES[unit.tone].border} bg-slate-950/60 px-2 py-1.5 text-[18px] text-slate-200 leading-snug`}>
             {unit.key}
           </div>
+          {unit.trap && (
+            <div className="mt-1.5 rounded-md border border-rose-500/50 bg-rose-500/10 px-2 py-1.5">
+              <div className="flex items-center gap-1 text-[15px] font-bold text-rose-300"><AlertTriangle className="w-3.5 h-3.5" /> {unit.trap.title}</div>
+              <div className="text-[15px] text-slate-200 leading-snug mt-0.5">{unit.trap.detail}</div>
+            </div>
+          )}
         </Panel>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-0">
@@ -922,11 +934,11 @@ const TabArsenal = () => {
             />
           }
         >
-          <div className="text-[11px] text-slate-400 mb-1 shrink-0">{surv.note}</div>
+          <div className="text-[15px] text-slate-400 mb-1 shrink-0">{surv.note}</div>
           <div className="flex-1 min-h-0"><HBar data={surv.data} unitLabel={surv.unitLabel} /></div>
         </Panel>
         <Panel title="Eficiencia anti-Mangonel" icon={Target} tone="amber" className="flex-1 min-h-[200px]">
-          <div className="text-[11px] text-slate-400 mb-1 shrink-0">{C.charts.antiMangonel.note}</div>
+          <div className="text-[15px] text-slate-400 mb-1 shrink-0">{C.charts.antiMangonel.note}</div>
           <div className="flex-1 min-h-0"><HBar data={C.charts.antiMangonel.data} unitLabel={C.charts.antiMangonel.unitLabel} /></div>
         </Panel>
       </div>
@@ -958,7 +970,7 @@ const TabTree = () => {
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
-              className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${filter === f.id ? 'border-sky-500/50 bg-sky-500/15 text-sky-200' : 'border-slate-800 text-slate-400 hover:text-slate-200'}`}
+              className={`px-2 py-0.5 rounded border text-[13px] font-semibold ${filter === f.id ? 'border-sky-500/50 bg-sky-500/15 text-sky-200' : 'border-slate-800 text-slate-400 hover:text-slate-200'}`}
             >
               {f.label}
             </button>
@@ -976,7 +988,7 @@ const TabTree = () => {
               >
                 <span className="flex items-center gap-1.5 min-w-0">
                   <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${TONE_STYLES[n.tone].dot}`} />
-                  <span className={`${n.depth ? 'text-[11px]' : 'text-[12px] font-bold'} text-slate-100 leading-snug`}>{n.label}</span>
+                  <span className={`${n.depth ? 'text-[15px]' : 'text-[18px] font-bold'} text-slate-100 leading-snug`}>{n.label}</span>
                 </span>
                 <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${on ? TONE_STYLES[n.tone].text : 'text-slate-600'}`} />
               </button>
@@ -987,12 +999,12 @@ const TabTree = () => {
 
       <div className="lg:col-span-7 flex flex-col gap-2 min-h-0">
         <div className={`shrink-0 rounded-lg border ${TONE_STYLES[node.tone].border} bg-slate-900/90 px-3 py-2`}>
-          <div className="text-sm font-extrabold text-slate-50">{node.label}</div>
+          <div className="text-lg font-extrabold text-slate-50">{node.label}</div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 gap-2 flex-1 min-h-0">
           {cards.map(([title, items, tone, Icon]) => (
             <div key={title} className={`rounded-lg border-t-2 border ${TONE_STYLES[tone].border} bg-slate-900/90 p-2.5 min-h-0 overflow-y-auto`}>
-              <div className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider mb-1.5 ${TONE_STYLES[tone].text}`}>
+              <div className={`flex items-center gap-1.5 text-[15px] font-bold uppercase tracking-wider mb-1.5 ${TONE_STYLES[tone].text}`}>
                 <Icon className="w-3.5 h-3.5" /> {title}
               </div>
               <Bullets items={items} tone={tone} />
@@ -1010,17 +1022,17 @@ const TabStop = () => {
   const rows = useMemo(() => (filter === 'all' ? C.matrix : C.matrix.filter((r) => r.cat === filter)), [filter, C.matrix]);
   return (
     <div className="h-full min-h-0 flex flex-col gap-2 overflow-y-auto lg:overflow-hidden">
-      <Panel title="Las 8 reglas STOP universales" icon={AlertTriangle} tone="rose" className="shrink-0">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5">
+      <Panel title="Las 9 reglas STOP universales" icon={AlertTriangle} tone="rose" className="shrink-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-1.5">
           {C.stopRules.map((r, i) => (
             <div key={r.title} className="rounded-md border border-rose-500/40 bg-rose-500/10 p-2">
               <div className="flex items-start justify-between gap-2">
-                <span className="text-[12px] font-bold text-rose-200 leading-snug">
+                <span className="text-[18px] font-bold text-rose-200 leading-snug">
                   <span className="font-mono text-rose-400">STOP {i + 1} · </span>{r.title}
                 </span>
               </div>
-              <div className="mt-0.5 text-[11px] font-mono font-semibold tabular-nums text-amber-300">{r.metric}</div>
-              <div className="mt-0.5 text-[11px] text-slate-300 leading-snug">{r.detail}</div>
+              <div className="mt-0.5 text-[15px] font-mono font-semibold tabular-nums text-amber-300">{r.metric}</div>
+              <div className="mt-0.5 text-[15px] text-slate-300 leading-snug">{r.detail}</div>
             </div>
           ))}
         </div>
@@ -1036,7 +1048,7 @@ const TabStop = () => {
         <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-left border-collapse">
             <thead className="sticky top-0 bg-slate-900">
-              <tr className="text-[10px] uppercase tracking-wider text-slate-400">
+              <tr className="text-[13px] uppercase tracking-wider text-slate-400">
                 <th className="py-1.5 px-2 border-b border-slate-800">Amenaza / arquetipo rival</th>
                 <th className="py-1.5 px-2 border-b border-slate-800 text-emerald-400">Composición óptima Mapuche</th>
                 <th className="py-1.5 px-2 border-b border-slate-800 text-amber-400">Regla macro / piedra / TCs</th>
@@ -1045,7 +1057,7 @@ const TabStop = () => {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.threat} className="text-[12px] leading-snug hover:bg-slate-800/40">
+                <tr key={r.threat} className="text-[18px] leading-snug hover:bg-slate-800/40">
                   <td className="py-1.5 px-2 border-b border-slate-800/70 font-bold text-slate-50">{r.threat}</td>
                   <td className="py-1.5 px-2 border-b border-slate-800/70 text-emerald-200">{r.comp}</td>
                   <td className="py-1.5 px-2 border-b border-slate-800/70 text-amber-200">{r.macro}</td>
@@ -1088,7 +1100,7 @@ export default function App() {
             <div className="font-extrabold tracking-wide text-sm text-slate-50 truncate">
               {MAPUCHE_CONFIG.meta.civ} · {MAPUCHE_CONFIG.meta.subtitle}
             </div>
-            <div className="text-[10px] text-slate-400 truncate">
+            <div className="text-[13px] text-slate-400 truncate">
               {MAPUCHE_CONFIG.meta.scope} · Teclas <span className="font-mono text-slate-300">[1–5]</span>
             </div>
           </div>
@@ -1101,9 +1113,9 @@ export default function App() {
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-colors ${on ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'}`}
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[15px] xl:text-sm font-semibold whitespace-nowrap transition-colors ${on ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'}`}
               >
-                <span className={`font-mono text-[10px] px-1 rounded ${on ? 'bg-emerald-500/25 text-emerald-200' : 'bg-slate-800 text-slate-500'}`}>{t.id}</span>
+                <span className={`font-mono text-[13px] px-1 rounded ${on ? 'bg-emerald-500/25 text-emerald-200' : 'bg-slate-800 text-slate-500'}`}>{t.id}</span>
                 <Icon className="w-3.5 h-3.5 hidden md:block" />
                 <span className="hidden sm:inline">{t.label}</span>
               </button>
