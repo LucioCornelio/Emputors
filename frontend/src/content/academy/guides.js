@@ -50,9 +50,9 @@ export const GUIDES = [
   {
     id: 'mapuche',
     section: 'sheets',
-    menu: 'Mapuche (Castle Age)',
+    menu: 'Mapuche',
     title: 'Mapuche Tactical Manual',
-    subtitle: 'Mapuche in Castle Age at ~1400 ELO: blind spots, timings, units and matchups.',
+    subtitle: 'Mapuche master manual for any level and map: economy, openings, win conditions, units, decision tree and STOP rules.',
     tabs: [
       { id: 'sheet', label: 'Tactical Sheet', kind: 'sheet', component: lazy(() => import('./sheets/mapuche.tsx')) },
     ],
