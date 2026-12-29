@@ -257,7 +257,7 @@ const MAPUCHE_CONFIG = {
       si: [
         'Romper 3–4 Mangonels escoltados por Mass CA (4 golpes cada uno).',
         'Contra pólvora: Hand Cannoneers, Janissaries, Conquistadors, Organ Guns.',
-        'Contra Huskarls, Ghulams y Eagles de 100 HP en melee.',
+        'Contra Eagles Mayas de 100 HP en melee.',
       ],
       no: [
         'Esperar el Castillo sin plan de piedra a min 19:30.',
@@ -294,10 +294,10 @@ const MAPUCHE_CONFIG = {
         'Contra infantería, Champions y Monk + Siege push (0 oro).',
         'Snipear Trebs, Onagers y BBC en trash war.',
         'Asedio suelto o escoltado por infantería.',
+        'Contra Huskarls y Ghulams: +4 vs infantería, les gana.',
       ],
       no: [
         'Contra CA/Arqueros + varios Mangonels: muere en 8 flechas de CA.',
-        'Contra Huskarls o Ghulams (ignoran el proyectil).',
       ],
     },
     {
@@ -503,9 +503,9 @@ const MAPUCHE_CONFIG = {
     {
       id: 'inf-anti', depth: 1, cat: 'inf', tone: 'rose', label: 'Excepción: Huskarls / Ghulams / Eagles 100 HP',
       scenario: ['Huskarls Godos, Ghulams Indostanos o Eagles Mayas de 100 HP.'],
-      macro: ['Castillo y Konas como producción principal.'],
-      response: ['Kona / Elite Kona (11+4 = 15 melee, hasta +6 por vida perdida, +3G por baja) con Champi o Slingers detrás.'],
-      trap: ['Bolas y Slingers: ignoran casi todo su daño proyectil.'],
+      macro: ['Galerías de Slingers (0 oro) y Castillo para Konas.'],
+      response: ['Huskarls y Ghulams: Slingers (+4 vs infantería) les ganan.', 'Eagles de 100 HP: Kona / Elite Kona (11+4 = 15 melee, hasta +6 por vida perdida, +3G por baja) con Champi o Slingers detrás.'],
+      trap: ['Bolas Riders: ignoran casi todo su daño proyectil.'],
     },
     {
       id: 'inf-monk', depth: 1, cat: 'inf', tone: 'amber', label: 'Monk + Siege Push (Arena Smush / Fast Imp)',
@@ -615,7 +615,7 @@ const MAPUCHE_CONFIG = {
     { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (con Castillo)', comp: 'Spam de Konas + raid lateral de 10–12 Bolas', macro: 'Castillo rango 10 bloquea Mangonels', avoid: 'Parar la producción de Konas' },
     { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (sin Castillo)', comp: 'Raid de Bolas + Champi Warriors en Staggered', macro: 'Piedra del Mercado · Castillo en 2.ª línea', avoid: 'Skirms, Slingers o Bolas de frente' },
     { cat: 'inf', threat: 'Champions / Eagles / Temple Guards / Champi', comp: 'Slingers (0 oro, +4 Inf, Malón) + 8–10 Bolas', macro: 'Galerías de Slingers', avoid: 'Pelear en melee sin slow' },
-    { cat: 'inf', threat: 'Huskarls / Ghulams / Eagles 100 HP', comp: 'Kona / Elite Kona + Champi o Slingers detrás', macro: 'Castillo como producción principal', avoid: 'Bolas y Slingers como núcleo' },
+    { cat: 'inf', threat: 'Huskarls / Ghulams / Eagles 100 HP', comp: 'Slingers (+4 Inf) vs Huskarls/Ghulams · Kona / Elite Kona vs Eagles 100 HP', macro: 'Galerías de Slingers + Castillo', avoid: 'Bolas como núcleo' },
     { cat: 'inf', threat: 'Monk + Siege push', comp: 'Slingers (+4 Monk, +2 resist., +3 asedio) + Atonement', macro: '2–3 Galerías de Slingers', avoid: 'Unidades caras convertibles' },
     { cat: 'gun', threat: 'HC / Janissaries / Conquistadors / Organ Guns', comp: 'Konas / Elite Konas (+5 vs pólvora)', macro: 'Castillo pronto', avoid: 'Jugar como Incas, Muiscas o Tupís' },
     { cat: 'gun', threat: 'Bombard Cannons', comp: 'Flanqueo de Konas u oleadas de Slingers', macro: 'Sin BBC ni Redemption propios', avoid: 'Arriesgar oro de frente' },
