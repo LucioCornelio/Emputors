@@ -7,6 +7,8 @@ import TimingsPanel from './TimingsPanel';
 
 // The manual reader carries react-markdown: load it only when a Markdown tab is opened
 const ManualView = lazy(() => import('./ManualView'));
+// Tactical sheets carry Tailwind and recharts: same, only when a sheet tab is opened
+const SheetView = lazy(() => import('./SheetView'));
 
 const MAX_W = 1320, GUTTER = 24, WIDE_FROM = 1180;
 
@@ -84,6 +86,7 @@ const GuidePage = () => {
 
       {tab.kind === 'timings' && <TimingsPanel />}
       {tab.kind === 'markdown' && <MarkdownTab tab={tab} />}
+      {tab.kind === 'sheet' && <Suspense fallback={<Loading />}><SheetView tab={tab} /></Suspense>}
       </div>
     </div>
   );
