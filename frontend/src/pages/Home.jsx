@@ -1,191 +1,192 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
+import { LORE } from '../content/lore';
+import { ROSTER } from '../content/roster';
+import { TOURNAMENTS } from '../content/tournaments';
+import { SHOW_MATCHES, scoreOf, winnerOf, statusOf, playerRecords, fmtDate, mirrored } from '../content/showmatches';
+import { GUIDES } from '../content/academy/guides';
+import { useCinzel } from './showmatches/common';
+import './showmatches/showmatches.css';
+import './home.css';
 
-const C = {
-  bg: '#121418',
-  card: '#1a1c23',
-  border: '#2a2d36',
-  textMain: '#e0e0e0',
-  textDim: '#a0aab5',
-  gold: '#ffd700',
-  cyan: '#00c8c8',
-  discord: '#5865F2',
-};
+const face = (name) => `/clan/roster/faces/${String(name).toLowerCase()}.webp`;
 
-const s = {
-  container: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '40px 20px',
-    fontFamily: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    minHeight: '80vh',
-    color: C.textMain,
-  },
-  hero: {
-    textAlign: 'center',
-    padding: '60px 20px',
-    background: `radial-gradient(circle, #1a1c23 0%, ${C.bg} 70%)`,
-    borderRadius: '12px',
-    border: `1px solid ${C.border}`,
-    marginBottom: '40px',
-  },
-  heroLogo: {
-    height: '180px',
-    marginBottom: '20px',
-    objectFit: 'contain'
-  },
-  heroSubtitle: {
-    fontSize: '20px',
-    color: C.textDim,
-    margin: '0 0 30px 0',
-    fontWeight: '300',
-  },
-  buttonContainer: {
-    display: 'flex',
-    gap: '15px',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-  },
-  btnGold: {
-    backgroundColor: C.gold,
-    color: '#121418',
-    padding: '12px 24px',
-    borderRadius: '6px',
-    textDecoration: 'none',
-    fontWeight: 'bold',
-    transition: 'filter 0.2s',
-  },
-  btnGhost: {
-    backgroundColor: 'transparent',
-    color: C.gold,
-    border: `1px solid ${C.gold}`,
-    padding: '12px 24px',
-    borderRadius: '6px',
-    textDecoration: 'none',
-    fontWeight: 'bold',
-    transition: 'background 0.2s',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-    gap: '20px',
-  },
-  card: {
-    backgroundColor: C.card,
-    border: `1px solid ${C.border}`,
-    borderRadius: '8px',
-    padding: '25px',
-  },
-  cardTitle: {
-    color: C.cyan,
-    marginTop: 0,
-    marginBottom: '15px',
-    fontSize: '16px',
-    textTransform: 'uppercase',
-    letterSpacing: '1px',
-    borderBottom: `1px solid ${C.border}`,
-    paddingBottom: '10px',
-  },
-  discordBtn: {
-    backgroundColor: C.discord,
-    color: 'white',
-    border: 'none',
-    padding: '10px 20px',
-    borderRadius: '4px',
-    cursor: 'pointer',
-    fontWeight: 'bold',
-    fontSize: '14px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-  }
-};
+// Show match to feature: the next one (live or upcoming) if there is one, else the last one played
+function featuredMatch(now) {
+  const open = SHOW_MATCHES.filter((m) => statusOf(m, now) !== 'finished').sort((a, b) => new Date(a.startAt) - new Date(b.startAt));
+  if (open.length) return open[0];
+  return [...SHOW_MATCHES].filter((m) => winnerOf(m) !== null).sort((a, b) => new Date(b.startAt) - new Date(a.startAt))[0];
+}
 
-const Home = () => {
+// LEAT 12 (external league): dates from the official Handbook T12, same as /competitions/leat-12
+function leatLine(now) {
+  if (now < new Date('2027-01-18T00:00:00+01:00').getTime()) return 'Registration open until 17 Jan 2027. Starts Wednesday 20 Jan 2027.';
+  if (now < new Date('2027-03-24T00:00:00+01:00').getTime()) return 'Season in progress. Group stage until 9 Mar 2027, playoffs until 23 Mar 2027.';
+  return 'Season finished.';
+}
+
+export default function Home() {
+  useCinzel();
   const [user, setUser] = useState(null);
+  const [builds, setBuilds] = useState(null);
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
-    const fetchSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      setUser(session?.user ?? null);
-    };
-
-    fetchSession();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
+    supabase.auth.getSession().then(({ data: { session } }) => setUser(session?.user ?? null));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => setUser(session?.user ?? null));
+    supabase.from('build_orders').select('id', { count: 'exact', head: true }).neq('is_deleted', true)
+      .then(({ count, error }) => { if (!error && count) setBuilds(count); });
     return () => subscription.unsubscribe();
   }, []);
 
-  const handleLogin = async () => {
-    await supabase.auth.signInWithOAuth({ 
-      provider: 'discord',
-      options: { redirectTo: window.location.origin }
-    });
-  };
+  const active = ROSTER.filter((r) => r.active);
+  const played = SHOW_MATCHES.filter((m) => winnerOf(m) !== null);
+  const games = played.reduce((n, m) => n + scoreOf(m)[0] + scoreOf(m)[1], 0);
+  const m = featuredMatch(now);
+  const st = m ? statusOf(m, now) : null;
+  const sc = m ? scoreOf(m) : [0, 0];
+  const w = m ? winnerOf(m) : null;
+  const top = playerRecords()[0];
+  const cups = [...TOURNAMENTS].reverse();
+  const userName = user?.user_metadata?.full_name || user?.user_metadata?.name;
+
+  const stats = [
+    [active.length, 'Active members', '/clan/roster'],
+    [played.length, 'Show matches', '/show-matches'],
+    [games, 'Show match games', '/show-matches'],
+    [TOURNAMENTS.length, 'Internal tournaments', '/tournaments'],
+    ...(builds ? [[builds, 'Build orders', '/academy/build-orders']] : []),
+  ];
 
   return (
-    <div style={s.container}>
-      
-      {/* 1. HERO SECTION */}
-      <div style={s.hero}>
-        <img src="/logo_emputors.webp" alt="Emputors Logo" style={s.heroLogo} />
-        <p style={s.heroSubtitle}>Age of Empires II Official Clan Portal</p>
-        <div style={s.buttonContainer}>
-          <Link to="/tournaments/master-of-puppets" style={s.btnGold}>CURRENT EVENT</Link>
-          <Link to="/academy/build-orders" style={s.btnGhost}>BUILD ACADEMY</Link>
-        </div>
-      </div>
-
-      <div style={s.grid}>
-        
-        {/* 2. DYNAMIC AUTH BLOCK */}
-        <div style={s.card}>
-          <h2 style={s.cardTitle}>👤 Your Profile</h2>
-          {!user ? (
-            <div>
-              <p style={{ color: C.textDim, marginBottom: '20px', lineHeight: '1.5', fontSize: '14px' }}>
-                Log in to save your stats, participate in clan tournaments, and access exclusive tools.
-              </p>
-              <button 
-                onClick={handleLogin} 
-                style={s.discordBtn}
-                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#4752C4'}
-                onMouseLeave={e => e.currentTarget.style.backgroundColor = C.discord}
-              >
-                Log in with Discord
-              </button>
-            </div>
-          ) : (
-            <div>
-              <p style={{ color: C.textMain, fontSize: '15px', marginBottom: '15px' }}>
-                Welcome back, <strong style={{ color: C.gold }}>{user.user_metadata.full_name || user.user_metadata.name}</strong>.
-              </p>
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <Link to="/clan/roster" style={{ ...s.btnGhost, padding: '8px 12px', fontSize: '12px' }}>MY ROSTER</Link>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* 3. ACTIVE TOURNAMENT WIDGET */}
-        <div style={s.card}>
-          <h2 style={s.cardTitle}>🏆 Active Tournament</h2>
-          <div style={{ backgroundColor: '#161920', border: `1px solid ${C.border}`, borderRadius: '6px', padding: '20px', textAlign: 'center' }}>
-            <h3 style={{ color: '#fff', margin: '0 0 5px 0', fontSize: '18px' }}>Master of Puppets</h3>
-            <p style={{ color: C.textDim, fontSize: '13px', margin: '0 0 15px 0' }}>Internal tournament · To be confirmed</p>
-            <Link to="/tournaments/master-of-puppets" style={{ color: C.cyan, textDecoration: 'none', fontSize: '13px', fontWeight: 'bold', borderBottom: `1px dashed ${C.cyan}`, paddingBottom: '2px' }}>
-              View groups and rules →
-            </Link>
+    <div className="smx home">
+      {/* Hero: logo, motto and the red moon */}
+      <section className="h-hero">
+        <div className="h-in">
+          <img src="/logo_emputors.webp" alt="Emputors" className="h-logo" />
+          <div className="h-kick">Age of Empires II clan</div>
+          <h1 className="cz h-motto">{LORE.motto}</h1>
+          <p className="h-short">{LORE.short}</p>
+          {userName && <p className="h-hi">Welcome back, <b>{userName}</b>.</p>}
+          <div className="btns h-btns">
+            <Link to="/clan/roster" className="btn gold">Meet the clan</Link>
+            <Link to="/academy/build-orders" className="btn ghost">Build Orders</Link>
+            <Link to="/clan/about" className="h-link">Read the lore ›</Link>
           </div>
         </div>
+      </section>
 
-      </div>
+      {/* Numbers */}
+      <section className="h-stats">
+        {stats.map(([n, label, to]) => (
+          <Link key={label} to={to} className="h-stat"><b className="cz">{n}</b><small>{label}</small></Link>
+        ))}
+      </section>
+
+      {/* What is on: featured show match and competitions */}
+      <section className="h-on">
+        {m && (
+          <Link to={`/show-matches/${m.id}`} className="h-sm" style={{ backgroundImage: `url(${m.banner || '/stream/showmatch/bg.webp'})` }}>
+            <div className="h-sm-top">
+              <span className="sec">{st === 'finished' ? 'Latest show match' : 'Next show match'}</span>
+              {st === 'live' && <span className="badge b-live">Live</span>}
+              {st === 'upcoming' && <span className="badge b-gold">Upcoming</span>}
+            </div>
+            <div className="h-sm-vs">
+              {m.players.map((p, i) => (
+                <div key={p.name} className={`h-sm-p ${w !== null && w !== i ? 'lost' : ''}`}>
+                  <i style={{ backgroundImage: `url(${p.win || face(p.name)})`, transform: p.win && mirrored(p, i) ? 'scaleX(-1)' : 'none' }} />
+                  <b>{p.name}</b>
+                </div>
+              ))}
+              <div className="h-sm-score cz">{st === 'upcoming' ? 'VS' : `${sc[0]} : ${sc[1]}`}</div>
+            </div>
+            <div className="h-sm-meta">
+              {fmtDate(m.startAt)} · Bo{m.bestOf} · {m.maps.join(', ')}{m.label ? ` · ${m.label}` : ''}
+              <span className="h-go">Open ›</span>
+            </div>
+          </Link>
+        )}
+
+        <div className="h-comp">
+          <div className="sec">Competitions</div>
+          <Link to="/competitions/leat-12" className="box h-card">
+            <span className="badge b-gold">Active</span>
+            <h3>LEAT 12</h3>
+            <p>Liga Española de AoE2, season 12. External 1v1 league.</p>
+            <small>{leatLine(now)}</small>
+          </Link>
+          <Link to="/tournaments/master-of-puppets" className="box h-card h-mop">
+            <span className="badge b-done">Planned</span>
+            <h3>Master of Puppets</h3>
+            <p>Internal 2v2 tournament: Puppeteer and Puppet, Arabia and Arena.</p>
+            <small>To be confirmed.</small>
+          </Link>
+          {top && (
+            <Link to="/show-matches" className="box h-card h-top">
+              <img src={face(top.name)} alt="" />
+              <div>
+                <small>Best show match win rate</small>
+                <h3>{top.name}</h3>
+                <p>{Math.round(top.rate * 100)}% · {top.w}-{top.l} series · {top.gw}-{top.gl} games</p>
+              </div>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* The clan */}
+      <section className="h-sec">
+        <div className="h-head"><h2 className="cz">The clan</h2><Link to="/clan/roster">Full roster ›</Link></div>
+        <div className="h-faces">
+          {active.map((r) => (
+            <Link key={r.id} to={`/clan/roster/${r.id}`} className="h-face">
+              <img src={face(r.id)} alt={r.name} />
+              <b>{r.name}</b>
+              <small>{r.title}</small>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Champions */}
+      <section className="h-sec">
+        <div className="h-head"><h2 className="cz">Champions</h2><Link to="/tournaments">All tournaments ›</Link></div>
+        <div className="h-cups">
+          {cups.map((t) => {
+            const champ = t.teams?.find((x) => x.id === t.champion);
+            const names = champ ? (champ.players || []).map((p) => p.now || p.name).join(' and ') : '';
+            return (
+              <Link key={t.id} to={`/tournaments/${t.id}`} className="h-cup" style={{ backgroundImage: `url(${t.banner})` }}>
+                <img src={t.cup} alt="" />
+                <div>
+                  <h3>{t.name} {t.edition}</h3>
+                  <p>{t.summary}</p>
+                  {champ && <small>Champion: <b>{champ.name}</b>{champ.players?.length > 1 ? ` (${names})` : ''}</small>}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Academy */}
+      <section className="h-sec">
+        <div className="h-head"><h2 className="cz">Academy</h2><Link to="/academy/build-orders">Build Orders ›</Link></div>
+        <div className="h-acad">
+          <Link to="/academy/build-orders" className="box h-ac main">
+            <h3>Build Orders</h3>
+            <p>{builds ? `${builds} build orders` : 'Build orders'} with step by step timings, filters by strategy and a Game Mode to follow them while playing.</p>
+          </Link>
+          {GUIDES.map((g) => (
+            <Link key={g.id} to={`/academy/guides/${g.id}`} className="box h-ac">
+              <h3>{g.title}</h3>
+              <p>{g.subtitle}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
-};
-
-export default Home;
+}
