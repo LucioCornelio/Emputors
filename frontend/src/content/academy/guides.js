@@ -2,12 +2,13 @@ import { lazy } from 'react';
 
 // Academy guides registry. To add a guide (for example a 1v1 manual):
 // 1. put its Markdown in this folder (kept as written, it is loaded with ?raw),
-// 2. add an entry below. The first tab is the default one. Each tab is either a Markdown manual ('markdown') the 3v3 timings panel ('timings') or a one screen tactical sheet ('sheet', a React file in sheets/).
+// 2. add an entry below, with its section ('guides' for long manuals, 'sheets' for one screen quick sheets). The first tab is the default one. Each tab is either a Markdown manual ('markdown') the 3v3 timings panel ('timings') or a one screen tactical sheet ('sheet', a React file in sheets/).
 // The navbar and the /academy/guides/:guideId page read this list, nothing else needs to change.
 
 export const GUIDES = [
   {
     id: 'team-games',
+    section: 'guides',
     menu: 'Team Games Guide',
     title: 'Team Games Guide',
     subtitle: '3v3 base, with 2v2 and 4v4 notes. Meta 2025-2026.',
@@ -18,6 +19,7 @@ export const GUIDES = [
   },
   {
     id: '1v1',
+    section: 'guides',
     menu: '1v1 Guide',
     title: '1v1 Guide',
     subtitle: 'Individual play from 0 to 1800 ELO: curriculum, training and mentoring.',
@@ -27,6 +29,7 @@ export const GUIDES = [
   },
   {
     id: 'training-1v1',
+    section: 'guides',
     menu: '1v1 Training Guide',
     title: '1v1 Training Guide',
     subtitle: 'Drills and a 2-week plan to turn a strong economy into army (1350 to 1500 ELO).',
@@ -36,7 +39,8 @@ export const GUIDES = [
   },
   {
     id: 'skirms-vs-cav-archers',
-    menu: 'Cheat Sheet: Skirms vs CA',
+    section: 'sheets',
+    menu: 'Skirms vs Cav Archers',
     title: 'Cheat Sheet: Elite Skirmishers vs Cavalry Archers',
     subtitle: 'One screen tactical HUD for ~1400 ELO: base plan, numbers, scouting tree and STOP rules.',
     tabs: [
@@ -45,13 +49,32 @@ export const GUIDES = [
   },
   {
     id: 'mapuche',
-    menu: 'Mapuche Tactical Manual',
+    section: 'sheets',
+    menu: 'Mapuche (Castle Age)',
     title: 'Mapuche Tactical Manual',
     subtitle: 'Mapuche in Castle Age at ~1400 ELO: blind spots, timings, units and matchups.',
     tabs: [
       { id: 'sheet', label: 'Tactical Sheet', kind: 'sheet', component: lazy(() => import('./sheets/mapuche.tsx')) },
     ],
   },
+];
+
+// Sections of the Academy, in the order of the menu and the /academy page
+export const SECTIONS = [
+  { id: 'build-orders', title: 'Build Orders', blurb: 'Step by step openings with timings, filters by strategy and a Game Mode to follow them while playing.' },
+  { id: 'guides', title: 'Guides', blurb: 'Long manuals to read and study: how to play team games and 1v1, and how to train.' },
+  { id: 'sheets', title: 'Quick Sheets', blurb: 'One screen tactical cards for a matchup or a civ, made to keep open on a second monitor.' },
+];
+
+export const guidesIn = (section) => GUIDES.filter(g => g.section === section);
+
+// Menu groups (navbar and phone menu): the Academy page, then each section with its links
+export const ACADEMY_MENU = [
+  { title: null, links: [['/academy', 'Academy Overview']] },
+  ...SECTIONS.map(s => ({
+    title: s.title,
+    links: s.id === 'build-orders' ? [['/academy/build-orders', 'All Build Orders']] : guidesIn(s.id).map(g => [`/academy/guides/${g.id}`, g.menu]),
+  })),
 ];
 
 export const guideById = (id) => GUIDES.find(g => g.id === id);

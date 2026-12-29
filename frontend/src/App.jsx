@@ -7,6 +7,7 @@ import BuildOrderDetail from './pages/BuildOrderDetail';
 import Home from './pages/Home';
 import DraftPlanCreator from './pages/admin/DraftPlanCreator';
 import GuidePage from './pages/academy/GuidePage';
+import AcademyHome from './pages/academy/AcademyHome';
 import { useScrollMemory } from './scrollMemory';
 import { RouteTitle } from './pageTitle';
 import Showmatch from './pages/stream/Showmatch';
@@ -59,6 +60,7 @@ function App() {
           <Route path="/tools/leat11" element={<Leat11Draft />} />
           
           {/* Academy routes */}
+          <Route path="/academy" element={<AcademyHome />} />
           <Route path="/academy/build-orders" element={<BuildOrders />} />
           <Route path="/academy/build-orders/:buildId" element={<BuildOrderDetail />} />
           <Route path="/academy/guides/:guideId" element={<GuidePage />} />

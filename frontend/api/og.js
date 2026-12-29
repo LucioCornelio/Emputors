@@ -17,10 +17,13 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 // which a serverless function cannot import): add a line when a guide is added.
 const FIXED = {
   '/': [SITE, DEFAULT_DESC],
+  '/academy': ['Academy', 'Build orders, guides and quick sheets of the Emputors clan.'],
   '/academy/build-orders': ['Build Orders', 'Age of Empires II build orders, step by step, by the Emputors clan.'],
   '/academy/guides/team-games': ['Team Games Guide', '3v3 base, with 2v2 and 4v4 notes. Meta 2025-2026.'],
   '/academy/guides/1v1': ['1v1 Guide', 'Individual play from 0 to 1800 ELO: curriculum, training and mentoring.'],
   '/academy/guides/training-1v1': ['1v1 Training Guide', 'Drills and a 2-week plan to turn a strong economy into army (1350 to 1500 ELO).'],
+  '/academy/guides/skirms-vs-cav-archers': ['Cheat Sheet: Elite Skirmishers vs Cavalry Archers', 'One screen tactical HUD for ~1400 ELO: base plan, numbers, scouting tree and STOP rules.'],
+  '/academy/guides/mapuche': ['Mapuche Tactical Manual', 'Mapuche in Castle Age at ~1400 ELO: blind spots, timings, units and matchups.'],
   '/tournaments': ['Tournaments', 'Emputors internal tournaments and trophy cabinet.'],
   '/tournaments/master-of-puppets': ['Master of Puppets', 'Internal 2v2 tournament (Puppeteer + Puppet). Arabia and Arena.'],
   '/competitions': ['Competitions', 'External tournaments played by Emputors members.'],

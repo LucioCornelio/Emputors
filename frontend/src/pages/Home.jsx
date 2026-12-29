@@ -173,7 +173,7 @@ export default function Home() {
 
       {/* Academy */}
       <section className="h-sec">
-        <div className="h-head"><h2 className="cz">Academy</h2><Link to="/academy/build-orders">Build Orders ›</Link></div>
+        <div className="h-head"><h2 className="cz">Academy</h2><Link to="/academy">All of the Academy ›</Link></div>
         <div className="h-acad">
           <Link to="/academy/build-orders" className="box h-ac main">
             <h3>Build Orders</h3>
