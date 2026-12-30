@@ -84,4 +84,8 @@ export const ROSTER = [
     id: 'lezus', name: 'Lezus', title: 'El Almirante Mediohombre', active: false,
     bio: 'Inspirado en Blas de Lezo, el Mediohombre: tuerto, manco, cojo y sin la menor intención de retirarse.',
   },
+  {
+    id: 'emanuelmugna', name: 'emanuelmugna', title: 'El General de la Junta', active: false,
+    bio: 'Pasó por el clan de puntillas, como quien da un golpe de Estado y se va antes del desfile. Argentino, ingeniero informático y con el mate siempre a mano.',
+  },
 ].map((p) => ({ ...p, ...pics(p.id) }));
