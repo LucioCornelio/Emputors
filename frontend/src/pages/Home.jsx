@@ -3,14 +3,28 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { LORE } from '../content/lore';
 import { ROSTER } from '../content/roster';
-import { TOURNAMENTS } from '../content/tournaments';
-import { SHOW_MATCHES, scoreOf, winnerOf, statusOf, playerRecords, fmtDate, mirrored } from '../content/showmatches';
+import { TOURNAMENTS, DUEL } from '../content/tournaments';
+import { SHOW_MATCHES, scoreOf, winnerOf, statusOf, playerRecords, fmtDate } from '../content/showmatches';
 import { GUIDES } from '../content/academy/guides';
 import { useCinzel } from './showmatches/common';
 import './showmatches/showmatches.css';
 import './home.css';
 
 const face = (name) => `/clan/roster/faces/${String(name).toLowerCase()}.webp`;
+
+// Figure without background (same cut-outs and mirroring as the show match result hero): portraits look left,
+// so the left one is mirrored to look inwards; DUEL flip marks a portrait that already looks right. Loser = defeat cut-out
+function Figure({ player, side, won }) {
+  const id = player.name.toLowerCase();
+  const d = DUEL[id] || {};
+  const flip = won || d.flipLose === undefined ? !!d.flip : d.flipLose;
+  const mirror = side === 0 ? !flip : flip;
+  return (
+    <div className={`h-fig ${side === 0 ? 'l' : 'r'} ${won ? '' : 'lost'}`}>
+      <i style={{ backgroundImage: `url(/clan/roster/cutouts/${id}_${won ? 'win' : 'lose'}.webp)`, transform: mirror ? 'scaleX(-1)' : 'none' }} />
+    </div>
+  );
+}
 
 // Show match to feature: the next one (live or upcoming) if there is one, else the last one played
 function featuredMatch(now) {
@@ -93,14 +107,12 @@ export default function Home() {
               {st === 'live' && <span className="badge b-live">Live</span>}
               {st === 'upcoming' && <span className="badge b-gold">Upcoming</span>}
             </div>
+            {m.players.map((p, i) => <Figure key={p.name} player={p} side={i} won={w === null || w === i} />)}
+            <div className="h-shade" />
             <div className="h-sm-vs">
-              {m.players.map((p, i) => (
-                <div key={p.name} className={`h-sm-p ${w !== null && w !== i ? 'lost' : ''}`}>
-                  <i style={{ backgroundImage: `url(${p.win || face(p.name)})`, transform: p.win && mirrored(p, i) ? 'scaleX(-1)' : 'none' }} />
-                  <b>{p.name}</b>
-                </div>
-              ))}
-              <div className="h-sm-score cz">{st === 'upcoming' ? 'VS' : `${sc[0]} : ${sc[1]}`}</div>
+              <b className={w !== null && w !== 0 ? 'lost' : ''}>{m.players[0].name}</b>
+              <span className="h-sm-score cz">{st === 'upcoming' ? 'VS' : `${sc[0]} : ${sc[1]}`}</span>
+              <b className={w !== null && w !== 1 ? 'lost' : ''}>{m.players[1].name}</b>
             </div>
             <div className="h-sm-meta">
               {fmtDate(m.startAt)} · Bo{m.bestOf} · {m.maps.join(', ')}{m.label ? ` · ${m.label}` : ''}
