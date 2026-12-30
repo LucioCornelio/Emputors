@@ -44,7 +44,8 @@
 .trk-teams { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:20px; }
 .smx .tteam { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; border-top:3px solid var(--gold2); }
 .smx .tteam.wteam { border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,215,0,.35); }
-.tteam .badge { position:absolute; top:12px; right:12px; }
+/* Champion badge on the top border of the card, over the portrait */
+.tteam .badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); z-index:2; white-space:nowrap; }
 .smx .tteam .badge.b-gold { background:linear-gradient(180deg,#ffe27a,#d4a017); color:#1a1205; border-color:#ffe27a; box-shadow:0 2px 10px rgba(255,200,0,.35); }
 .tteam img { width:180px; height:180px; object-fit:contain; border-radius:10px; padding:6px; margin:6px 0 14px; }
 .smx .tteam h2 { font-size:22px; margin:0 0 14px; }
