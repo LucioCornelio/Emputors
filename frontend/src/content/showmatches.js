@@ -138,6 +138,25 @@ export const SHOW_MATCHES = [
     ],
   },
   {
+    id: 'caronte-vs-costalceleste-2021-09-17',
+    startAt: '2021-09-17',
+    players: [
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+      { name: 'CoSTaLCeLeSTe', handle: 'CoSTaLCeLeSTe', win: ROSTER + 'costalceleste_win.webp', lose: ROSTER + 'cutouts/costalceleste_lose.webp', facing: 'right' },
+    ],
+    bestOf: 3,
+    maps: ['Arabia'],
+    rules: ['Best of 3: first to 2 wins takes the match.', 'Arabia on every game.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/a0C5Lzx1SgE',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Vikings', 'Berbers'], winner: 0, duration: '', vodAt: '1:05' },
+      { map: 'Arabia', civs: ['Persians', 'Turks'], winner: 0, duration: '', vodAt: '33:17' },
+    ],
+  },
+  {
     id: 'cave-cup-2023',
     label: 'Cave Cup',
     startAt: '2023-06-21',
