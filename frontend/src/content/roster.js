@@ -88,4 +88,8 @@ export const ROSTER = [
     id: 'emanuelmugna', name: 'emanuelmugna', title: 'El General de la Junta', active: false,
     bio: 'Pasó por el clan de puntillas, como quien da un golpe de Estado y se va antes del desfile. Argentino, ingeniero informático y con el mate siempre a mano.',
   },
+  {
+    id: 'menino', name: 'Menino', title: 'El Menino de la Corte', active: false,
+    bio: 'Paje de palacio con espalda de pilier. Colgó las botas, pero no las gafas rojas ni la permanente morada. Trabaja en el detergente: deja las murallas del rival más blancas que la colada.',
+  },
 ].map((p) => ({ ...p, ...pics(p.id) }));
