@@ -9,12 +9,15 @@ import './showmatches.css';
 const PLANNED = [
   { name: 'Master of Puppets', text: 'Internal 2v2 tournament (Puppeteer + Puppet) · Arabia and Arena · To be confirmed', img: '/fondo_torneo.webp', to: '/tournaments/master-of-puppets', link: 'Groups, rules and matches', badge: 'Planned' },
 ];
+// Cup on the card banner: horizontal position of its centre, chosen so it does not cover the main figure of each banner (same size and baseline on every card)
+const CUP_X = { 'spring-cup-2021': '50%', 'two-headed-dragon-cup-2020': '22%', 'king-of-the-desert-3': '22%' };
 const champName = (t) => t.teams.find((x) => x.id === t.champion)?.name;
 const INTERNAL = [
   ...PLANNED,
   ...[...TOURNAMENTS].reverse().map((t) => ({
     name: `${t.name} ${t.edition}`, text: `${t.summary} · ${t.dates}`, img: t.banner, to: `/tournaments/${t.id}`,
-    link: 'Bracket, teams and videos', badge: 'Finished', champion: champName(t),
+    link: t.solo ? 'Results, players and videos' : 'Bracket, teams and videos', badge: 'Finished', champion: champName(t),
+    cup: t.cup, cupX: CUP_X[t.id] || '50%',
   })),
 ];
 
@@ -71,10 +74,10 @@ export function Tournaments() {
       <div className="grid">
         {INTERNAL.map((t) => (
           <Link className="card" key={t.name} to={t.to}>
-            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className={'badge ' + (t.badge === 'Planned' ? 'b-gold' : 'b-done')}>{t.badge}</span></div>
+            <div className="mini" style={{ backgroundImage: `url(${t.img})` }}><span className={'badge ' + (t.badge === 'Planned' ? 'b-gold' : 'b-done')}>{t.badge}</span>{t.cup && <img className="bcup" src={t.cup} alt="" style={{ left: t.cupX }} />}</div>
             <div className="body">
               <h3>{t.name}</h3><p>{t.text}</p>
-              <div className="res">{t.champion ? <span>Champion: <b>{t.champion}</b></span> : <span />}<span style={{ color: '#ffd700' }}>{t.link}</span></div>
+              <div className="res tr-res">{t.champion ? <span>Champion: <b>{t.champion}</b></span> : <span />}<span style={{ color: '#ffd700' }}>{t.link}</span></div>
             </div>
           </Link>
         ))}
