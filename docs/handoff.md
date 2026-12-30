@@ -92,3 +92,8 @@ Ideas noted by Javier on 13 Nov 2026. Not started: do not implement until he ask
 - First internal tournament of the clan (Oct 2020, 1v1 Arabia, 7 players round robin then play-offs). Named "3" because it ran alongside MembTV's King of the Desert 3.
 - Source: Javier's Drive 02_Tournaments/01_Internal_Tournaments/2020_King_of_the_Desert_3, sheet `z_Old/Resultados` (scores and YouTube links of 21 of 25 matches).
 - 2026-12-25: all 21 VODs filled in (civs, minute of each game, winners of 2-1 games, dates from "Streamed live on"). Data via the optional last argument of `gm()` / `po()` in `content/tournaments.js` (`games: [[seconds, civ a, civ b, winner]]`, null = game not in the video, shown as "Not in the video"). YouTube titles, descriptions (project-files internal-tournaments/2020-king-of-the-desert-3/youtube/lote-*.md) and thumbnails (template script make.py there; Drive Streaming_Materials/Thumbnails) made with Javier. CoSTaLCeLeSTe's portrait looks right, so `DUEL.flip` mirrors it on the right side.
+
+## 2026-12-30: Emputors' Spring Cup 2021 on the web
+- /tournaments/spring-cup-2021: two groups of four (Bo3), semi-finals Bo5, 3rd place and grand final Bo7. Champion LucioCornelio, then Lezus, Caronte, CoSTaLCeLeSTe. Javier: there was no silver cup and no gold cup label.
+- Data in content/tournaments.js (format groups-2-playoffs). Panete IV / antoniosar69 shown as Sarmadillo. Gatherchaos lost his two pending group matches by walkover (Javier's rule). The 3rd place match keeps the voided first game (drush dispute) in part 1.
+- Pending: exact date of most series (YouTube fetches were rate limited); they show "Spring 2021" with a note until filled in.

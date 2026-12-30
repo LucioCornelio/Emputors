@@ -286,3 +286,13 @@
 .lm-top.two { grid-template-columns:170px minmax(0, 1fr); }
 .lm-saved { color:#8fe0a6; font-weight:700; font-size:13px; margin:12px 0 0; }
 .trn img.po-crest { width:40px; height:40px; object-fit:contain; flex:none; }
+
+/* Spring Cup: match in several videos, voided game, non-match videos */
+.smx .parts { display:flex; gap:8px; flex-wrap:wrap; }
+.smx .g.void { opacity:.6; border-style:dashed; }
+.smx .gnote { margin:-4px 0 12px; }
+.trn-vids { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px; }
+.smx .trn-vid { display:flex; flex-direction:column; gap:6px; padding:10px; margin:0; color:#fff; }
+.trn-vid img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
+.trn-vid small { color:var(--dim); }
+.smx .trk-rules + .ytb { display:inline-block; margin-top:6px; }

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams, Navigate, useSearchParams, useLocation } from 'react-router-dom';
 import { usePageTitle } from '../../pageTitle';
 import { reloadKeepsPosition } from '../../scrollMemory';
-import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, leagueTable } from '../../content/tournaments';
+import { teamOf, scoreOf, winnerOf, fmtDate, ytUrl, leagueTable, isGroupMatch } from '../../content/tournaments';
 import useTournament from './useTournament';
 import LogMatch from './LogMatch';
 import { useCinzel } from '../showmatches/common';
@@ -184,55 +184,89 @@ function Finals({ t }) {
   );
 }
 
-function GroupStage({ t }) {
-  const table = t.table || leagueTable(t);
+function GroupTable({ t, table, qualify }) {
   const ids = table.map((r) => r.id);
-  const group = t.matches.filter((m) => m.matchday);
-  const qualify = t.format === 'groups-4-finals' ? ids.length : 4;
+  const group = t.matches.filter(isGroupMatch);
   const find = (x, y) => group.find((m) => (m.a === x && m.b === y) || (m.a === y && m.b === x));
   return (
-    <>
-      <div className="box lg-wrap">
-        <table className="lg-tab xt">
-          <thead>
-            <tr>
-              <th>#</th><th>{t.solo ? 'Player' : 'Team'}</th><th>W-L</th><th>Games</th>{t.points && <th title="1 point per map won, plus 1 per series won">Pts</th>}
-              {ids.map((id) => <th key={id} className="c" title={teamOf(t, id).name}><Face t={t} id={id} size={30} /></th>)}
+    <div className="box lg-wrap">
+      <table className="lg-tab xt">
+        <thead>
+          <tr>
+            <th>#</th><th>{t.solo ? 'Player' : 'Team'}</th><th>W-L</th><th>Games</th>{t.points && <th title="1 point per map won, plus 1 per series won">Pts</th>}
+            {ids.map((id) => <th key={id} className="c" title={teamOf(t, id).name}><Face t={t} id={id} size={30} /></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {table.map((r, i) => (
+            <tr key={r.id} className={i < qualify ? 'q' : ''}>
+              <td className="cz">{i + 1}</td>
+              <td><TeamLink t={t} id={r.id} className="lg-pl"><Face t={t} id={r.id} /><b>{teamOf(t, r.id).name}</b></TeamLink></td>
+              <td><b>{r.w}-{r.l}</b></td>
+              <td>{r.gw}-{r.gl}</td>
+              {t.points && <td className="gold"><b>{r.pts}</b></td>}
+              {ids.map((o) => {
+                if (o === r.id) return <td key={o} className="c self" />;
+                const m = find(r.id, o);
+                if (!m || m.pending) return <td key={o} className="c"><span className="xc p" title="Not played yet">–</span></td>;
+                const s = scoreOf(m);
+                const mine = m.a === r.id ? s.a : s.b, theirs = m.a === r.id ? s.b : s.a;
+                const tip = `${m.matchday ? `Matchday ${m.matchday}` : m.round}${m.walkover ? ' · walkover' : m.vod ? ' · video' : ' · no video'}`;
+                return (
+                  <td key={o} className="c">
+                    <Link to={`/tournaments/${t.id}/${m.id}`} className={'xc ' + (mine > theirs ? 'w' : 'l')} title={tip}>
+                      {mine}-{theirs}{m.vod && <i>▶</i>}
+                    </Link>
+                  </td>
+                );
+              })}
             </tr>
-          </thead>
-          <tbody>
-            {table.map((r, i) => (
-              <tr key={r.id} className={i < qualify ? 'q' : ''}>
-                <td className="cz">{i + 1}</td>
-                <td><TeamLink t={t} id={r.id} className="lg-pl"><Face t={t} id={r.id} /><b>{teamOf(t, r.id).name}</b></TeamLink></td>
-                <td><b>{r.w}-{r.l}</b></td>
-                <td>{r.gw}-{r.gl}</td>
-                {t.points && <td className="gold"><b>{r.pts}</b></td>}
-                {ids.map((o) => {
-                  if (o === r.id) return <td key={o} className="c self" />;
-                  const m = find(r.id, o);
-                  if (!m || m.pending) return <td key={o} className="c"><span className="xc p" title="Not played yet">–</span></td>;
-                  const s = scoreOf(m);
-                  const mine = m.a === r.id ? s.a : s.b, theirs = m.a === r.id ? s.b : s.a;
-                  return (
-                    <td key={o} className="c">
-                      <Link to={`/tournaments/${t.id}/${m.id}`} className={'xc ' + (mine > theirs ? 'w' : 'l')} title={`Matchday ${m.matchday}${m.vod ? ' · video' : ' · no video'}`}>
-                        {mine}-{theirs}{m.vod && <i>▶</i>}
-                      </Link>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function GroupStage({ t }) {
+  if (t.groups) {
+    return (
+      <>
+        {t.groups.map((g) => (
+          <div key={g.name}>
+            <div className="sec">{g.name}</div>
+            <GroupTable t={t} table={leagueTable(t, g)} qualify={2} />
+          </div>
+        ))}
+        <p className="note" style={{ marginTop: 10 }}>Each row is the player's result against the player of each column (green = won). Click a score to open the match; ▶ = with video. The top two of each group go to the semi-finals: the 1st of one group plays the 2nd of the other.</p>
+      </>
+    );
+  }
+  const table = t.table || leagueTable(t);
+  return (
+    <>
+      <GroupTable t={t} table={table} qualify={t.format === 'groups-4-finals' ? table.length : 4} />
       <p className="note" style={{ marginTop: 10 }}>
         {t.format === 'groups-4-finals'
           ? 'Each row is the team\'s result against the team of each column (green = won, – = not played yet). Click a score to open the match; ▶ = with video. 1st and 2nd play the grand final, 3rd and 4th the Duel of Dwarves.'
           : 'Each row is the player\'s result against the player of each column (green = won). Click a score to open the match; ▶ = with video. The top four go to the semi-finals.'}
       </p>
     </>
+  );
+}
+
+// Videos of the tournament that are not matches (draft tutorial, draw)
+function Videos({ t }) {
+  return (
+    <div className="trn-vids">
+      {t.videos.map((v) => (
+        <a key={v.vod} className="box trn-vid" href={ytUrl(v.vod)} target="_blank" rel="noreferrer">
+          <img src={v.img} alt="" />
+          <b>{v.title}</b>
+          <small>▶ YouTube · {v.date}</small>
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -277,6 +311,7 @@ function Rules({ t }) {
       {t.intro && <p style={{ marginTop: 0 }}>{t.intro}</p>}
       <h2>Rules</h2>
       <ul className="trk-rules">{t.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+      {t.ruleVideo && <a className="btn ytb" href={ytUrl(t.ruleVideo.vod)} target="_blank" rel="noreferrer">▶ {t.ruleVideo.label}</a>}
     </div>
   );
   if (!t.poster) return box;
@@ -305,12 +340,13 @@ export default function TournamentPage() {
   const tab = params.get('tab') || first;
   const setTab = (k) => setParams(k === first ? {} : { tab: k }, { replace: true });
   const champ = t.champion && teamOf(t, t.champion);
-  const league = t.format === 'league-7-playoffs' || t.format === 'groups-4-finals';
+  const league = t.format === 'league-7-playoffs' || t.format === 'groups-4-finals' || t.format === 'groups-2-playoffs';
   // Log match: only while the tournament is not finished, for admins and members
   const canLog = t.live && !t.finished && (role === 'admin' || role === 'member');
   const TABS = [
     ...(league ? [['bracket', 'Play-offs'], ['group', 'Group stage']] : [['bracket', 'Bracket']]),
     ['teams', t.solo ? 'Players' : 'Teams'], ['rules', 'Rules'],
+    ...(t.videos ? [['videos', 'Videos']] : []),
     ...(canLog ? [['log', 'Log match']] : []),
   ];
   return (
@@ -350,6 +386,7 @@ export default function TournamentPage() {
       {tab === 'group' && <GroupStage t={t} />}
       {tab === 'teams' && <Teams t={t} />}
       {tab === 'rules' && <Rules t={t} />}
+      {tab === 'videos' && t.videos && <Videos t={t} />}
       {tab === 'log' && canLog && <LogMatch t={t} role={role} nick={nick} reload={reload} />}
     </div>
   );

@@ -79,7 +79,7 @@ export default function MatchPage() {
   const s = scoreOf(m), w = winnerOf(m);
   const bestOf = m.bo || 3;
   // Back to the tab the match belongs to: group stage, play-offs or bracket
-  const back = m.matchday
+  const back = m.matchday || m.group
     ? { to: `/tournaments/${t.id}?tab=group`, label: 'group stage' }
     : { to: `/tournaments/${t.id}${t.live && !t.groupDone ? '?tab=bracket' : ''}`, label: t.format.startsWith('double') ? 'bracket' : 'play-offs' };
   return (
@@ -118,21 +118,32 @@ export default function MatchPage() {
 
       <div className="ghead">
         <div className="sec" style={{ margin: 0 }}>Games</div>
-        {m.vod
-          ? <a className="btn ytb" href={ytUrl(m.vod)} target="_blank" rel="noreferrer">▶ Watch the full video on YouTube</a>
-          : <span className="note" style={{ margin: 0 }}>No video of this match</span>}
+        {m.parts
+          ? <div className="parts">{m.parts.map((v, i) => <a key={v} className="btn ytb" href={ytUrl(v)} target="_blank" rel="noreferrer">▶ Part {i + 1}</a>)}</div>
+          : m.vod
+            ? <a className="btn ytb" href={ytUrl(m.vod)} target="_blank" rel="noreferrer">▶ Watch the full video on YouTube</a>
+            : <span className="note" style={{ margin: 0 }}>No video of this match</span>}
       </div>
       {m.extras?.map((x) => (
         <a key={x.label} className="box gx" href={ytUrl(m.vod, x.t)} target="_blank" rel="noreferrer">▶ {x.label} <small>from {fmtTime(x.t)}</small></a>
       ))}
       {m.games.length === 0 && (
-        <div className="box nogames">{t.live
+        <div className="box nogames">{m.walkover
+          ? `Walkover: ${teamOf(t, w).name} takes the series ${s.a}-${s.b}, ${teamOf(t, w === m.a ? m.b : m.a).name} did not show up.`
+          : t.live
           ? `Walkover: ${teamOf(t, w).name} takes the series ${s.a}-${s.b} without games.`
           : `Game-by-game details not recorded: final score ${s.a}-${s.b}${m.bo ? `, all games on ${t.format === 'league-7-playoffs' ? 'Arabia' : 'the agreed maps'}` : ''}.`}</div>
       )}
-      {m.games.map((g, i) => (
-        <div className="g" key={i}>
-          <div className="map" style={{ backgroundImage: `url(/maps/${g.map}.png)` }}><span>Game {i + 1} · {g.map}</span></div>
+      {m.games.map((g, i) => {
+        // Game number skips the voided games; the video of a game can be another part of the match
+        const n = m.games.slice(0, i + 1).filter((x) => !x.void).length;
+        const vod = g.vod || m.vod;
+        const part = m.parts ? m.parts.indexOf(vod) + 1 : 0;
+        const label = g.void ? 'Voided game' : `Game ${n}`;
+        return (
+        <div key={i}>
+        <div className={'g' + (g.void ? ' void' : '')}>
+          <div className="map" style={{ backgroundImage: `url("/maps/${encodeURI(g.map)}.png")` }}><span>{label} · {g.map}</span></div>
           {Object.keys(g.civs).length ? (
             <>
               <Civs team={A} g={g} coached={m.coached} />
@@ -142,13 +153,16 @@ export default function MatchPage() {
           ) : (
             <div className="nociv">Civs not recorded · Winner<b className="cz"><TeamLink t={t} id={g.winner}>{teamOf(t, g.winner).name}</TeamLink></b></div>
           )}
-          {m.vod && g.t !== null
-            ? <a className="yt" href={ytUrl(m.vod, g.t)} target="_blank" rel="noreferrer">▶ Watch game {i + 1}<small>from {fmtTime(g.t)}</small></a>
+          {vod && g.t !== null
+            ? <a className="yt" href={ytUrl(vod, g.t)} target="_blank" rel="noreferrer">▶ Watch {g.void ? 'the voided game' : `game ${n}`}<small>{part ? `part ${part}, ` : ''}from {fmtTime(g.t)}</small></a>
             : g.insights
               ? <a className="yt ins" href={`https://www.aoe2insights.com/match/${g.insights}/`} target="_blank" rel="noreferrer">AoE2 Insights<small>no video</small></a>
               : <span className="yt off">{m.vod && t.timesPending && !g.novid ? 'Minute not set yet' : 'Not in the video'}</span>}
         </div>
-      ))}
+        {g.note && <p className="note gnote">{g.note}</p>}
+        </div>
+        );
+      })}
       {m.vodNote && <p className="note">{m.vodNote}</p>}
       {m.dateNote && <p className="note">Date: {m.dateNote}.</p>}
 
