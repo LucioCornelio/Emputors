@@ -21,9 +21,9 @@ const SheetView = ({ tab }) => {
           Full screen
         </button>
       </div>
-      <div ref={box} className="tw-sheet" style={{ height: full ? '100vh' : 'max(760px, calc(100vh - 120px))', borderRadius: full ? 0 : '10px', overflow: 'hidden', border: full ? 'none' : `1px solid ${C.border}` }}>
+      <div ref={box} className={full ? 'tw-sheet' : 'tw-sheet tw-page'} style={{ height: full ? '100vh' : undefined, minHeight: full ? undefined : 'max(760px, calc(100vh - 120px))', display: 'flex', flexDirection: 'column', background: '#020617', borderRadius: full ? 0 : '10px', overflow: 'hidden', border: full ? 'none' : `1px solid ${C.border}` }}>
         <Suspense fallback={<div style={{ padding: '40px 0', color: C.textDim, textAlign: 'center' }}>Loading...</div>}>
-          {createElement(tab.component)}
+          <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>{createElement(tab.component)}</div>
         </Suspense>
       </div>
     </div>

@@ -972,7 +972,7 @@ export default function App() {
 
   return (
     <div className="h-full w-full overflow-hidden flex flex-col bg-slate-950 text-slate-100 font-sans select-none">
-      <header className="shrink-0 h-12 px-3 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-2">
+      <header className="shrink-0 px-3 py-1.5 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-7 h-7 rounded-md bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0">
             <Shield className="w-4 h-4 text-emerald-400" />
@@ -986,7 +986,7 @@ export default function App() {
             </div>
           </div>
         </div>
-        <nav className="flex items-center gap-1 overflow-x-auto">
+        <nav className="flex flex-wrap items-center gap-1">
           {MAPUCHE_CONFIG.tabs.map((t) => {
             const Icon = ICONS[t.icon];
             const on = activeTab === t.id;

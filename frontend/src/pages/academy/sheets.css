@@ -13,3 +13,7 @@
 :where(.tw-sheet) button { cursor: pointer; }
 :where(.tw-sheet) :is(svg, img) { display: block; vertical-align: middle; }
 :where(.tw-sheet) :is(ul, ol) { list-style: none; }
+
+/* Inside the page (not full screen) the sheet takes its natural height and the page scrolls,
+   so nothing is cut or gets its own scroll bar when the window is small (e.g. Windows at 125%). */
+.tw-sheet.tw-page [class*="overflow-"] { overflow: visible !important; }
