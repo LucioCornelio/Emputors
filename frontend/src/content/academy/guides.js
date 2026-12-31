@@ -50,7 +50,7 @@ export const GUIDES = [
   {
     id: 'mapuche',
     section: 'sheets',
-    menu: 'Mapuche (1v1 open maps)',
+    menu: 'Mapuche',
     title: 'Mapuche Master Manual',
     subtitle: 'Mapuche in 1v1 on open maps (Arabia): economy, openings, win conditions, units, rival archetypes and STOP rules, plus a timeline decision tree.',
     tabs: [
