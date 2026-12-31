@@ -157,6 +157,42 @@ export const SHOW_MATCHES = [
     ],
   },
   {
+    id: 'costalceleste-vs-lezus-2022-07-08',
+    startAt: '2022-07-08',
+    players: [
+      { name: 'CoSTaLCeLeSTe', handle: 'CoSTaLCeLeSTe', win: ROSTER + 'costalceleste_win.webp', lose: ROSTER + 'cutouts/costalceleste_lose.webp', facing: 'right' },
+      { name: 'Lezus', handle: 'Lezus', win: ROSTER + 'lezus_win.webp', lose: ROSTER + 'cutouts/lezus_lose.webp', facing: 'right' },
+    ],
+    bestOf: 1,
+    maps: ['Arabia'],
+    rules: ['Best of 1: a single game.', 'Arabia.'],
+    casters: [],
+    vod: 'https://www.youtube.com/live/t67-6tB6iYw',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Ethiopians', 'Chinese'], winner: 0, duration: '', vodAt: '' },
+    ],
+  },
+  {
+    id: 'lezus-vs-caronte-2022-07-08',
+    startAt: '2022-07-08',
+    players: [
+      { name: 'Lezus', handle: 'Lezus', win: ROSTER + 'lezus_win.webp', lose: ROSTER + 'cutouts/lezus_lose.webp', facing: 'right' },
+      { name: 'Caronte', handle: 'Caronte', win: IMG + 'caronte_win.webp', lose: IMG + 'caronte_lose.webp', facing: 'left' },
+    ],
+    bestOf: 1,
+    maps: ['Arabia'],
+    rules: ['Best of 1: a single game.', 'Arabia.'],
+    casters: [],
+    vod: 'https://www.youtube.com/watch?v=suEnxD6RkDI',
+    banner: IMG + 'bg.webp',
+    stickers: [],
+    games: [
+      { map: 'Arabia', civs: ['Bulgarians', 'Magyars'], winner: 0, duration: '', vodAt: '' },
+    ],
+  },
+  {
     id: 'cave-cup-2023',
     label: 'Cave Cup',
     startAt: '2023-06-21',
