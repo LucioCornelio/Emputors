@@ -69,10 +69,11 @@ const esp = (id, slot, round, bo, a, b, vod, rows, x = {}) => ({
 
 const KOTD4 = '/tournaments/kotd4/';
 const K4N = { luciocornelio: 'LucioCornelio', lezus: 'Lezus', caronte: 'Caronte', ersabo: 'ErSabo', cayusbonus: 'CayusBonus', menino: 'Menino' };
-// Every game comes from the AoE2 match history (aoe2companion): civs, winner and AoE2 Insights id. Rows: [civ a, civ b, winner 'a' | 'b', insights id]
+// Bracket from Challonge (screenshot in the stream); every game from the AoE2 match history (aoe2companion) and the videos.
+// Rows: [civ a, civ b, winner 'a' | 'b', insights id, second in the video (null or missing = not in it), video part, note]
 const k4 = (id, slot, round, bo, date, a, b, rows, x = {}) => ({
   id, tag: slot === 'GF' ? 'FINAL' : slot, slot, round, bo, date, a, b, vod: null,
-  games: rows.map(([ca, cb, w, ins]) => ({ map: 'Arabia', winner: w === 'a' ? a : b, t: null, civs: { [K4N[a]]: ca, [K4N[b]]: cb }, insights: ins })),
+  games: rows.map(([ca, cb, w, ins, t = null, vod, note]) => ({ map: 'Arabia', winner: w === 'a' ? a : b, t, civs: { [K4N[a]]: ca, [K4N[b]]: cb }, insights: ins, ...(vod ? { vod } : {}), ...(note ? { note } : {}) })),
   ...x,
 });
 export const TOURNAMENTS = [
@@ -293,11 +294,11 @@ export const TOURNAMENTS = [
     champion: 'luciocornelio',
     standings: ['luciocornelio', 'caronte', 'lezus', 'ersabo', 'cayusbonus', 'menino'],
     rules: [
-      'Six players, 1v1, every game on Arabia.',
-      'Double elimination: a player is out after losing two series.',
-      'LucioCornelio and Lezus started in the winners bracket semi-finals.',
-      'Winners bracket: Best of 3. Losers bracket round 3 and final: Best of 5. Grand final: Best of 7.',
-      'The rules of this edition were not kept: this format is rebuilt from the games played between 19 Nov 2021 and 11 Mar 2022.',
+      'Six players, 1v1, every game on Arabia. Bracket on Challonge.',
+      'Seeds: 1 LucioCornelio, 2 Lezus, 3 Caronte, 4 ErSabo, 5 CayusBonus, 6 Menino. Seeds 1 and 2 start in round 2 of the winners bracket.',
+      'Double elimination: a player is out after losing two series. The winner of the losers bracket meets the winner of the winners bracket in the grand final; had the winner of the losers bracket won it, a second grand final would have been played.',
+      'Winners bracket and losers bracket round 1: Best of 3. Losers bracket round 2 and final: Best of 5. Grand final: Best of 7.',
+      'The rules document of this edition was not kept: the lengths of the series come from the games played.',
     ],
     teams: [
       kp('luciocornelio', 'LucioCornelio'),
@@ -308,15 +309,16 @@ export const TOURNAMENTS = [
       kp('menino', 'Menino'),
     ],
     matches: [
-      k4('wb1', 'WB1', 'Winners bracket, round 1', 5, '2021-11-19', 'caronte', 'menino', [['Huns', 'Ethiopians', 'a', '129363194'], ['Mayans', 'Japanese', 'a', '129367540'], ['Franks', 'Berbers', 'a', '129381851']], { vodNote: 'Three games, all won by Caronte. The length of the series is not recorded.' }),
-      k4('wb2', 'WB2', 'Winners bracket, round 1', 3, '2021-11-19', 'ersabo', 'cayusbonus', [['Celts', 'Lithuanians', 'a', '129373629'], ['Mayans', 'Berbers', 'a', '129377456']]),
-      k4('ws2', 'WS2', 'Winners bracket, semi-final', 3, '2021-11-20', 'luciocornelio', 'ersabo', [['Berbers', 'Teutons', 'a', '129382348'], ['Lithuanians', 'Magyars', 'a', '129384346']], { vodNote: 'Played right after ErSabo against CayusBonus. Probably the semi-final: not confirmed.' }),
-      k4('ws1', 'WS1', 'Winners bracket, semi-final', 3, '2021-11-21', 'lezus', 'caronte', [['Magyars', 'Mayans', 'b', '129688412'], ['Berbers', 'Vikings', 'a', '129693325'], ['Malians', 'Lithuanians', 'a', '129722958']]),
-      k4('lb2', 'LB2', 'Losers bracket, round 2', 3, '2021-11-23', 'caronte', 'cayusbonus', [['Aztecs', 'Bulgarians', 'a', '130039391'], ['Japanese', 'Berbers', 'a', '130043414']], { vodNote: 'CayusBonus reached this round without playing: there is no game between Menino and CayusBonus.' }),
+      k4('wb1', 'WB1', 'Winners bracket, round 1', 3, '2021-11-19', 'ersabo', 'cayusbonus', [['Celts', 'Lithuanians', 'a', '129373629', 268], ['Mayans', 'Berbers', 'a', '129377456', 1819]], { vod: 'GPmWBAwZ-Lo' }),
+      k4('wb2', 'WB2', 'Winners bracket, round 1', 3, '2021-11-19', 'caronte', 'menino', [['Huns', 'Ethiopians', 'a', '129363194', 133], ['Mayans', 'Japanese', 'a', '129367540', 1635]], { vod: '4KtFi6SDRFc' }),
+      k4('wr2a', 'WR2', 'Winners bracket, round 2', 3, '2021-11-20', 'luciocornelio', 'ersabo', [['Berbers', 'Teutons', 'a', '129382348'], ['Lithuanians', 'Magyars', 'a', '129384346']]),
+      k4('wr2b', 'WR2', 'Winners bracket, round 2', 3, '2021-11-21', 'lezus', 'caronte', [['Magyars', 'Mayans', 'b', '129688412', 369], ['Berbers', 'Vikings', 'a', '129693325', 2105], ['Malians', 'Lithuanians', 'a', '129722958', 0, 'wYztLzFx3D8']], { vod: 'Y-EbIWOhHxI', parts: ['Y-EbIWOhHxI', 'wYztLzFx3D8'] }),
+      k4('lb1a', 'LB1', 'Losers bracket, round 1', 3, '2021-11-23', 'caronte', 'cayusbonus', [['Aztecs', 'Bulgarians', 'a', '130039391'], ['Japanese', 'Berbers', 'a', '130043414']]),
       k4('wbf', 'WBF', 'Winners bracket final', 3, '2021-11-26', 'luciocornelio', 'lezus', [['Chinese', 'Bulgarians', 'a', '130457915'], ['Tatars', 'Huns', 'b', '130460438'], ['Ethiopians', 'Indians', 'a', '130465731']]),
-      k4('lb3', 'LB3', 'Losers bracket, round 3', 5, '2021-12-13', 'caronte', 'ersabo', [['Mayans', 'Lithuanians', 'a', '133183373'], ['Japanese', 'Spanish', 'a', '133188364'], ['Huns', 'Vikings', 'a', '133191004']]),
-      k4('lbf', 'LBF', 'Losers bracket final', 5, '2022-02-08', 'caronte', 'lezus', [['Japanese', 'Magyars', 'b', '143174988'], ['Persians', 'Malians', 'a', '143180294'], ['Britons', 'Bulgarians', 'a', '143187118'], ['Vikings', 'Berbers', 'a', '143192121']]),
-      k4('final', 'GF', 'Grand final', 7, '2022-03-11', 'luciocornelio', 'caronte', [['Berbers', 'Turks', 'a', '148416390'], ['Tatars', 'Huns', 'a', '148420330'], ['Burmese', 'Aztecs', 'a', '148423233'], ['Indians', 'Mongols', 'a', '148425617']]),
+      k4('lb1b', 'LB1', 'Losers bracket, round 1', 3, '2021-11-26', 'ersabo', 'menino', [], { score: { a: 'W', b: '-' }, walkover: true, woText: 'There is no game between ErSabo and Menino: ErSabo went through to the next round.', dateShort: 'Nov 2021', dateNote: 'not played, ErSabo went through' }),
+      k4('lb2', 'LB2', 'Losers bracket, round 2', 5, '2021-12-13', 'caronte', 'ersabo', [['Mayans', 'Lithuanians', 'a', '133183373'], ['Japanese', 'Spanish', 'a', '133188364'], ['Huns', 'Vikings', 'a', '133191004']]),
+      k4('lbf', 'LBF', 'Losers bracket final', 5, '2022-02-08', 'caronte', 'lezus', [['Japanese', 'Magyars', 'b', '143174988', 0, null, 'Only the end of this game is in the video.'], ['Persians', 'Malians', 'a', '143180294', 289], ['Britons', 'Bulgarians', 'a', '143187118', 2378], ['Vikings', 'Berbers', 'a', '143192121', 4056]], { vod: 'xqHZyO4vNzE' }),
+      k4('final', 'GF', 'Grand final', 7, '2022-03-11', 'luciocornelio', 'caronte', [['Berbers', 'Turks', 'a', '148416390', null], ['Tatars', 'Huns', 'a', '148420330', 113], ['Burmese', 'Aztecs', 'a', '148423233', 1522], ['Indians', 'Mongols', 'a', '148425617', 2320]], { vod: 'XrQ7bxaHjmA', vodNote: 'Game 1 is not in the video, which starts with game 2.' }),
     ],
   },
 ];

@@ -75,36 +75,34 @@ function Bracket({ t }) {
   );
 }
 
-// 6 players: round 1 in the winners bracket for four of them, the other two start in the semi-finals; losers bracket in three rounds and a final
+// 6 players (Challonge): seeds 1 and 2 start in round 2 of the winners bracket; losers bracket of two first-round matches, round 2 and final
 function Bracket6({ t }) {
-  const by = (slot) => t.matches.find((m) => m.slot === slot);
-  const box = (slot, area) => by(slot) && <div style={{ gridArea: area }}><MatchBox t={t} m={by(slot)} /></div>;
+  const by = (id) => t.matches.find((m) => m.id === id);
+  const box = (id, area) => <div style={{ gridArea: area }}><MatchBox t={t} m={by(id)} /></div>;
   return (
     <>
       <div className="trk-scroll">
         <div className="sec">Winners bracket</div>
         <div className="trk6">
-          {box('WB1', '1/1')}
+          {box('wb1', '1/1')}
           <div className="ln" style={{ gridArea: '1/2' }} />
-          {box('WS1', '1/3')}
-          {box('WB2', '3/1')}
+          {box('wr2a', '1/3')}
+          {box('wb2', '3/1')}
           <div className="ln" style={{ gridArea: '3/2' }} />
-          {box('WS2', '3/3')}
+          {box('wr2b', '3/3')}
           <div className="join" style={{ gridArea: '1/4/4/5' }}><b /><i /></div>
-          {box('WBF', '2/5')}
-          <div className="ln gfl" style={{ gridArea: '2/6/3/8' }} />
-          <div className="sec lsec" style={{ gridArea: '4/1/5/8' }}>Losers bracket</div>
-          <div className="bye" style={{ gridArea: '5/1' }}>Round 1 not played: Menino and CayusBonus did not meet</div>
-          <div className="ln" style={{ gridArea: '5/2' }} />
-          {box('LB2', '5/3')}
-          <div className="ln" style={{ gridArea: '5/4' }} />
-          {box('LB3', '5/5')}
-          <div className="ln" style={{ gridArea: '5/6' }} />
-          {box('LBF', '5/7')}
-          <div className="join gf" style={{ gridArea: '2/8/6/9' }}><b /><i /></div>
-          <div className="gfbox" style={{ gridArea: '2/9/6/10' }}>
+          {box('wbf', '2/5')}
+          <div className="sec lsec" style={{ gridArea: '4/1/5/6' }}>Losers bracket</div>
+          {box('lb1a', '5/1')}
+          {box('lb1b', '7/1')}
+          <div className="join" style={{ gridArea: '5/2/8/3' }}><b /><i /></div>
+          {box('lb2', '6/3')}
+          <div className="ln" style={{ gridArea: '6/4' }} />
+          {box('lbf', '6/5')}
+          <div className="join gf" style={{ gridArea: '2/6/7/7' }}><b /><i /></div>
+          <div className="gfbox" style={{ gridArea: '2/7/7/8' }}>
             <div className="sec gold">Grand final</div>
-            <MatchBox t={t} m={by('GF')} final />
+            <MatchBox t={t} m={by('final')} final />
           </div>
         </div>
       </div>

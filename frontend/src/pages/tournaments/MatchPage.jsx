@@ -128,7 +128,7 @@ export default function MatchPage() {
         <a key={x.label} className="box gx" href={ytUrl(m.vod, x.t)} target="_blank" rel="noreferrer">▶ {x.label} <small>from {fmtTime(x.t)}</small></a>
       ))}
       {m.games.length === 0 && (
-        <div className="box nogames">{m.walkover
+        <div className="box nogames">{m.woText ? m.woText : m.walkover
           ? `Walkover: ${teamOf(t, w).name} takes the series ${s.a}-${s.b}, ${teamOf(t, w === m.a ? m.b : m.a).name} did not show up.`
           : t.live
           ? `Walkover: ${teamOf(t, w).name} takes the series ${s.a}-${s.b} without games.`
