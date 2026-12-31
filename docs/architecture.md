@@ -111,7 +111,7 @@ After a game patch: `cd data_builder && python build_eco.py`, review the diff of
 ## Conventions
 
 - All UI text in English. No em dashes, no truncating ellipsis. Exception: Academy guide content (`src/content/academy/`) is the clan's Spanish text, kept untouched at Javier's request; the page chrome around it is English.
-- New Academy guide: add the Markdown to `src/content/academy/` and one entry in `guides.js` with its `section` (`guides` for long manuals, `sheets` for one screen quick sheets; it decides the menu header and the card on `/academy`) (tabs of kind `markdown` or `timings`). A one screen React HUD goes in `src/content/academy/sheets/` as a tab of kind `sheet` (`component: lazy(() => import(...))`).
+- New Academy guide: add the Markdown to `src/content/academy/` and one entry in `guides.js` with its `section` (`guides` for long manuals, `sheets` for one screen quick sheets; it decides the menu header and the card on `/academy`) (tabs of kind `markdown` or `timings`). A one screen React HUD goes in `src/content/academy/sheets/` as a tab of kind `sheet` (`component: lazy(() => import(...))`). A tab can also get its own entry in the menu and on `/academy` with `shortcuts: [{ tab, menu, title, subtitle }]` (opens `?tab=<id>`).
 - Inline styles, colour constants `C` per page.
 - Build: `cd frontend && npx vite build`. Existing lint errors (not blockers): `BuildOrderDetail.jsx` unused `_` and reassignment in `AgeSections`; `ClanWarsVII.jsx` setState in effect.
 - Git: feature branch, preview, then `main` only when Javier says so. Check deployments with `gh api repos/LucioCornelio/Emputors/deployments?sha=<SHA>&environment=Production`.

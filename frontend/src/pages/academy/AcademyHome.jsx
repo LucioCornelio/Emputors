@@ -58,13 +58,21 @@ export default function AcademyHome() {
           <div className="ac-head"><h2 className="cz">{sec.title}</h2></div>
           <p className="ac-blurb">{sec.blurb}</p>
           <div className="ac-grid">
-            {guidesIn(sec.id).map(g => (
+            {guidesIn(sec.id).flatMap(g => [
               <Link key={g.id} to={`/academy/guides/${g.id}`} className={`ac-card ${sec.id}`}>
                 <h3>{g.title}</h3>
                 <p>{g.subtitle}</p>
                 <div className="ac-tabs">{g.tabs.map(t => <span key={t.id}>{t.label}</span>)}</div>
-              </Link>
-            ))}
+              </Link>,
+              // Direct entry to one tab of the guide (shortcuts in guides.js)
+              ...(g.shortcuts || []).map(c => (
+                <Link key={`${g.id}-${c.tab}`} to={`/academy/guides/${g.id}?tab=${c.tab}`} className={`ac-card ${sec.id}`}>
+                  <h3>{c.title}</h3>
+                  <p>{c.subtitle}</p>
+                  <div className="ac-tabs"><span>{g.tabs.find(t => t.id === c.tab)?.label}</span></div>
+                </Link>
+              )),
+            ])}
           </div>
         </section>
       ))}
