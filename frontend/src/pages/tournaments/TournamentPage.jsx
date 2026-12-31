@@ -75,6 +75,44 @@ function Bracket({ t }) {
   );
 }
 
+// 6 players: round 1 in the winners bracket for four of them, the other two start in the semi-finals; losers bracket in three rounds and a final
+function Bracket6({ t }) {
+  const by = (slot) => t.matches.find((m) => m.slot === slot);
+  const box = (slot, area) => by(slot) && <div style={{ gridArea: area }}><MatchBox t={t} m={by(slot)} /></div>;
+  return (
+    <>
+      <div className="trk-scroll">
+        <div className="sec">Winners bracket</div>
+        <div className="trk6">
+          {box('WB1', '1/1')}
+          <div className="ln" style={{ gridArea: '1/2' }} />
+          {box('WS1', '1/3')}
+          {box('WB2', '3/1')}
+          <div className="ln" style={{ gridArea: '3/2' }} />
+          {box('WS2', '3/3')}
+          <div className="join" style={{ gridArea: '1/4/4/5' }}><b /><i /></div>
+          {box('WBF', '2/5')}
+          <div className="ln gfl" style={{ gridArea: '2/6/3/8' }} />
+          <div className="sec lsec" style={{ gridArea: '4/1/5/8' }}>Losers bracket</div>
+          <div className="bye" style={{ gridArea: '5/1' }}>Round 1 not played: Menino and CayusBonus did not meet</div>
+          <div className="ln" style={{ gridArea: '5/2' }} />
+          {box('LB2', '5/3')}
+          <div className="ln" style={{ gridArea: '5/4' }} />
+          {box('LB3', '5/5')}
+          <div className="ln" style={{ gridArea: '5/6' }} />
+          {box('LBF', '5/7')}
+          <div className="join gf" style={{ gridArea: '2/8/6/9' }}><b /><i /></div>
+          <div className="gfbox" style={{ gridArea: '2/9/6/10' }}>
+            <div className="sec gold">Grand final</div>
+            <MatchBox t={t} m={by('GF')} final />
+          </div>
+        </div>
+      </div>
+      <Standings t={t} />
+    </>
+  );
+}
+
 // 1v1 league tournaments: tab Play-offs (semi-finals, final, 3rd place, final standings) and tab Group stage (table and crosstable)
 function Face({ t, id, size }) {
   const team = teamOf(t, id);
@@ -382,7 +420,7 @@ export default function TournamentPage() {
       <div className="tabs">
         {TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
       </div>
-      {tab === 'bracket' && (t.format === 'groups-4-finals' ? <Finals t={t} /> : league ? <Playoffs t={t} /> : <Bracket t={t} />)}
+      {tab === 'bracket' && (t.format === 'groups-4-finals' ? <Finals t={t} /> : league ? <Playoffs t={t} /> : t.format === 'double-elim-6' ? <Bracket6 t={t} /> : <Bracket t={t} />)}
       {tab === 'group' && <GroupStage t={t} />}
       {tab === 'teams' && <Teams t={t} />}
       {tab === 'rules' && <Rules t={t} />}
