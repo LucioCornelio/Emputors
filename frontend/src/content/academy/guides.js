@@ -50,11 +50,12 @@ export const GUIDES = [
   {
     id: 'mapuche',
     section: 'sheets',
-    menu: 'Mapuche',
-    title: 'Mapuche Tactical Manual',
-    subtitle: 'Mapuche master manual for any level and map: economy, openings, win conditions, units, decision tree and STOP rules.',
+    menu: 'Mapuche (1v1 open maps)',
+    title: 'Mapuche Master Manual',
+    subtitle: 'Mapuche in 1v1 on open maps (Arabia): economy, openings, win conditions, units, rival archetypes and STOP rules, plus a timeline decision tree.',
     tabs: [
-      { id: 'sheet', label: 'Tactical Sheet', kind: 'sheet', component: lazy(() => import('./sheets/mapuche.tsx')) },
+      { id: 'sheet', label: 'Master Manual', kind: 'sheet', component: lazy(() => import('./sheets/mapuche.tsx')) },
+      { id: 'tree', label: 'Decision Tree', kind: 'sheet', component: lazy(() => import('./sheets/mapuche-tree.tsx')) },
     ],
   },
 ];

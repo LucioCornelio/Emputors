@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Shield,
   Swords,
@@ -46,16 +47,16 @@ import {
 const MAPUCHE_CONFIG = {
   meta: {
     civ: 'MAPUCHE',
-    subtitle: 'MANUAL MAESTRO AoE2: DE',
-    scope: 'Cualquier nivel · Cualquier mapa',
+    subtitle: 'MANUAL MAESTRO 1v1 · MAPA ABIERTO',
+    scope: 'Estándar Arabia',
   },
 
   tabs: [
     { id: 1, label: 'Identidad y Economía', icon: 'Compass' },
     { id: 2, label: 'Aperturas y Victoria', icon: 'Trophy' },
     { id: 3, label: 'Arsenal y Matemáticas', icon: 'Swords' },
-    { id: 4, label: 'Árbol de Decisiones', icon: 'GitBranch' },
-    { id: 5, label: 'STOP y Matriz', icon: 'AlertTriangle' },
+    { id: 4, label: 'Arquetipos Rivales', icon: 'GitBranch' },
+    { id: 5, label: 'Reglas STOP', icon: 'AlertTriangle' },
   ],
 
   // ==========================================================================
@@ -63,11 +64,11 @@ const MAPUCHE_CONFIG = {
   // ==========================================================================
   blindSpots: [
     { badge: 'SIN ESTABLO', tone: 'rose', detail: 'Sin Scout/Light Cav/Hussar ni Knights. Sin Bloodlines, Husbandry ni Barding (Scale/Chain/Plate).' },
-    { badge: 'SIN REDENCIÓN', tone: 'rose', detail: 'Monjes sin Redemption, Block Printing, Illumination ni Fervor: nunca convierten asedio ni edificios.' },
+    { badge: 'SIN REDENCIÓN', tone: 'rose', detail: 'Monjes sin Redemption, Block Printing, Illumination ni Fervor: nunca convierten asedio ni edificios. Sí: Sanctity, Atonement, Devotion, Faith, Heresy, Theocracy, Herbal Medicine.' },
     { badge: 'SIN SQUIRES', tone: 'amber', detail: 'Sin Squires ni línea de Milicia: Champi a 1,10 y Piquero a 1,0 (un 10% más lentos).' },
-    { badge: 'SIN ARBALESTER / BRACER / THUMB RING', tone: 'amber', detail: 'Tampoco Parthian, CA ni Hand Cannoneer. El Xbow caduca: escala con Elite Bolas, Elite Skirm y Slinger.' },
-    { badge: 'SIN BBC / SIEGE ONAGER / SIEGE RAM', tone: 'amber', detail: 'Sí: Onager, Heavy Scorpion, Capped Ram, Trebuchet, Siege Engineers y Bombard Tower.' },
-    { badge: 'ECO Y MUELLE', tone: 'sky', detail: 'Solo faltan Two-Man Saw y Guilds. Muelle 20/23: sin Dry Dock, Shipwright, Heavy Demo ni Incendiaries.' },
+    { badge: 'SIN ARBALESTER / BRACER / THUMB RING', tone: 'amber', detail: 'Tampoco Parthian, CA ni Hand Cannoneer. El Xbow caduca: escala con Elite Bolas (+1 de rango al subir a Élite), Elite Skirm y Slinger.' },
+    { badge: 'SIN BBC / SIEGE ONAGER / SIEGE RAM', tone: 'amber', detail: 'Sí: Onager, Heavy Scorpion, Capped Ram, Trebuchet, Siege Engineers (+1 rango, +20% a edificios) y Bombard Tower (sin Keep, Fortified Wall ni Heated Shot).' },
+    { badge: 'ECONOMÍA TERRESTRE', tone: 'sky', detail: 'Hand Cart, Heavy Plow, Crop Rotation, Gold/Stone Shaft Mining. Solo faltan Two-Man Saw y Guilds.' },
   ],
 
   structuralRule: {
@@ -85,98 +86,88 @@ const MAPUCHE_CONFIG = {
   ],
 
   engine: [
-    { icon: 'Wheat', label: 'Bayas +25%', value: '937,5F en 6 arbustos', detail: '+187,5F gratis sobre 750F: retrasa ~3 granjas en Feudal (180W) o acelera Fast Castle.', tone: 'emerald' },
-    { icon: 'Home', label: 'Asentamiento', value: '125W · 3x3 · +5 pob.', detail: 'Depósito universal, 40 s. Cuenta como los 2 edificios para Feudal. Ahorra 20 s de aldeano frente a Campamento + Casa.', tone: 'emerald' },
-    { icon: 'Layers', label: 'Trash desde Asentamiento', value: '2,15x / 1,6125x / 1,0x', detail: 'Lancero y Hostigador. Feudal 47,3 s / 55,9 s · Castillos 35,5 s · Imperial 22 s.', tone: 'sky' },
-    { icon: 'Shield', label: 'HP extra', value: '+5 / +10 / +15 HP', detail: 'Infantería, Honderos y Hostigadores en Feudal / Castillos / Imperial.', tone: 'emerald' },
-    { icon: 'Coins', label: 'Botín montado', value: '+3G por baja militar', detail: 'Unidades montadas. No cuenta aldeanos ni edificios.', tone: 'amber' },
-    { icon: 'Eye', label: 'Castillos revelados', value: 'Castillos enemigos visibles', detail: 'En cuanto terminan: sin sorpresas de Castle drop.', tone: 'sky' },
-    { icon: 'Eye', label: 'Bonus de equipo', value: '+2 LoS', detail: 'Líneas de Lancero y Hostigador (Skirm LoS 8→9).', tone: 'sky' },
+    { icon: 'Wheat', label: 'Bayas +25%', value: '937,5F · 23,25 F/min', detail: '6 arbustos (750F base) dan +187,5F gratis: ahorra granjas tempranas y acelera la subida a Castillos.', tone: 'emerald' },
+    { icon: 'Home', label: 'Asentamiento', value: '125W · 3x3 · +5 pob.', detail: '40 s, depósito universal, cuenta como los 2 edificios para Feudal. Ahorra 20 s de aldeano frente a Campamento + Casa.', tone: 'emerald' },
+    { icon: 'Layers', label: 'Trash desde Asentamiento', value: '2,15x / 1,6125x / 1,0x', detail: 'Lancero y Hostigador. Feudal 47,3 s / 55,9 s (dobla Skirms sin 2.ª Galería) · Castillos 35,5 s · Imperial 22 s.', tone: 'sky' },
+    { icon: 'Shield', label: 'HP extra', value: '+5 / +10 / +15 HP', detail: 'Infantería, Honderos y Hostigadores. Castillos: Skirm y Slinger 45 HP, Pike y Champi 65 HP.', tone: 'emerald' },
+    { icon: 'Coins', label: 'Botín montado', value: '+3G por baja militar', detail: 'Unidades montadas. No cuenta aldeanos ni edificios: premia cazar unidades heridas en retirada.', tone: 'amber' },
+    { icon: 'Eye', label: 'Castillos revelados', value: 'Castillos enemigos visibles', detail: 'Al terminar: muestra qué flanco u oro externo quedó sin cobertura para presionar por el lado opuesto.', tone: 'sky' },
+    { icon: 'Eye', label: '+2 LoS', value: 'Lanceros y Hostigadores', detail: 'Skirm LoS 8→9 con Fletching: ves rotaciones de arqueros y asedio 2 casillas antes.', tone: 'sky' },
     { icon: 'Flame', label: 'Malón (UT Castillos)', value: '300F 350G · 40 s', detail: 'Bolas, Slingers y Skirms: 30% de daño perforante. El slow -15% del Bolas afecta a todo lo que atraviesa.', tone: 'emerald' },
-    { icon: 'Coins', label: 'Butalmapu (UT Imperial)', value: '500F 450G · 45 s', detail: '-15% a UUs de Castillo de todo el equipo y a Bolas: Elite Bolas 43W 47G, Elite Kona 55F 34G.', tone: 'emerald' },
+    { icon: 'Coins', label: 'Butalmapu (UT Imperial)', value: '500F 450G · 45 s', detail: '-15% a UUs de Castillo y Bolas: Elite Bolas 43W 47G, Elite Kona 55F 34G.', tone: 'emerald' },
+  ],
+
+  settlementRules: [
+    'Primer Asentamiento en bayas, por la cara plana: 5 recolectores dan 23,25 F/min sin gastar madera en granjas.',
+    'Usa el 3x3 (1.200 HP) como ancla de small-wall: Asentamientos de madera y oro cerrando huecos a Scouts o HdA.',
+    'Asentamientos tardíos en expansiones expuestas: producen Piqueros/Halbs locales contra raids.',
   ],
 
   // ==========================================================================
-  // PESTAÑA 2: APERTURAS Y CONDICIONES DE VICTORIA
+  // PESTAÑA 2: LAS 4 APERTURAS CANÓNICAS Y LAS 3 CONDICIONES DE VICTORIA
   // ==========================================================================
   openings: [
     {
-      id: 'open',
-      label: 'Abiertos',
-      maps: 'Arabia · Atacama · Dry Arabia · Serengeti',
+      id: 'p1',
+      label: 'Plan 1 · Proactivo',
+      maps: 'Champi Runner · 19–20 pop',
       tone: 'amber',
       variants: [
         {
-          code: 'A1',
-          name: 'Galería estándar → Archers o puente a Bolas',
-          pop: '19–20 pop Feudal',
-          execution: '6 ovejas → 3–4 madera (1.er Asentamiento) → jabalíes + 4–5 bayas (2.º Asentamiento). Cuartel durante la subida, Galería al llegar.',
-          units: 'Presión: 2 Galerías de Archers + Fletching. Contra Scouts: 1 Galería + Herrería + 1–2 Spearmen y muros cortos.',
-          castle: 'Pico de Xbow temprano y transición a Bolas o Castillo + Konas (nunca Xbow a Imperial). Contra caballería: 2 Galerías de Bolas + Bodkin.',
-        },
-        {
-          code: 'A2',
-          name: 'Presión Champi Scout / Runner',
-          pop: 'Pre-Mill o Feudal temprano',
-          execution: '1 Asentamiento ya habilita el clic a Feudal: Cuartel en Alta Edad Media y 2–3 Champi Scouts (50F 25G, +2 vs caballería en Dark Age, construyen Outposts).',
-          units: 'Champi Runner al pisar Feudal: 45 HP, 5 atk, 0/2, vel. 1,10. Gana a arqueros tempranos.',
-          castle: 'Forzar muros, castigar arqueros y transicionar a Galería o Fast-ish Castle.',
+          code: 'P1',
+          name: 'Proactiva Champi Runner',
+          pop: 'Iniciativa en generaciones abiertas',
+          execution: '1 Asentamiento ya habilita el clic a Feudal: Cuartel temprano y 2 Champi Scouts (50F 25G, 42 s) mientras subes. En Feudal (09:15) Champi Runner (90F 60G, 40 s) y entras en su oro/bayas a las 09:55 con 3–4 Runners (45 HP, 0/2, 1,10).',
+          units: 'Por defecto sin Herrería temprana ni Scale Mail (ahorras 150W + 100F = 2,5 granjas en min 10:00). Contra Scouts, 1 Spearman (50 HP). 1–2 Outposts con los Champi.',
+          castle: 'Corta en 4–5 Runners y transiciona. Scale Mail solo si el oro del Archer es inamurallable y alargas Feudal a 7–8 Runners.',
         },
       ],
     },
     {
-      id: 'semi',
-      label: 'Semi-cerrados',
-      maps: 'Hideout · Crownwood · Fortified Clearing · Lombardía',
+      id: 'p2',
+      label: 'Plan 2 · Económico',
+      maps: '0 oro anti-Straight Archers · 19+15',
       tone: 'emerald',
       variants: [
         {
-          code: 'B1',
-          name: 'Defensa de Asentamientos (Zero-Barracks Early Feudal)',
-          pop: '27–29 aldeanos al clic a Castillos',
-          execution: 'Pasos estrechos cerrados con empalizadas y casas. Las 350W de Cuartel + Galería van a granjas tempranas.',
-          units: 'Si presionan tus muros: 1–2 Spearmen (50 HP) o 2–4 Skirmishers (35 HP) desde los Asentamientos.',
-          castle: 'Cuartel + Galería (o Herrería + Mercado) justo antes de Castillos: llegas 25–40 s antes que un Feudal militar estándar, con Bolas o Konas.',
+          code: 'P2',
+          name: 'Económica 0 oro anti-Straight Archers',
+          pop: '19+15 = 34 ald. + Carretilla',
+          execution: 'Confirmas 1–2 Galerías de Straight Archers sin HdA. Los 100G iniciales pagan Telar (50G) + Fletching (50G): 0 mineros en oro hasta min 13:00, ahorras el Asentamiento de oro (1 Casa extra tras la Galería) y 5 granjas a las 09:35.',
+          units: '1 Galería de Skirms (35 HP, +2 LoS) con Padded antes que Fletching, + 2 Skirms de Asentamientos si el rival exprime 2 Galerías.',
+          castle: 'Castillos a las 19:25 (1,5–2 min antes que él): Elite Skirm + Bodkin a cazar su masa Feudal.',
         },
       ],
     },
     {
-      id: 'closed',
-      label: 'Cerrados',
-      maps: 'Arena · Fortress',
+      id: 'p3',
+      label: 'Plan 3 · Defensivo',
+      maps: 'Anti-HdA + Skirms · 19+17',
       tone: 'sky',
       variants: [
         {
-          code: 'C1',
-          name: 'Fast Castle control de reliquias',
-          pop: 'Fast Castle',
-          execution: 'Spearmen de Asentamientos + Slingers (0 oro, +4 vs Monjes, +2 resistencia a conversión) o Champi con Outposts vigilando reliquias.',
-          units: 'Monjes propios con Sanctity y Atonement contra Light Cav, Eagles o Monks rivales.',
-          castle: 'Control de reliquias y transición a Konas.',
-        },
-        {
-          code: 'C2',
-          name: 'Fast Castle Boom (3 TCs) + lectura de Castillos',
-          pop: 'Fast Castle 3 TCs',
-          execution: 'Ves cada Castillo rival en cuanto se termina: sabes si prepara Castle drop en tu muro o lo puso atrás.',
-          units: 'Boom seguro y piedra para 1–2 Castillos propios (Malón + Butalmapu).',
-          castle: 'Early Imperial con Trebuchets + Elite Bolas / Elite Konas.',
+          code: 'P3',
+          name: 'Defensiva anti-HdA + Skirms',
+          pop: '19+17 = 36 ald. + Carretilla',
+          execution: '3 a oro subiendo a Feudal + el 4.º en el aldeano 24 para sostener 5–6 Archers continuos en la 1.ª Galería (foco exclusivo a la infantería).',
+          units: '2 Asentamientos sacan los primeros 4 Skirms (11:15→13:07) y la Galería otros 4: 8 Skirms de 35 HP con Fletching + Padded.',
+          castle: 'Contra all-in largo de infantería con Arson: 1 Watch Tower (125S) abrazada con 4 empalizadas en tu oro → clic con 37 ald.',
         },
       ],
     },
     {
-      id: 'water',
-      label: 'Híbridos y Agua',
-      maps: 'Four Lakes · Mediterranean · Islands',
-      tone: 'sky',
+      id: 'p4',
+      label: 'Plan 4 · Puente',
+      maps: 'Puente limpio a Bolas · 19+13',
+      tone: 'emerald',
       variants: [
         {
-          code: 'D1',
-          name: 'Muelle + Bayas +25%',
-          pop: 'Agua',
-          execution: 'El ahorro de aldeano del Asentamiento (125W con población) y las bayas +25% pagan la comida de aldeanos mientras la madera va a Pesqueros y Galeras/Brulotes.',
-          units: 'Tarde: Galleon + Carrack (Blast Furnace +4 melee) + Catapult Galleon (225W 100G, 140 HP, rango 12, 13 con Siege Engineers, sin Chemistry).',
-          castle: 'En tierra, raid con Bolas Riders.',
+          code: 'P4',
+          name: 'Puente limpio a Bolas Riders',
+          pop: '19+13 = 32 ald. + Carretilla',
+          execution: 'Generación fácil de cerrar en corto contra Scouts: 1 Galería (3–6 Archers disuasorios) + 1–2 Spearmen (50 HP) protegiendo recursos.',
+          units: '0 comida gastada en unidades. Defensa con Asentamientos.',
+          castle: 'Clic a Castillos a las 15:55 (Castillos 18:35) directo a 2 Galerías de Bolas Riders + Bodkin Arrow.',
         },
       ],
     },
@@ -185,11 +176,11 @@ const MAPUCHE_CONFIG = {
   winConditions: [
     {
       code: 'WC1',
-      title: 'Snowball móvil y oro en Castillos',
+      title: 'Snowball montado en Castillos',
       tone: 'emerald',
-      formula: 'Bolas -15% slow + Konas + 3G/baja',
-      how: '2 Galerías de Bolas con Bodkin + Ballistics. 5 aldeanos a piedra en min 19:30–20:30 → Castillo en min 23:00–24:00 y Konas.',
-      why: 'Contra Mapuche no se puede huir: una salva de boleadoras frena al ejército y los Konas lo limpian entero, con +3G por baja.',
+      formula: 'Bolas (Bodkin + Ballistics) + Konas + 3G/baja',
+      how: '2 Galerías de Bolas. Mientras hostigas y ralentizas, 5 aldeanos a piedra en min 19:30–20:30 → Castillo en min 23:00–24:00 y Konas.',
+      why: 'En mapa abierto casi siempre se huye de una mala pelea central; contra Mapuche no. Una salva de boleadoras frena al rival y los Konas limpian la masa.',
     },
     {
       code: 'WC2',
@@ -197,23 +188,15 @@ const MAPUCHE_CONFIG = {
       tone: 'sky',
       formula: 'Elite Bolas 43W 47G rango 7 + Elite Kona 55F 34G / Halb + Malón + Butalmapu + Trebs',
       how: '25–35 Elite Bolas (arm. 3/6, 30% perforante) + pantalla de Elite Konas (145 HP, 0/5) o Halberdiers (75 HP) + 3–4 Trebuchets.',
-      why: 'El Elite Bolas pasa de rango 4 a 5 y llega a 7 con Bodkin (como un Heavy CA con Bracer). Malón ralentiza y desangra toda la formación.',
+      why: 'El Elite Bolas sube de rango 4 a 5 y llega a 7 con Bodkin (como un Heavy CA con Bracer). Malón ralentiza y desangra toda la formación.',
     },
     {
       code: 'WC3',
-      title: 'Triángulo trash 0 oro (Late Imperial)',
+      title: 'Trash 0 oro y control de colinas',
       tone: 'amber',
       formula: 'Halb 75 HP + Elite Skirm 50 HP + Slinger 50 HP · Malón · 22 s',
-      how: 'Halb contra Hussar/caballería, Elite Skirm con Malón contra arqueros/CA, Slinger (50F 25W) contra Champions y para snipear Trebs, Onagers y BBC (+3 vs asedio).',
-      why: 'Producción a 22 s desde todos los Asentamientos, anclada con Bombard Towers en colinas y sabiendo dónde está cada Castillo enemigo.',
-    },
-    {
-      code: 'WC4',
-      title: 'Multiplicador de Team Games',
-      tone: 'sky',
-      formula: 'Butalmapu -15% a UUs de Castillo aliadas + 2 LoS',
-      how: 'Flank o pocket móvil que sobrevive a Imperial e investiga Butalmapu.',
-      why: 'Abarata Mangudai, Conquistador, Monaspa o Cañón de Salvas aliados y decide el Imperial tardío de comercio.',
+      how: 'Halb contra Hussar/caballería, Elite Skirm con Malón contra arqueros/CA, Slinger (50F 25W) anulando al Champion y snipeando Trebs, Onagers y BBC (+3 vs asedio).',
+      why: 'Producción a 22 s desde cada Asentamiento del mapa, anclada con Bombard Towers en colinas centrales y sabiendo dónde está cada Castillo enemigo.',
     },
   ],
 
@@ -229,21 +212,21 @@ const MAPUCHE_CONFIG = {
       tone: 'sky',
       castle: { cost: '50W 55G', time: '34 s', hp: '55', atk: '6 (7 máx.) · +2 vs Cab/Camellos y Arietes', arm: '0/1', rng: '4 (6 máx.)', spd: '1,45' },
       imp: { cost: '43W 47G (Butalmapu)', time: '28 s', hp: '65', atk: '9 máx. · +3 vs Cab/Camellos', arm: '3/6 máx.', rng: '7 máx.', spd: '1,50' },
-      key: 'Cada 30 s tiro cargado +2 (+3) atk y -15% vel. durante 10 s (no vs asedio). +3G/baja. Malón 30%.',
+      key: 'Cada 30 s tiro cargado +2 (+3) atk y -15% vel. durante 10 s (no vs asedio). +3G/baja. Malón 30%. Tiene clases Archer y Cavalry Archer.',
       trap: {
         title: 'Trampa del tooltip: Bolas PIERDE 0–10 contra CA mejorados',
         detail: 'Bonus y slow anulan caballería melee, no el DPS a rango 6. A 2.000 rec.: 19 Bolas (1.045 HP, 2,0 s, 90% prec., 11,1 tiros = 20,2 s por CA) contra 20 CA FU (1.400 HP, +34%, 1,8 s, 100% prec., 11 flechas = 18,0 s por Bolas, 1,54 vs 1,45). Quedan ~7/20 CA vivos. Solo antes de Bloodlines + Thumb Ring las Bolas empatan.',
       },
       si: [
-        'Contra caballería y camellos: bonus +2/+3 y slow -15%.',
-        'Raidear madera/oro rival mientras su push avanza a 0,6.',
-        'Frenar ejércitos para que los Konas los envuelvan.',
+        'Contra caballería y camellos: bonus +2/+3 y slow -15% (Knight de 1,485 a 1,26).',
+        'Raidear y frenar para que los Konas envuelvan al rival.',
+        'Detrás de Elite Skirms contra Xbow + caballería.',
       ],
       no: [
         'Tiroteo directo contra CA mejorados: pierden 0–10 a igualdad de recursos.',
+        'Contra Elite Skirms: le meten 8 por jabalina (7 tiros para matarlo).',
         'Contra Mangonels: 1 de daño (50 tiros) y la carga no se activa vs asedio.',
-        'De frente sin pantalla contra 40 Arbalesters (rango 8 vs 7).',
-        'Contra Genoese Crossbowmen o Rattan Archers.',
+        'De frente contra Arbalesters con Bracer (rango 8 vs 7).',
       ],
     },
     {
@@ -253,15 +236,16 @@ const MAPUCHE_CONFIG = {
       tone: 'emerald',
       castle: { cost: '65F 40G', time: '14 s', hp: '125', atk: '9 (11 máx.) · +1 por 15% de vida perdida (hasta +6)', arm: '0/3 (fija)', rng: 'Melee', spd: '1,55' },
       imp: { cost: '55F 34G (Butalmapu)', time: '14 s (10,5 s Conscription)', hp: '145', atk: '11 (15 máx.) · hasta 21 con la pasiva', arm: '0/5 (fija)', rng: 'Melee', spd: '1,55' },
-      key: '+5 vs Pólvora. +3G/baja. Corre más que el CA (1,55 vs 1,54). Sobrevive 3 impactos centrales de Mangonel (120 < 125).',
+      key: '+5 vs Pólvora. +3G/baja. Corre más que el CA (1,55 vs 1,54). Sobrevive 3 impactos centrales de Mangonel (120 < 125). Recibe 2 de daño del Skirm.',
       si: [
         'Romper 3–4 Mangonels escoltados por Mass CA (4 golpes cada uno).',
-        'Contra pólvora: Hand Cannoneers, Janissaries, Conquistadors, Organ Guns.',
-        'Contra Eagles Mayas de 100 HP en melee.',
+        'Contra pólvora y contra infantería anti-proyectil extrema.',
+        'Con Pikemen contra caballería + Elite Skirms.',
       ],
       no: [
         'Esperar el Castillo sin plan de piedra a min 19:30.',
         'Plantar el Castillo en la cara de los Mangonels.',
+        'Contra Monjes sin Heresy.',
       ],
     },
     {
@@ -271,15 +255,16 @@ const MAPUCHE_CONFIG = {
       tone: 'amber',
       castle: { cost: '50F 25G', time: '26 s (Warrior)', hp: '65', atk: '9 · +3 vs Asedio, +2/+3 Edificios', arm: '0/3 (2/5 con Herrería)', rng: 'Melee', spd: '1,10' },
       imp: { cost: '50F 25G', time: '21 s (Élite)', hp: '80', atk: '11 (15 máx.)', arm: '3/8 máx.', rng: 'Melee', spd: '1,10' },
-      key: 'Mejoras: Runner 120F 60G (40 s), Warrior 150F 175G (50 s), Élite 650F 450G (50 s). Construye Outposts (25W 5S).',
+      key: 'Mejoras: Runner 90F 60G (40 s), Warrior 150F 175G (50 s), Élite 650F 450G (50 s). Construye Outposts (25W 5S). Sin clase Archer ni Spearman.',
       si: [
-        'Emergencia sin Castillo: romper Mangonels adelantados en Staggered (4 golpes).',
-        'Comerse un piedrazo central (queda a 27 HP) y llegar al asedio.',
-        'Contra Genoese o Rattan Archers (3/8 en Imperial).',
+        'Contra Elite Skirms: recibe 1 de daño por jabalina y los mata en 4 golpes (3 en Imp).',
+        'Emergencia sin Castillo: romper Mangonels en Staggered (4 golpes, queda a 27 HP tras un piedrazo).',
+        'Espejo Champi y Eagles estándar.',
       ],
       no: [
+        'Contra la línea de Milicia o caballería pesada en melee.',
         'Perseguir CA en campo abierto (1,10 vs 1,54, sin Squires).',
-        'Sustituir al Castillo como plan principal anti-asedio.',
+        'Estamparlo contra muros (+0 vs edificios en Feudal).',
       ],
     },
     {
@@ -289,15 +274,15 @@ const MAPUCHE_CONFIG = {
       tone: 'sky',
       castle: { cost: '50F 25W (0G)', time: '25 s', hp: '45', atk: '6 máx. · +4 Inf, +4 Monjes, +3 Asedio', arm: '0/0', rng: '7 máx. (mín. 1)', spd: '0,96' },
       imp: { cost: '50F 25W (0G)', time: '25 s', hp: '50', atk: '7 máx.', arm: '3/4 máx.', rng: '7 (mín. 1)', spd: '0,96' },
-      key: 'Sin versión Élite. +2 resistencia a conversión. Malón. 3 de daño neto a Mangonel: 17 pedradas.',
+      key: 'Sin versión Élite. +2 resistencia a conversión. Malón. 3 de daño neto a Mangonel: 17 pedradas. 6 de daño neto a infantería incluso con Gambesons + Chain Mail.',
       si: [
         'Contra infantería, Champions y Monk + Siege push (0 oro).',
-        'Snipear Trebs, Onagers y BBC en trash war.',
-        'Asedio suelto o escoltado por infantería.',
         'Contra Huskarls y Ghulams: +4 vs infantería, les gana.',
+        'Snipear Trebs, Onagers y BBC en trash war.',
       ],
       no: [
         'Contra CA/Arqueros + varios Mangonels: muere en 8 flechas de CA.',
+        'Frente a Elite Skirms: tiene clase Archer y muere en 7 jabalinas.',
       ],
     },
     {
@@ -307,10 +292,10 @@ const MAPUCHE_CONFIG = {
       tone: 'emerald',
       castle: { cost: '25F 35W (0G)', time: '22 s (Asent. 35,5 s)', hp: '45', atk: '5 máx. · +4 Arqueros, +4 Lanceros, +2 CA', arm: '2/6 con Herrería', rng: '7 (mín. 1)', spd: '0,96' },
       imp: { cost: '25F 35W (0G)', time: '22 s (Asent. 22 s)', hp: '50', atk: '6 máx.', arm: '3/8 máx.', rng: '7 (mín. 1)', spd: '0,96' },
-      key: '+2 LoS de equipo. Malón 30%. Recibe 1 de daño por flecha de Crossbowman.',
+      key: '+2 LoS. Malón 30%. Recibe 1 de daño por flecha de Crossbowman.',
       si: [
-        'Contra Crossbowmen y CA en Early Castle.',
-        'Pantalla delante de los Bolas contra Xbow + caballería.',
+        'Contra CA (+6 de bonus total, rango 7 vs 6) y Crossbowmen.',
+        'Delante de los Bolas contra Xbow + caballería.',
         'Pata anti-arquero del triángulo trash 0 oro.',
       ],
       no: [
@@ -324,27 +309,16 @@ const MAPUCHE_CONFIG = {
       tone: 'amber',
       castle: { cost: '35F 25W (0G)', time: '22 s (Asent. 35,5 s)', hp: '65', atk: '4 · +22 Cab, +18 Camellos, +25 Elefantes', arm: '0/0', rng: 'Melee', spd: '1,00' },
       imp: { cost: '35F 25W (0G)', time: '22 s (Asent. 22 s)', hp: '75', atk: '6 (10 máx.) · +32 Cab, +26 Camellos, +28 Elefantes', arm: '3/4 máx.', rng: 'Melee', spd: '1,00' },
-      key: '+2 LoS de equipo. Producción local en cada Asentamiento contra raids.',
+      key: '+2 LoS. Producción local en cada Asentamiento contra raids.',
       si: [
-        'Contra Knights, Paladins, Steppe Lancers y Camellos.',
-        'Contra Shrivamsha Riders (anulan el slow) y Savars / Hauberk Cavaliers.',
+        'Contra Knights, Steppe Lancers y Camellos.',
+        'Con Champi Warriors contra caballería + Elite Skirms (moverlos en un solo bloque).',
         'Contra elefantes junto a Monjes con Sanctity + Theocracy.',
       ],
       no: [
         'Investigar Pikeman contra Crossbowmen + Caballería: los Xbow los derriten.',
+        'Exponerlos al fuego de CA.',
       ],
-    },
-    {
-      id: 'galleon',
-      name: 'Catapult Galleon',
-      building: 'Muelle',
-      tone: 'sky',
-      naval: true,
-      castle: { cost: '225W 100G', time: 'Muelle', hp: '140', atk: 'Asedio naval', arm: 'Naval', rng: '12', spd: 'Naval' },
-      imp: { cost: '225W 100G', time: 'Muelle', hp: '140', atk: 'Asedio naval', arm: 'Naval', rng: '13 (Siege Engineers)', spd: 'Naval' },
-      key: 'No necesita Chemistry para desbloquearse. Va con Galleon + Carrack (Blast Furnace +4 melee).',
-      si: ['Agua tardía junto a Galleons y Carracks.', 'Atacar costa a rango 12–13.'],
-      no: ['Contar con Dry Dock, Shipwright, Heavy Demo o Incendiaries: no existen.'],
     },
   ],
 
@@ -356,7 +330,7 @@ const MAPUCHE_CONFIG = {
         note: 'Castillos: CA con Bodkin = 8 de ataque. Mayor = mejor.',
         data: [
           { unit: 'Kona', value: 25, color: '#10b981', formula: '125 HP / (8 - 3) = 25 flechas', verdict: 'Eje anti CA + Mangonel.' },
-          { unit: 'Elite Skirm', value: 23, color: '#38bdf8', formula: '45 HP / (8 - 6) = 22,5 → 23 flechas', verdict: 'Aguanta bien contra CA solos.' },
+          { unit: 'Elite Skirm', value: 23, color: '#38bdf8', formula: '45 HP / (8 - 6) = 22,5 → 23 flechas', verdict: 'La defensa contra CA.' },
           { unit: 'Champi', value: 22, color: '#f59e0b', formula: '65 HP / (8 - 5) = 21,7 → 22 flechas', verdict: 'Solo para romper asedio.' },
           { unit: 'Slinger', value: 8, color: '#f43f5e', formula: '45 HP / (8 - 2) = 7,5 → 8 flechas', verdict: 'STOP contra CA + Mangonels.' },
         ],
@@ -369,7 +343,7 @@ const MAPUCHE_CONFIG = {
           { unit: 'Elite Champi', value: 40, color: '#10b981', formula: '80 HP / (10 - 8) = 40 flechas', verdict: 'Muro contra arqueros.' },
           { unit: 'Elite Kona', value: 29, color: '#10b981', formula: '145 HP / (10 - 5) = 29 flechas', verdict: 'Resistencia oculta: 0/5 de serie.' },
           { unit: 'Elite Skirm', value: 25, color: '#38bdf8', formula: '50 HP / (10 - 8) = 25 flechas', verdict: 'Counter natural del Arbalester.' },
-          { unit: 'Elite Bolas', value: 17, color: '#f59e0b', formula: '65 HP / (10 - 6) = 16,25 → 17 flechas', verdict: 'Nunca de frente sin pantalla.' },
+          { unit: 'Elite Bolas', value: 17, color: '#f59e0b', formula: '65 HP / (10 - 6) = 16,25 → 17 flechas', verdict: 'Nunca sin tanque delante.' },
           { unit: 'Halberdier', value: 13, color: '#f43f5e', formula: '75 HP / (10 - 4) = 12,5 → 13 flechas', verdict: 'Solo contra caballería.' },
           { unit: 'Slinger', value: 9, color: '#f43f5e', formula: '50 HP / (10 - 4) = 8,3 → 9 flechas', verdict: 'No contra arqueros en masa.' },
         ],
@@ -402,71 +376,50 @@ const MAPUCHE_CONFIG = {
   },
 
   // ==========================================================================
-  // PESTAÑA 4: ÁRBOL GLOBAL DE DECISIONES
-  // cat: cav | arch | ca | inf | gun | gold | map (todas en "Todos")
+  // PESTAÑA 4: ADAPTACIÓN CONTRA LOS 7 ARQUETIPOS RIVALES
+  // cat: cav | arch | ca | inf | gun | imp (todas en "Todos")
   // ==========================================================================
   treeFilters: [
     { id: 'all', label: 'Todos' },
-    { id: 'cav', label: 'Caballería/Camellos' },
+    { id: 'cav', label: 'Caballería' },
     { id: 'arch', label: 'Arqueros' },
     { id: 'ca', label: 'CA y Asedio' },
     { id: 'inf', label: 'Infantería/Monjes' },
-    { id: 'gun', label: 'Pólvora/Imperial' },
-    { id: 'gold', label: 'Doble Oro' },
+    { id: 'gun', label: 'Pólvora/Pesados' },
+    { id: 'imp', label: 'Cierre Imperial' },
   ],
 
   tree: [
     {
-      id: 'start', depth: 0, cat: 'map', tone: 'sky', label: 'Inicio: lectura de mapa y rival',
-      scenario: ['Arquetipo de mapa: abierto, semi-cerrado, cerrado o híbrido/agua.', 'Civ rival y su unidad principal.'],
-      macro: ['Abierto: Feudal 19–20 pop (Galería o Champi Runner).', 'Semi-cerrado: muros + trash desde Asentamientos → Castillos rápido.', 'Cerrado: FC reliquias o Boom 3 TCs. Agua: bayas + Asentamientos → Muelle.'],
-      response: ['Entrar en Castillos leyendo al rival para elegir rama.'],
-      trap: ['Jugar Castillos largos sin plan de piedra.'],
-    },
-    {
-      id: 'cav', depth: 0, cat: 'cav', tone: 'emerald', label: 'Caballería pesada / Lancers / Camellos',
-      scenario: ['Knights → Paladin, Steppe Lancers o Camels.', 'Tu mejor emparejamiento natural.'],
+      id: 'cav', depth: 0, cat: 'cav', tone: 'emerald', label: '1) Caballería melee sola',
+      scenario: ['Knights → Paladin, Steppe Lancers o Camels sin escolta anti-arquero.', 'Tu mejor emparejamiento natural.'],
       macro: ['2 Galerías de Bolas.', 'Piqueros desde Cuarteles y Asentamientos.', '2–3 Monks con Sanctity en Castillos temprano.'],
-      response: ['Bolas (+2/+3 bonus, slow -15%) escoltados por Pikemen/Halberdiers (65/75 HP).', 'Contra Camellos: Piqueros delante; sufren bonus y slow y tienen 0 de armadura proyectil.'],
-      trap: ['El Camel Rider gana al Bolas si llega al contacto: Piqueros siempre delante.'],
+      response: ['Bolas (+2/+3 bonus, slow -15%) escoltados por Pikemen/Halberdiers (65/75 HP).', 'El Camel Rider sufre bonus y slow y tiene 0 de armadura proyectil base: se derrite detrás de tus Pikemen.'],
+      trap: ['Escudo que absorbe proyectiles: anula el slow → Pikemen + Konas.', 'Armadura que ignora el bonus anticaballería: sí queda ralentizada → frena con Bolas y remata con Heavy Scorpions o masa con Malón.'],
     },
     {
-      id: 'cav-shriv', depth: 1, cat: 'cav', tone: 'rose', label: 'Excepción: Shrivamsha Riders',
-      scenario: ['Gurjaras con Shrivamsha Riders.'],
-      macro: ['Producción continua de Piqueros/Halbs desde Asentamientos.'],
-      response: ['Pikemen/Halberdiers (65/75 HP) y Konas.'],
-      trap: ['Su escudo absorbe el tiro cargado y anula el slow -15%.'],
+      id: 'cav-skirm', depth: 1, cat: 'cav', tone: 'rose', label: 'Caballería melee + Elite Skirms',
+      scenario: ['Knights / Lancers con Elite Skirmishers detrás.'],
+      macro: ['Apaga la Galería: deja sin objetivos a sus Skirms.', 'Herrería de infantería compartida, Cuartel y Asentamientos.'],
+      response: ['Pikemen 65 HP + Champi Warriors 65 HP + Monks/Mangonel.', 'El Champi recibe 1 de daño por jabalina y mata cada Skirm en 4 golpes.', 'Con Castillo: Pikemen + Konas (1,55, reciben 2 del Skirm).'],
+      trap: ['Bolas o Slingers: el Elite Skirm les mete 8 y 7 de daño.', 'Champi aislados: muévelos en un bloque con los Pikes.'],
     },
     {
-      id: 'cav-cata', depth: 1, cat: 'cav', tone: 'rose', label: 'Excepción: Cataphracts',
-      scenario: ['Bizantinos con Cataphracts.'],
-      macro: ['Oro para Heavy Scorpions o masa de disparos con Malón.'],
-      response: ['Bolas para frenarlos (el slow sí funciona) y rematar con Malón o Heavy Scorpions.'],
-      trap: ['Niegan el bonus anticaballería de las boleadoras.'],
+      id: 'arch', depth: 0, cat: 'arch', tone: 'amber', label: '2) Arqueros a pie (Xbow → Arbalester)',
+      scenario: ['Crossbowmen que irán a Arbalester + Bracer.'],
+      macro: ['Early Castle: 1–2 Mangonels mientras minas piedra.', 'Mid Castle: Castillo y Konas.'],
+      response: ['Early: Elite Skirms (45 HP, 2/6: 1 de daño por flecha de Xbow) + 1–2 Mangonels.', 'Mid → Imp: Konas → Elite Konas (0/5 fija = 29 flechas de Arbalester) + Elite Skirms 50 HP con Malón u Onager con Siege Engineers (rango 9).'],
+      trap: ['Elite Bolas rango 7 contra Arbalester con Bracer rango 8.', 'Bolas contra arqueros únicos anticaballería o de armadura proyectil extrema.'],
     },
     {
-      id: 'cav-savar', depth: 1, cat: 'cav', tone: 'amber', label: 'Excepción: Savars / Hauberk Cavaliers',
-      scenario: ['Savars o Hauberk Cavaliers cerrando distancia.'],
-      macro: ['Halberdiers desde Cuarteles y Asentamientos.'],
-      response: ['Muro de Halberdiers de 75 HP siempre delante de los Bolas.'],
-      trap: ['Aguantan mucho proyectil si llegan al cuerpo a cuerpo.'],
+      id: 'arch-gold', depth: 1, cat: 'arch', tone: 'rose', label: 'Doble oro: Xbow + Knights a 1 TC',
+      scenario: ['Crossbowmen + Knights/Lancers, rival a 1 TC.'],
+      macro: ['Quédate a 1 TC.', 'Expande solo tras frenar la embestida.'],
+      response: ['Elite Skirms 45 HP delante + Bolas detrás (bonus y slow sin exponerse) + 2–3 Monks.'],
+      trap: ['Investigar Pikeman: los Xbow los matan antes del contacto.', 'Meter 3 TCs.'],
     },
     {
-      id: 'arch', depth: 0, cat: 'arch', tone: 'amber', label: 'Arqueros a pie (Xbow → Arbalester)',
-      scenario: ['Civ de arqueros: Crossbowmen que irán a Arbalester + Bracer.'],
-      macro: ['Early Castle: piedra mientras aguantas con Skirms + Mangonel.', 'Mid Castle: Castillo y Konas.'],
-      response: ['Early: Elite Skirms (45 HP, 2/6: 1 de daño por flecha de Xbow) + 1–2 Mangonels.', 'Mid → Imp: Konas → Elite Konas (145 HP, 0/5) + Elite Skirms con Malón u Onager con Siege Engineers (rango 9).'],
-      trap: ['Bolas de frente sin pantalla contra 40 Arbalesters: rango 8 contra tu 7.'],
-    },
-    {
-      id: 'arch-uu', depth: 1, cat: 'arch', tone: 'rose', label: 'Excepción: Genoese / Rattan',
-      scenario: ['Genoese Crossbowmen (bonus anticaballería masivo) o Rattan Archers (10 de armadura proyectil Élite).'],
-      macro: ['Galerías de Skirms y Taller para Onagers.'],
-      response: ['Elite Skirmishers + Onagers / Champi Warriors (3/8 en Imperial).'],
-      trap: ['Usar Bolas contra ellos.'],
-    },
-    {
-      id: 'ca', depth: 0, cat: 'ca', tone: 'amber', label: 'Arqueros a caballo (CA)',
+      id: 'ca', depth: 0, cat: 'ca', tone: 'amber', label: '3) Arqueros a caballo (CA)',
       scenario: ['CA puros → CA + caballería → CA + 3–4 Mangonels.', '¿Tiene ya 3–4 Mangonels?'],
       macro: ['En cuanto confirmes Mass CA: 5 aldeanos a piedra (min 19:30–20:00).'],
       response: ['Elige la rama según los Mangonels y tu Castillo.'],
@@ -475,112 +428,98 @@ const MAPUCHE_CONFIG = {
     {
       id: 'ca-pure', depth: 1, cat: 'ca', tone: 'sky', label: 'Fase 1: CA solos (min 19–22) · NO Bolas vs CA',
       scenario: ['CA solos o CA + Knights/Light Cav.'],
-      macro: ['5 aldeanos a piedra OBLIGATORIOS (min 19:30–20:00).', 'Elite Skirms desde Galería y Asentamientos.'],
-      response: ['Elite Skirms (45 HP, 0 oro, +6 de bonus total vs CA, rango 7 vs 6) + Ballistics.', 'Si ya tenías 4–6 Bolas o el rival mezcla Knights/Light Cav: úsalas solo para frenar (-15%) a esa caballería melee o raidar madera/oro.'],
-      trap: ['NO masifiques Bolas para cambiar flechas con CA: con Bloodlines + Thumb Ring pierden 0–10 a igualdad de recursos.', 'Quedarte sin piedra para la Fase 2.'],
+      macro: ['5 aldeanos a piedra OBLIGATORIOS (min 19:30–20:00).'],
+      response: ['Elite Skirms (45 HP, 0 oro, +6 de bonus vs CA, rango 7 vs 6) + Ballistics.', 'Un grupo corto de Bolas solo para frenar caballería melee mezclada o raidar.'],
+      trap: ['Masificar Bolas para cambiar flechas con CA: 0–10 con Bloodlines + Thumb Ring.'],
     },
     {
       id: 'ca-castle', depth: 1, cat: 'ca', tone: 'emerald', label: 'Fase 2: Mass CA + 3–4 Mangos CON Castillo',
       scenario: ['Min 23–27: Mass CA + 3–4 Mangonels y tu Castillo en pie.'],
-      macro: ['Castillo (rango 10 con Bodkin) bloquea a los Mangonels (rango 7).'],
-      response: ['Konas sin pausa: 8–10 en 2 min, más rápidos que el CA, 25 flechas o 3 piedrazos, 4 golpes por Mangonel.', '10–12 Bolas raidean los costados mientras su push avanza a 0,6.'],
+      macro: ['El Castillo (rango 10 con Bodkin) bloquea a los Mangonels (rango 7).'],
+      response: ['Konas sin pausa: 8–10 en 2 min, más rápidos que el CA, 3 piedrazos centrales, 4 golpes por Mangonel.', '8–10 Bolas raidean los costados del rival.'],
       trap: ['Parar la producción de Konas.'],
     },
     {
       id: 'ca-nocastle', depth: 1, cat: 'ca', tone: 'rose', label: 'Fase 2: Mass CA + 3–4 Mangos SIN Castillo',
       scenario: ['Emergencia: llega el timing de Mangonels y no tienes Castillo.'],
-      macro: ['Compra en el Mercado la piedra que falte.', 'Castillo en segunda línea.'],
-      response: ['Bolas existentes a raidar su madera/oro para obligar al CA a volver.', 'Champi Warriors en Staggered para romper Mangonels adelantados (65 HP, 2/5, 4 golpes).'],
-      trap: ['STOP: sacar Skirms, Slingers o más Bolas de frente: los tres mueren a rango 7.'],
+      macro: ['Compra piedra en el Mercado.', 'Castillo en segunda línea.'],
+      response: ['Raids laterales a su madera/oro para que el CA retroceda y deje solos a sus Mangonels (0,6).', 'Champi Warriors en Staggered (65 HP, 4 golpes por Mangonel).'],
+      trap: ['STOP: Skirms, Slingers o más Bolas de frente.'],
     },
     {
-      id: 'inf', depth: 0, cat: 'inf', tone: 'emerald', label: 'Infantería / choque / espejos americanos',
-      scenario: ['Champions, Woads, Varangians, Temple Guards, Eagles, Champi.'],
-      macro: ['Galerías de Slingers (0 oro) + Galería de Bolas.'],
-      response: ['Slingers (50F 25W, +4 vs infantería, Malón) + 8–10 Bolas: el slow impide que la infantería llegue al cuerpo a cuerpo.'],
-      trap: ['Ver la excepción de infantería anti-arquero.'],
+      id: 'inf', depth: 0, cat: 'inf', tone: 'emerald', label: '4) Infantería, Eagles y Champi',
+      scenario: ['Línea de Milicia, Eagle Warriors (55–60 HP) o espejo Champi.'],
+      macro: ['Galerías de Slingers (0 oro). Tope preventivo de 6–8 Slingers al pisar Castillos hasta confirmar que no pivota a Knights.'],
+      response: ['Slingers (+4 vs infantería, Malón) + 6–10 Bolas (slow para impedir el contacto).', 'Si acompaña con Elite Skirms: 1–2 Mangonels o flanqueo de Konas para proteger a tus Slingers.'],
+      trap: ['Champi contra la línea de Milicia (pierde en melee).', 'Slingers sin nada contra sus Skirms (mueren en 7 jabalinas).'],
     },
     {
-      id: 'inf-anti', depth: 1, cat: 'inf', tone: 'rose', label: 'Excepción: Huskarls / Ghulams / Eagles 100 HP',
-      scenario: ['Huskarls Godos, Ghulams Indostanos o Eagles Mayas de 100 HP.'],
-      macro: ['Galerías de Slingers (0 oro) y Castillo para Konas.'],
-      response: ['Huskarls y Ghulams: Slingers (+4 vs infantería) les ganan.', 'Eagles de 100 HP: Kona / Elite Kona (11+4 = 15 melee, hasta +6 por vida perdida, +3G por baja) con Champi o Slingers detrás.'],
-      trap: ['Bolas Riders: ignoran casi todo su daño proyectil.'],
+      id: 'inf-anti', depth: 1, cat: 'inf', tone: 'rose', label: 'Infantería anti-proyectil extrema',
+      scenario: ['Elite Eagles de 100 HP o UUs anti-arquero de armadura extrema.'],
+      macro: ['Castillo y Konas como producción principal.'],
+      response: ['Kona / Elite Kona (15 a 21 de ataque melee, +3G por baja) apoyado por Champi o Slingers.', 'Contra Huskarls y Ghulams los Slingers sí ganan (+4 vs infantería).'],
+      trap: ['Depender solo de Bolas contra alta armadura proyectil.'],
     },
     {
-      id: 'inf-monk', depth: 1, cat: 'inf', tone: 'amber', label: 'Monk + Siege Push (Arena Smush / Fast Imp)',
-      scenario: ['All-in de Monjes + asedio, o Fast Imp Monk-Treb.'],
-      macro: ['2–3 Galerías de Slingers.', 'Monasterio para guerra de monjes.'],
-      response: ['Slingers: +4 vs Monjes, +2 resistencia a conversión, +3 vs asedio y +4 vs los Pikemen de escolta.', 'Atonement (325G), Devotion (100F 200G), Heresy (1000G).'],
-      trap: ['Gastar oro en unidades convertibles.'],
+      id: 'monk', depth: 1, cat: 'inf', tone: 'amber', label: '6) All-in 1 TC de Monjes + Asedio',
+      scenario: ['Monjes + asedio con escolta de Spearmen/Pikemen.'],
+      macro: ['2–3 Galerías de Slingers.', 'Monasterio si busca duelo de Monjes.'],
+      response: ['Slingers 0 oro: +4 vs Monjes, +2 resistencia a conversión, +3 vs asedio y +5 total vs Spearmen.', 'Atonement (325G), Devotion (100F 200G), Heresy (1000G).'],
+      trap: ['Konas sin Heresy contra Monjes.'],
     },
     {
-      id: 'gold', depth: 0, cat: 'gold', tone: 'amber', label: 'Doble unidad de oro (1 TC push)',
-      scenario: ['Rival a 1 TC con dos unidades de oro.'],
-      macro: ['Quédate a 1 TC. Los Asentamientos son edificios militares gratis.', 'Expande TCs solo tras frenar la primera embestida.'],
-      response: ['1 unidad de oro (Bolas) + 1 counter (Skirm 45 HP o Pike 65 HP) + Monks o Mangonel.'],
-      trap: ['STOP: 3 TCs ciegos al pisar Castillos.'],
-    },
-    {
-      id: 'gun', depth: 0, cat: 'gun', tone: 'emerald', label: 'Pólvora y cañones',
-      scenario: ['Hand Cannoneers, Conquistadors, Janissaries, Organ Guns, Hussite Wagons.'],
+      id: 'gun', depth: 0, cat: 'gun', tone: 'emerald', label: '5) Pólvora y cañones',
+      scenario: ['Hand Cannoneers, UUs de pólvora y Bombard Cannons.'],
       macro: ['Castillo pronto: el Kona es tu respuesta.'],
-      response: ['Konas: +5 vs pólvora, 1,55 de velocidad, 125/145 HP y 3/5 de armadura proyectil.'],
-      trap: ['Pensar como Incas, Muiscas o Tupís: Mapuche no sufre aquí.'],
+      response: ['Konas: +5 vs pólvora, 1,55, 125/145 HP y 3/5 de armadura proyectil.', 'BBC: flanqueo de Konas o voleas de Slingers (0 oro, +3 vs asedio, rango 7).'],
+      trap: ['Infantería lenta a campo abierto.'],
     },
     {
-      id: 'gun-bbc', depth: 1, cat: 'gun', tone: 'amber', label: 'Pólvora + BBC',
-      scenario: ['Bombard Cannons apoyando la pólvora.'],
-      macro: ['Sin BBC propio ni Redemption.'],
-      response: ['Flanqueo de Konas en campo abierto, o oleadas de Slingers (0 oro, +3 vs asedio) en espacios cerrados.'],
-      trap: ['Arriesgar oro de frente contra el BBC.'],
+      id: 'heavy', depth: 1, cat: 'gun', tone: 'rose', label: '7) Halb + Onager / Heavy Scorpion',
+      scenario: ['Empuje pesado de Halberdiers con Onagers o Heavy Scorpions.'],
+      macro: ['Castiga los flancos con movilidad.'],
+      response: ['Flancos: Konas + Bolas.', 'Frente: Onager propio con Siege Engineers (rango 9) + flujo de Slingers dispersos con Malón.'],
+      trap: ['Choque estrecho contra el Onager.'],
     },
     {
-      id: 'gun-halbso', depth: 1, cat: 'gun', tone: 'rose', label: 'Halb + Siege Onager / Heavy Scorpion',
-      scenario: ['Deathball pesado cerrado, típico de mapas cerrados.'],
-      macro: ['Movilidad multi-frente: Konas + Bolas rompiendo muros laterales.'],
-      response: ['Si toca frente: Onager propio con Siege Engineers (rango 9) + río de Slingers dispersos con Malón.'],
-      trap: ['Meterte en el embudo frontal.'],
+      id: 'eles', depth: 1, cat: 'gun', tone: 'amber', label: '7) Battle Elephants / Elephant Archers',
+      scenario: ['Battle Elephants o Elephant Archers.'],
+      macro: ['Asentamientos produciendo Piqueros/Halbs.'],
+      response: ['Monks (Sanctity + Theocracy) + Pikemen/Halbs (+25/+28 vs elefantes) + Bolas manteniendo el slow.', 'Contra Elephant Archers: Elite Skirms + Halbs.'],
+      trap: ['Dejarlos llegar sin slow.'],
     },
     {
-      id: 'gun-eles', depth: 1, cat: 'gun', tone: 'amber', label: 'Elefantes',
-      scenario: ['Battle, War o Ballista Elephants.'],
-      macro: ['Asentamientos delanteros para Halberdiers.'],
-      response: ['Monks (Sanctity + Theocracy) + Halberdiers (75 HP, +28 vs elefantes) + Bolas manteniendo el slow.'],
-      trap: ['Dejar que lleguen sin slow.'],
-    },
-    {
-      id: 'imp', depth: 0, cat: 'gun', tone: 'sky', label: 'Cierre en Imperial',
-      scenario: ['Condición de cierre según oro, rival y mapa.'],
+      id: 'imp', depth: 0, cat: 'imp', tone: 'sky', label: 'Cierre en Imperial',
+      scenario: ['Condición de cierre según oro, tempo y rival.'],
       macro: ['Malón + Butalmapu investigados.'],
-      response: ['Elige: Deathball, anti-pólvora o Trash War.'],
+      response: ['Elige: Deathball (WC2), anti-pólvora o trash 0 oro (WC3).'],
       trap: ['Rendirte o maljugar el Imperial tardío sin oro.'],
     },
     {
-      id: 'imp-gold', depth: 1, cat: 'gun', tone: 'emerald', label: 'Ventaja de oro / tempo: Deathball',
-      scenario: ['Tienes ventaja de oro o de tempo.'],
+      id: 'imp-gold', depth: 1, cat: 'imp', tone: 'emerald', label: 'Ventaja de oro / tempo: Deathball',
+      scenario: ['Tienes ventaja de oro o de tiempo a Imperial.'],
       macro: ['Butalmapu: Elite Bolas 43W 47G, Elite Kona 55F 34G.'],
       response: ['Elite Bolas + Elite Kona/Halb + Malón + Butalmapu + Trebs.'],
       trap: ['Olvidar la pantalla delantera.'],
     },
     {
-      id: 'imp-gun', depth: 1, cat: 'gun', tone: 'emerald', label: 'Rival pólvora / BBC / Organ Guns',
+      id: 'imp-gun', depth: 1, cat: 'imp', tone: 'emerald', label: 'Rival pólvora / BBC',
       scenario: ['Imperial contra pólvora y cañones.'],
       macro: ['Castillos produciendo Elite Konas.'],
-      response: ['Elite Konas (+5 vs pólvora, 0/5) + flanqueo de Slingers contra BBC.'],
-      trap: ['Bolas de frente contra Organ Guns.'],
+      response: ['Elite Konas (+5 vs pólvora, 0/5) + flanqueo contra BBC.'],
+      trap: ['Bolas de frente contra la línea de pólvora.'],
     },
     {
-      id: 'imp-trash', depth: 1, cat: 'gold', tone: 'amber', label: 'Oro agotado: Trash War',
+      id: 'imp-trash', depth: 1, cat: 'imp', tone: 'amber', label: 'Oro agotado: Trash War',
       scenario: ['Late Imperial sin oro.'],
-      macro: ['Producción a 22 s desde todos los Asentamientos + Bombard Towers.'],
+      macro: ['22 s desde todos los Asentamientos + Bombard Towers en colinas.'],
       response: ['Triángulo 0 oro: Halb 75 HP + Skirm 50 HP + Slinger 50 HP con Malón.'],
-      trap: ['Pensar que las civs americanas mueren sin oro: Mapuche gana por desgaste.'],
+      trap: ['Pensar que Mapuche muere sin oro: gana por desgaste.'],
     },
   ],
 
   // ==========================================================================
-  // PESTAÑA 5: REGLAS STOP Y MATRIZ GLOBAL
+  // PESTAÑA 5: LAS 9 REGLAS STOP
   // ==========================================================================
   stopRules: [
     { title: 'Bolas en tiroteo directo contra CA mejorados', metric: '19 Bolas vs 20 CA = 0–10', detail: 'El slow no resta DPS a rango 6. Con Bloodlines + Thumb Ring: 1.045 HP, 2,0 s, 90% contra 1.400 HP, 1,8 s, 100%. Contra CA: Elite Skirms (45 HP) → Castillo + Konas.' },
@@ -592,37 +531,6 @@ const MAPUCHE_CONFIG = {
     { title: '3 TCs ciegos vs doble oro (1 TC push)', metric: '1 TC primero', detail: 'Defiende a 1 TC con los Asentamientos como edificios militares y expande tras frenar la embestida.' },
     { title: 'Acampar pasivo con ejército montado', metric: '+3G/baja · slow -15%', detail: 'Desperdicias tus dos ventajas de bola de nieve.' },
     { title: 'Rendir el Late Imperial sin oro', metric: '22 s · Malón', detail: 'Halbs 75 HP + Skirms 50 HP + Slingers 50 HP desde Asentamientos ganan por desgaste.' },
-  ],
-
-  matrixFilters: [
-    { id: 'all', label: 'Todos' },
-    { id: 'cav', label: 'Caballería' },
-    { id: 'arch', label: 'Arqueros' },
-    { id: 'ca', label: 'CA y Asedio' },
-    { id: 'inf', label: 'Infantería/Monjes' },
-    { id: 'gun', label: 'Pólvora/Imperial' },
-    { id: 'gold', label: 'Doble Oro/Trash' },
-  ],
-
-  matrix: [
-    { cat: 'cav', threat: 'Knights / Paladin / Steppe Lancers', comp: 'Bolas + Pikemen/Halbs (65/75 HP) + 2–3 Monks con Sanctity', macro: '2 Galerías de Bolas · Piqueros desde Asentamientos', avoid: 'Bolas sin Piqueros delante' },
-    { cat: 'cav', threat: 'Camellos', comp: 'Piqueros delante + Bolas (+2/+3 anticamello, slow)', macro: 'Cuarteles y Asentamientos produciendo Piqueros', avoid: 'Dejar que el Camel toque a los Bolas' },
-    { cat: 'cav', threat: 'Shrivamsha Riders', comp: 'Pikemen/Halberdiers + Konas', macro: 'Castillo y Asentamientos', avoid: 'Fiarlo todo al slow (lo anulan)' },
-    { cat: 'cav', threat: 'Cataphracts', comp: 'Bolas para frenar + Malón o Heavy Scorpions', macro: 'Oro a Taller y Galería', avoid: 'Contar con el bonus anticaballería' },
-    { cat: 'arch', threat: 'Crossbowmen → Arbalesters', comp: 'Elite Skirms + 1–2 Mangonels → Elite Konas + Skirms con Malón / Onager', macro: 'Piedra en Early Castle para Konas', avoid: 'Bolas de frente contra 40 Arbalesters' },
-    { cat: 'arch', threat: 'Genoese / Rattan Archers', comp: 'Elite Skirms + Onagers / Champi Warriors', macro: 'Galerías de Skirms + Taller', avoid: 'Bolas Riders' },
-    { cat: 'ca', threat: 'CA solos (min 19–22)', comp: 'Elite Skirms 45 HP + Ballistics (Bolas solo para frenar caballería melee o raidar)', macro: '5 ald. a piedra en 19:30–20:00', avoid: 'Masificar Bolas contra CA (0–10)' },
-    { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (con Castillo)', comp: 'Spam de Konas + raid lateral de 10–12 Bolas', macro: 'Castillo rango 10 bloquea Mangonels', avoid: 'Parar la producción de Konas' },
-    { cat: 'ca', threat: 'Mass CA + 3–4 Mangos (sin Castillo)', comp: 'Raid de Bolas + Champi Warriors en Staggered', macro: 'Piedra del Mercado · Castillo en 2.ª línea', avoid: 'Skirms, Slingers o Bolas de frente' },
-    { cat: 'inf', threat: 'Champions / Eagles / Temple Guards / Champi', comp: 'Slingers (0 oro, +4 Inf, Malón) + 8–10 Bolas', macro: 'Galerías de Slingers', avoid: 'Pelear en melee sin slow' },
-    { cat: 'inf', threat: 'Huskarls / Ghulams / Eagles 100 HP', comp: 'Slingers (+4 Inf) vs Huskarls/Ghulams · Kona / Elite Kona vs Eagles 100 HP', macro: 'Galerías de Slingers + Castillo', avoid: 'Bolas como núcleo' },
-    { cat: 'inf', threat: 'Monk + Siege push', comp: 'Slingers (+4 Monk, +2 resist., +3 asedio) + Atonement', macro: '2–3 Galerías de Slingers', avoid: 'Unidades caras convertibles' },
-    { cat: 'gun', threat: 'HC / Janissaries / Conquistadors / Organ Guns', comp: 'Konas / Elite Konas (+5 vs pólvora)', macro: 'Castillo pronto', avoid: 'Jugar como Incas, Muiscas o Tupís' },
-    { cat: 'gun', threat: 'Bombard Cannons', comp: 'Flanqueo de Konas u oleadas de Slingers', macro: 'Sin BBC ni Redemption propios', avoid: 'Arriesgar oro de frente' },
-    { cat: 'gun', threat: 'Halb + Siege Onager / Heavy Scorpion', comp: 'Onager con Siege Engineers (rango 9) + Slingers dispersos', macro: 'Multi-frente con Konas + Bolas', avoid: 'El embudo frontal' },
-    { cat: 'gun', threat: 'Elefantes', comp: 'Monks (Sanctity + Theocracy) + Halbs (+28) + Bolas', macro: 'Asentamientos delanteros', avoid: 'Dejarlos llegar sin slow' },
-    { cat: 'gold', threat: 'Doble unidad de oro a 1 TC', comp: 'Bolas + Skirm 45 HP o Pike 65 HP + Monks/Mangonel', macro: 'Quédate a 1 TC', avoid: '3 TCs ciegos' },
-    { cat: 'gold', threat: 'Late Imperial sin oro', comp: 'Halb 75 HP + Skirm 50 HP + Slinger 50 HP con Malón', macro: '22 s desde Asentamientos + Bombard Towers', avoid: 'Rendirte' },
   ],
 };
 
@@ -750,6 +658,10 @@ const TabIdentity = () => {
         </Panel>
 
         <Panel title="Motor Mapuche y tecnologías únicas" icon={Flame} tone="emerald" className="flex-1">
+          <div className="mb-2 rounded-md border border-emerald-500/30 bg-slate-950/60 p-2 shrink-0">
+            <div className="text-[13px] font-bold uppercase tracking-wider text-emerald-400 mb-1">3 reglas de colocación del Asentamiento</div>
+            <Bullets items={C.settlementRules} tone="emerald" />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-1.5 overflow-y-auto min-h-0">
             {C.engine.map((e) => {
               const Icon = ICONS[e.icon] || Shield;
@@ -776,7 +688,7 @@ const TabOpenings = () => {
   const arch = C.openings.find((o) => o.id === archId) || C.openings[0];
   return (
     <div className="h-full min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2 overflow-y-auto lg:overflow-hidden">
-      <Panel title="Aperturas por arquetipo de mapa" icon={MapIcon} tone="amber" className="lg:col-span-6">
+      <Panel title="Las 4 aperturas canónicas en mapa abierto" icon={MapIcon} tone="amber" className="lg:col-span-6">
         <div className="grid grid-cols-2 xl:grid-cols-4 gap-1 mb-2 shrink-0">
           {C.openings.map((o) => {
             const on = o.id === archId;
@@ -819,8 +731,8 @@ const TabOpenings = () => {
         </div>
       </Panel>
 
-      <Panel title="Las 4 condiciones de victoria" icon={Trophy} tone="emerald" className="lg:col-span-6">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-1.5 flex-1 min-h-0 overflow-y-auto">
+      <Panel title="Las 3 condiciones de victoria en 1v1" icon={Trophy} tone="emerald" className="lg:col-span-6">
+        <div className="grid grid-cols-1 gap-1.5 flex-1 min-h-0 overflow-y-auto">
           {C.winConditions.map((w) => (
             <div key={w.code} className={`rounded-md border ${TONE_STYLES[w.tone].border} bg-slate-950/60 p-2 flex flex-col`}>
               <div className="flex items-center gap-1.5">
@@ -1018,56 +930,25 @@ const TabTree = () => {
 
 const TabStop = () => {
   const C = MAPUCHE_CONFIG;
-  const [filter, setFilter] = useState('all');
-  const rows = useMemo(() => (filter === 'all' ? C.matrix : C.matrix.filter((r) => r.cat === filter)), [filter, C.matrix]);
   return (
     <div className="h-full min-h-0 flex flex-col gap-2 overflow-y-auto lg:overflow-hidden">
-      <Panel title="Las 9 reglas STOP universales" icon={AlertTriangle} tone="rose" className="shrink-0">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-1.5">
+      <Panel title="Las 9 reglas STOP universales" icon={AlertTriangle} tone="rose" className="flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 xl:grid-rows-3 gap-2 flex-1 min-h-0">
           {C.stopRules.map((r, i) => (
-            <div key={r.title} className="rounded-md border border-rose-500/40 bg-rose-500/10 p-2">
-              <div className="flex items-start justify-between gap-2">
-                <span className="text-[18px] font-bold text-rose-200 leading-snug">
-                  <span className="font-mono text-rose-400">STOP {i + 1} · </span>{r.title}
-                </span>
-              </div>
-              <div className="mt-0.5 text-[15px] font-mono font-semibold tabular-nums text-amber-300">{r.metric}</div>
-              <div className="mt-0.5 text-[15px] text-slate-300 leading-snug">{r.detail}</div>
+            <div key={r.title} className="rounded-md border border-rose-500/40 bg-rose-500/10 p-3 flex flex-col">
+              <span className="text-[19px] font-bold text-rose-200 leading-snug">
+                <span className="font-mono text-rose-400">STOP {i + 1} · </span>{r.title}
+              </span>
+              <div className="mt-1 text-[17px] font-mono font-semibold tabular-nums text-amber-300">{r.metric}</div>
+              <div className="mt-1 text-[17px] text-slate-300 leading-snug">{r.detail}</div>
             </div>
           ))}
         </div>
       </Panel>
-
-      <Panel
-        title="Matriz rápida global de respuestas"
-        icon={Layers}
-        tone="sky"
-        className="flex-1 min-h-[260px]"
-        right={<Toggle options={C.matrixFilters} value={filter} onChange={setFilter} />}
-      >
-        <div className="flex-1 min-h-0 overflow-auto">
-          <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-slate-900">
-              <tr className="text-[13px] uppercase tracking-wider text-slate-400">
-                <th className="py-1.5 px-2 border-b border-slate-800">Amenaza / arquetipo rival</th>
-                <th className="py-1.5 px-2 border-b border-slate-800 text-emerald-400">Composición óptima Mapuche</th>
-                <th className="py-1.5 px-2 border-b border-slate-800 text-amber-400">Regla macro / piedra / TCs</th>
-                <th className="py-1.5 px-2 border-b border-slate-800 text-rose-400">Evitar (STOP)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.threat} className="text-[18px] leading-snug hover:bg-slate-800/40">
-                  <td className="py-1.5 px-2 border-b border-slate-800/70 font-bold text-slate-50">{r.threat}</td>
-                  <td className="py-1.5 px-2 border-b border-slate-800/70 text-emerald-200">{r.comp}</td>
-                  <td className="py-1.5 px-2 border-b border-slate-800/70 text-amber-200">{r.macro}</td>
-                  <td className="py-1.5 px-2 border-b border-slate-800/70 text-rose-200">{r.avoid}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
+      <Link to="?tab=tree" className="shrink-0 flex items-center justify-between gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 hover:bg-sky-500/20">
+        <span className="flex items-center gap-2 text-[17px] font-bold text-sky-200"><GitBranch className="w-4 h-4" /> Árbol cronológico de decisiones y respuestas a las 14 composiciones más comunes</span>
+        <ChevronRight className="w-5 h-5 text-sky-300" />
+      </Link>
     </div>
   );
 };
@@ -1097,10 +978,10 @@ export default function App() {
             <Shield className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="leading-tight min-w-0">
-            <div className="font-extrabold tracking-wide text-sm text-slate-50 truncate">
+            <div className="font-extrabold tracking-wide text-sm text-slate-50 whitespace-nowrap">
               {MAPUCHE_CONFIG.meta.civ} · {MAPUCHE_CONFIG.meta.subtitle}
             </div>
-            <div className="text-[13px] text-slate-400 truncate">
+            <div className="text-[13px] text-slate-400 whitespace-nowrap">
               {MAPUCHE_CONFIG.meta.scope} · Teclas <span className="font-mono text-slate-300">[1–5]</span>
             </div>
           </div>
