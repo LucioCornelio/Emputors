@@ -4,6 +4,7 @@ export const OBSERVATIONS = {
   crownwood: [
     { date: '2026-05-24', player: 'ACCM', civ: 'Khitans', opp: 'Liereyy', oppCiv: 'Khmer', won: true, text: 'Double Stable opening, Light Cavalry in Castle Age, then Steppe Lancers.' },
     { date: '2026-05-19', player: 'ACCM', civ: 'Khitans', opp: 'Hearttt', oppCiv: 'Gurjaras', won: true, text: 'Scouts into Skirmishers, plays defensively and wins the late game with Camels and Skirmishers.' },
+    { date: '2026-05-02', player: 'Dr.Kozmonot', civ: 'Mapuche', opp: 'Barles', oppCiv: 'Mayans', won: true, text: 'Opens with Champis and Skirmishers, ends with Skirmishers and Konas against Plume Archers.' },
   ],
   monocle: [
     { date: '2026-12-06', player: 'Scotty', civ: 'Romans', opp: 'steak', oppCiv: 'Sicilians', won: true, text: '17 pop Men-at-Arms into Archers and Skirmishers, then normal macro play.' },
