@@ -2,11 +2,15 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import useNarrow from '../../useNarrow';
 import { C } from './theme';
-import { guideById } from '../../content/academy/guides';
+import { guideById, SECTIONS } from '../../content/academy/guides';
+
+const SECTION_NAME = Object.fromEntries(SECTIONS.map(s => [s.id, s.title]));
 import TimingsPanel from './TimingsPanel';
 
 // The manual reader carries react-markdown: load it only when a Markdown tab is opened
 const ManualView = lazy(() => import('./ManualView'));
+// Tactical sheets carry Tailwind and recharts: same, only when a sheet tab is opened
+const SheetView = lazy(() => import('./SheetView'));
 
 const MAX_W = 1320, GUTTER = 24, WIDE_FROM = 1180;
 
@@ -52,7 +56,7 @@ const GuidePage = () => {
     return (
       <div style={{ padding: '3rem', color: C.text, textAlign: 'center' }}>
         <h2 style={{ color: C.textH }}>Guide not found</h2>
-        <Link to="/academy/build-orders" style={{ color: C.gold }}>Back to the Academy</Link>
+        <Link to="/academy" style={{ color: C.gold }}>Back to the Academy</Link>
       </div>
     );
   }
@@ -77,13 +81,14 @@ const GuidePage = () => {
 
       <div style={{ padding: narrow ? '14px 12px 40px' : '20px 24px 60px' }}>
       <div className="no-print" style={{ marginBottom: '16px' }}>
-        <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}>Academy</div>
+        <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}><Link to="/academy" style={{ color: 'inherit', textDecoration: 'none' }}>Academy</Link>{SECTION_NAME[guide.section] ? ` · ${SECTION_NAME[guide.section]}` : ''}</div>
         <div style={{ fontSize: narrow ? '22px' : '26px', fontWeight: 800, color: C.textH, lineHeight: 1.2 }}>{guide.title}</div>
         {guide.subtitle && <div style={{ fontSize: '13px', color: C.textDim, marginTop: '2px' }}>{guide.subtitle}</div>}
       </div>
 
       {tab.kind === 'timings' && <TimingsPanel />}
       {tab.kind === 'markdown' && <MarkdownTab tab={tab} />}
+      {tab.kind === 'sheet' && <Suspense fallback={<Loading />}><SheetView tab={tab} /></Suspense>}
       </div>
     </div>
   );

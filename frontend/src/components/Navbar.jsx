@@ -2,7 +2,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../supabaseClient'; // Supabase connection
 import useNarrow from '../useNarrow';
-import { GUIDES } from '../content/academy/guides';
+import { ACADEMY_MENU } from '../content/academy/guides';
 
 // External competitions (not organised by the clan): active ones first, then past ones with their tools
 const COMPETITIONS = [
@@ -234,15 +234,19 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Academy Dropdown: build orders and the guides of content/academy/guides.js */}
+        {/* Academy Dropdown: sections of content/academy/guides.js (Build Orders, Guides, Quick Sheets) */}
         <div style={itemStyle} onMouseEnter={() => handleMouseEnter('academy')} onMouseLeave={handleMouseLeave}>
           {/* Opens the list only (also on a tap on tablets): no page is opened by default */}
           <span onClick={() => setDropdown('academy')} style={{ ...getLinkStyle({ isActive: pathname.startsWith('/academy') }), cursor: 'default' }}>Academy ▾</span>
           {dropdown === 'academy' && (
-            <div style={dropdownStyle}>
-              <Link to="/academy/build-orders" style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>Build Orders</Link>
-              {GUIDES.map(g => (
-                <Link key={g.id} to={`/academy/guides/${g.id}`} style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>{g.menu}</Link>
+            <div style={{ ...dropdownStyle, minWidth: '220px' }}>
+              {ACADEMY_MENU.map((group, i) => (
+                <div key={group.title || i} style={i > 0 ? { borderTop: '1px solid #2a2d36', marginTop: '4px', paddingTop: '4px' } : undefined}>
+                  {group.title && <div style={dropHeadStyle}>{group.title}</div>}
+                  {group.links.map(([to, label]) => (
+                    <Link key={to} to={to} style={dropLinkStyle} onMouseEnter={e => handleLinkHover(e, true)} onMouseLeave={e => handleLinkHover(e, false)}>{label}</Link>
+                  ))}
+                </div>
               ))}
             </div>
           )}
@@ -315,7 +319,7 @@ const Navbar = () => {
 // ---- Phone layout: logo, login and a menu button; the links open in a panel below ----
 const MOBILE_SECTIONS = [
   { title: null, links: [['/', 'Home']] },
-  { title: 'Academy', links: [['/academy/build-orders', 'Build Orders'], ...GUIDES.map(g => [`/academy/guides/${g.id}`, g.menu])] },
+  ...ACADEMY_MENU.map(g => ({ ...g, title: g.title ? `Academy: ${g.title}` : 'Academy' })),
   { title: 'Tournaments', links: [['/tournaments', 'Tournaments']] },
   { title: 'Show Matches', links: [['/show-matches', 'Show Matches']] },
   { title: 'Competitions', links: COMPETITIONS.flatMap(g => g.links) },

@@ -44,7 +44,8 @@
 .trk-teams { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:20px; }
 .smx .tteam { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; border-top:3px solid var(--gold2); }
 .smx .tteam.wteam { border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,215,0,.35); }
-.tteam .badge { position:absolute; top:12px; right:12px; }
+/* Champion badge on the top border of the card, over the portrait */
+.tteam .badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); z-index:2; white-space:nowrap; }
 .smx .tteam .badge.b-gold { background:linear-gradient(180deg,#ffe27a,#d4a017); color:#1a1205; border-color:#ffe27a; box-shadow:0 2px 10px rgba(255,200,0,.35); }
 .tteam img { width:180px; height:180px; object-fit:contain; border-radius:10px; padding:6px; margin:6px 0 14px; }
 .smx .tteam h2 { font-size:22px; margin:0 0 14px; }
@@ -286,3 +287,29 @@
 .lm-top.two { grid-template-columns:170px minmax(0, 1fr); }
 .lm-saved { color:#8fe0a6; font-weight:700; font-size:13px; margin:12px 0 0; }
 .trn img.po-crest { width:40px; height:40px; object-fit:contain; flex:none; }
+
+/* Spring Cup: match in several videos, voided game, non-match videos */
+.smx .parts { display:flex; gap:8px; flex-wrap:wrap; }
+.smx .g.void { opacity:.6; border-style:dashed; }
+.smx .gnote { margin:-4px 0 12px; }
+.trn-vids { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px; }
+.smx .trn-vid { display:flex; flex-direction:column; gap:6px; padding:10px; margin:0; color:#fff; }
+.trn-vid img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
+.trn-vid small { color:var(--dim); }
+.smx .trk-rules + .ytb { display:inline-block; margin-top:6px; }
+
+/* 6-player double elimination (King of the Desert 4) */
+.trk6 { --mh:112px; display:grid; grid-template-columns:230px 30px 230px 30px 230px 40px 250px; grid-template-rows:var(--mh) var(--mh) var(--mh) 56px var(--mh) var(--mh) var(--mh); row-gap:14px; align-items:center; min-width:1040px; }
+.trk6 .mt { height:var(--mh); box-sizing:border-box; }
+.trk6 .ln { height:2px; background:#4a4d56; }
+.trk6 .ln.gfl { background:#6b5420; align-self:center; }
+.trk6 .lsec { align-self:end; margin:0 0 -4px; }
+.trk6 .join { position:relative; align-self:stretch; }
+.trk6 .join b { position:absolute; left:0; width:15px; top:calc(var(--mh) / 2); bottom:calc(var(--mh) / 2); border:2px solid #4a4d56; border-left:0; }
+.trk6 .join i { position:absolute; left:15px; right:0; top:50%; height:2px; background:#4a4d56; }
+.trk6 .join.gf b { border-color:#6b5420; }
+.trk6 .join.gf i { background:#6b5420; }
+.trk6 .gfbox { position:relative; align-self:center; }
+.trk6 .gfbox .sec { position:absolute; bottom:100%; left:0; margin:0 0 8px; }
+.trk6 .bye { height:var(--mh); box-sizing:border-box; display:flex; align-items:center; justify-content:center; text-align:center; padding:10px 14px; border:1px dashed #3a3d46; border-radius:8px; color:#7d8794; font-size:12.5px; }
+.trk6 .mt .hd { font-size:9.5px; letter-spacing:.07em; gap:6px; }

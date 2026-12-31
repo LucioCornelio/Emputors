@@ -1,0 +1,15 @@
+/* Tailwind only for the Academy tactical sheets (content/academy/sheets): no global preflight,
+   only the classes those files use. The reset below is scoped to .tw-sheet. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source(none);
+@source "../../content/academy/sheets";
+
+:where(.tw-sheet), :where(.tw-sheet) *, :where(.tw-sheet) ::before, :where(.tw-sheet) ::after {
+  box-sizing: border-box; border: 0 solid; margin: 0; padding: 0;
+}
+:where(.tw-sheet) { text-align: left; line-height: 1.5; font-family: var(--font-sans); }
+:where(.tw-sheet) :is(h1, h2, h3, h4, h5, h6) { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
+:where(.tw-sheet) :is(button, input, select) { font: inherit; color: inherit; background: transparent; }
+:where(.tw-sheet) button { cursor: pointer; }
+:where(.tw-sheet) :is(svg, img) { display: block; vertical-align: middle; }
+:where(.tw-sheet) :is(ul, ol) { list-style: none; }

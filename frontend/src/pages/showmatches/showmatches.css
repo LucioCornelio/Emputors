@@ -300,3 +300,7 @@
   .smx .trophy .cup { height:110px; }
   .smx .trophy .slot { height:110px; width:70px; }
 }
+/* Tournaments page cards: the tournament cup standing on its banner, same height and baseline on every card */
+.smx .mini .bcup { position:absolute; bottom:8px; height:112px; transform:translateX(-50%); z-index:1; filter:drop-shadow(0 6px 8px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,200,90,.25)); transition:transform .2s; }
+.smx .card:hover .mini .bcup { transform:translateX(-50%) translateY(-3px); }
+.smx .card .res.tr-res { gap:8px 16px; flex-wrap:wrap; }
