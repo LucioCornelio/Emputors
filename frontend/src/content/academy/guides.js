@@ -57,10 +57,8 @@ export const GUIDES = [
       { id: 'sheet', label: 'Master Manual', kind: 'sheet', component: lazy(() => import('./sheets/mapuche.tsx')) },
       { id: 'tree', label: 'Decision Tree', kind: 'sheet', component: lazy(() => import('./sheets/mapuche-tree.tsx')) },
     ],
-    // Direct entries (menu and /academy) that open one tab of this guide
-    shortcuts: [
-      { tab: 'tree', menu: 'Mapuche Decision Tree', title: 'Mapuche Decision Tree', subtitle: 'Step by step decisions for Mapuche in 1v1 open maps, from map generation to the late game, plus the answers to the 14 most common rival compositions.' },
-    ],
+    // Tabs shown as a highlighted direct entry in the guide header and on its /academy card
+    shortcuts: ['tree'],
   },
 ];
 
@@ -79,7 +77,7 @@ export const ACADEMY_MENU = [
   { title: null, links: [['/academy', 'Academy Overview']] },
   ...SECTIONS.map(s => ({
     title: s.title,
-    links: s.id === 'build-orders' ? [['/academy/build-orders', 'All Build Orders']] : guidesIn(s.id).flatMap(g => [[`/academy/guides/${g.id}`, g.menu], ...(g.shortcuts || []).map(c => [`/academy/guides/${g.id}?tab=${c.tab}`, c.menu])]),
+    links: s.id === 'build-orders' ? [['/academy/build-orders', 'All Build Orders']] : guidesIn(s.id).map(g => [`/academy/guides/${g.id}`, g.menu]),
   })),
 ];
 

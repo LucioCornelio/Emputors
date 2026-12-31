@@ -80,10 +80,21 @@ const GuidePage = () => {
       </div>
 
       <div style={{ padding: narrow ? '14px 12px 40px' : '20px 24px 60px' }}>
-      <div className="no-print" style={{ marginBottom: '16px' }}>
+      <div className="no-print" style={{ marginBottom: '16px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
+        <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: C.textMute }}><Link to="/academy" style={{ color: 'inherit', textDecoration: 'none' }}>Academy</Link>{SECTION_NAME[guide.section] ? ` · ${SECTION_NAME[guide.section]}` : ''}</div>
         <div style={{ fontSize: narrow ? '22px' : '26px', fontWeight: 800, color: C.textH, lineHeight: 1.2 }}>{guide.title}</div>
         {guide.subtitle && <div style={{ fontSize: '13px', color: C.textDim, marginTop: '2px' }}>{guide.subtitle}</div>}
+        </div>
+        {/* Direct entry to a highlighted tab of the guide (shortcuts in guides.js), hidden while it is open */}
+        {(guide.shortcuts || []).filter(id => id !== tab.id).map(id => {
+          const t = guide.tabs.find(x => x.id === id);
+          return t && (
+            <button key={id} onClick={() => setTab(id)} style={{ background: C.gold, color: '#1a1408', border: 'none', borderRadius: '6px', padding: '9px 16px', fontSize: '14px', fontWeight: 800, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              Open {t.label} ›
+            </button>
+          );
+        })}
       </div>
 
       {tab.kind === 'timings' && <TimingsPanel />}

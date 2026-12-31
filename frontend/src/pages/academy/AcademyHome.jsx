@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../supabaseClient';
 import { SECTIONS, guidesIn } from '../../content/academy/guides';
 import { STRATEGY_GROUPS, asList } from '../../data/buildOrderFilters';
@@ -11,6 +11,7 @@ const groupLink = (g) => `/academy/build-orders?group=${encodeURIComponent(g)}`;
 
 // /academy: the three sections of the Academy (Build Orders, Guides, Quick Sheets), from content/academy/guides.js
 export default function AcademyHome() {
+  const navigate = useNavigate();
   useCinzel();
   const [counts, setCounts] = useState(null);
 
@@ -58,21 +59,18 @@ export default function AcademyHome() {
           <div className="ac-head"><h2 className="cz">{sec.title}</h2></div>
           <p className="ac-blurb">{sec.blurb}</p>
           <div className="ac-grid">
-            {guidesIn(sec.id).flatMap(g => [
-              <Link key={g.id} to={`/academy/guides/${g.id}`} className={`ac-card ${sec.id}`}>
+            {guidesIn(sec.id).map(g => (
+              // The card opens the guide; each tab chip opens that tab (shortcut tabs are highlighted)
+              <div key={g.id} role="link" tabIndex={0} className={`ac-card ${sec.id}`} onClick={() => navigate(`/academy/guides/${g.id}`)} onKeyDown={e => { if (e.key === 'Enter') navigate(`/academy/guides/${g.id}`); }}>
                 <h3>{g.title}</h3>
                 <p>{g.subtitle}</p>
-                <div className="ac-tabs">{g.tabs.map(t => <span key={t.id}>{t.label}</span>)}</div>
-              </Link>,
-              // Direct entry to one tab of the guide (shortcuts in guides.js)
-              ...(g.shortcuts || []).map(c => (
-                <Link key={`${g.id}-${c.tab}`} to={`/academy/guides/${g.id}?tab=${c.tab}`} className={`ac-card ${sec.id}`}>
-                  <h3>{c.title}</h3>
-                  <p>{c.subtitle}</p>
-                  <div className="ac-tabs"><span>{g.tabs.find(t => t.id === c.tab)?.label}</span></div>
-                </Link>
-              )),
-            ])}
+                <div className="ac-tabs">{g.tabs.map((t, i) => (
+                  <Link key={t.id} to={i === 0 ? `/academy/guides/${g.id}` : `/academy/guides/${g.id}?tab=${t.id}`} onClick={e => e.stopPropagation()} className={g.shortcuts?.includes(t.id) ? 'hot' : undefined}>
+                    {g.shortcuts?.includes(t.id) ? `${t.label} ›` : t.label}
+                  </Link>
+                ))}</div>
+              </div>
+            ))}
           </div>
         </section>
       ))}
